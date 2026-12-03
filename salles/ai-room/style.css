@@ -1,0 +1,666 @@
+/* =========================================================
+   AI Room — style « galerie contemporaine »
+   (murs blanc-gris, parquet, spots encastrés, cadres noirs,
+   socle violet) pour coller au modèle 3D de l'accueil.
+   ========================================================= */
+
+:root {
+  --ceiling-top: #9a9590;
+  --ceiling-bottom: #b3aea9;
+  --cornice: #2a2725;
+  --wall: #d8d6d4;
+  --wall-shade: #c4c2c0;
+  --baseboard: #34302d;
+  --wood-1: #7a6656;
+  --wood-2: #6c5948;
+  --wood-joint: #4d3f33;
+  --frame: #141414;
+  --mat: #f7f6f2;
+  --ink: #1d1c1b;
+  --ink-soft: #55524f;
+  --label-bg: #fbfbf9;
+  --violet-top: #6b4886;
+  --violet-front: #4d2f63;
+  --violet-side: #3c244e;
+  --light: rgba(255, 248, 230, 0.6);
+  --danger: #ff3b3b;
+  --term-bg: #0f1012;
+  --term-ink: #c8f7d8;
+  --term-dim: #6f8b7a;
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --content-max: 1180px;
+  --label-w: 340px;
+  /* hauteur dont le socle (avec son terminal) dépasse sur le mur */
+  --pedestal-rise: 236px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.room {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* ---------- Plafond ---------- */
+.ceiling {
+  height: 64px;
+  background: linear-gradient(var(--ceiling-top), var(--ceiling-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 12%;
+  position: relative;
+  z-index: 2;
+}
+
+.spot {
+  width: 54px;
+  height: 9px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: 0 0 10px 3px rgba(255, 250, 235, 0.9), 0 0 32px 10px rgba(255, 245, 220, 0.45);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.cornice {
+  height: 9px;
+  background: var(--cornice);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Mur ---------- */
+.wall {
+  flex: 1;
+  position: relative;
+  padding: 28px 40px calc(var(--pedestal-rise) + 36px);
+  background:
+    radial-gradient(ellipse 60% 18% at 50% 0, rgba(0, 0, 0, 0.06), transparent 70%),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall) 70%, var(--wall-shade) 100%);
+  isolation: isolate;
+}
+
+/* halos des spots sur le mur */
+.wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22% 55% at 22% 0, var(--light), transparent 75%),
+    radial-gradient(ellipse 22% 55% at 50% 0, var(--light), transparent 75%),
+    radial-gradient(ellipse 22% 55% at 78% 0, var(--light), transparent 75%);
+  transition: opacity 0.4s;
+}
+
+/* voile sombre utilisé quand l'IA est cassée */
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(120, 0, 0, 0.15), rgba(10, 8, 8, 0.72));
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.wall-text {
+  max-width: var(--content-max);
+  margin: 0 auto 28px;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+}
+.back-link:hover,
+.back-link:focus-visible { color: var(--ink); text-decoration: underline; }
+
+.wall-text h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(34px, 6vw, 64px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3b3936;
+  line-height: 1;
+}
+
+.wall-subtitle {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Œuvre + cartel ---------- */
+.exhibit {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--label-w);
+  gap: 56px;
+  align-items: center;
+}
+
+.artwork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.frame {
+  margin: 0;
+  padding: 11px;
+  background: linear-gradient(145deg, #2b2b2b, var(--frame) 40%, #050505);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 3px rgba(0, 0, 0, 0.35),
+    0 22px 30px -12px rgba(0, 0, 0, 0.45),
+    18px 34px 48px -20px rgba(0, 0, 0, 0.35);
+  max-width: 100%;
+}
+
+.mat {
+  background: var(--mat);
+  padding: clamp(14px, 3vw, 34px);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.canvas {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.canvas img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(64vh, 640px);
+  transition: filter 0.6s;
+}
+
+/* calques de glitch (dupliquent l'image via --art) */
+.canvas::before,
+.canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art) center / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.cracks path,
+.cracks circle {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
+}
+
+.nav {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+.nav:hover,
+.nav:focus-visible { background: #fff; }
+.nav[hidden] { display: none; }
+
+/* Cartel : plaque blanche fixée au mur */
+.label {
+  background: var(--label-bg);
+  padding: 22px 24px 20px;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 8px 18px -8px rgba(0, 0, 0, 0.28);
+  font-size: 13.5px;
+  line-height: 1.55;
+  position: relative;
+}
+
+/* vis de fixation */
+.label::before,
+.label::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e9e9e9, #9a9a9a);
+}
+.label::before { left: 9px; }
+.label::after { right: 9px; }
+
+.label-meta {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.label-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.label-author {
+  margin: 4px 0 12px;
+  font-weight: 600;
+}
+
+.label-facts {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.label-facts div { display: flex; gap: 8px; }
+.label-facts dt { color: var(--ink-soft); min-width: 80px; }
+.label-facts dd { margin: 0; }
+
+.label hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  margin: 14px 0 10px;
+}
+
+.label h3 {
+  margin: 12px 0 3px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.label p { margin: 0; }
+
+/* ---------- Plinthe + sol ---------- */
+.baseboard {
+  height: 12px;
+  background: linear-gradient(var(--baseboard), #221f1d);
+  position: relative;
+  z-index: 2;
+}
+
+.floor {
+  height: 170px;
+  position: relative;
+  background: var(--wood-2);
+}
+
+/* parquet en perspective */
+.floor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  right: -60%;
+  height: 380px;
+  transform-origin: top center;
+  transform: perspective(260px) rotateX(58deg);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 30%),
+    repeating-linear-gradient(90deg, transparent 0 59px, var(--wood-joint) 59px 61px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 61px, transparent 61px 122px, rgba(0, 0, 0, 0.05) 122px 183px),
+    linear-gradient(180deg, var(--wood-1), var(--wood-2));
+}
+
+/* reflet des spots au sol */
+.floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 18% 40% at 22% 10%, rgba(255, 245, 225, 0.18), transparent 70%),
+    radial-gradient(ellipse 18% 40% at 50% 10%, rgba(255, 245, 225, 0.18), transparent 70%),
+    radial-gradient(ellipse 18% 40% at 78% 10%, rgba(255, 245, 225, 0.18), transparent 70%);
+  transition: opacity 0.4s;
+}
+
+.floor-inner {
+  position: relative;
+  z-index: 4;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Socle violet + terminal ---------- */
+.pedestal {
+  width: var(--label-w);
+  margin-top: calc(var(--pedestal-rise) * -1);
+  position: relative;
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.35));
+}
+
+.pedestal-top {
+  height: 26px;
+  margin: 0 10px;
+  background: linear-gradient(90deg, #7a559a, var(--violet-top));
+  transform: perspective(200px) rotateX(38deg);
+  transform-origin: bottom;
+}
+
+.pedestal-front {
+  height: 120px;
+  background: linear-gradient(90deg, var(--violet-front) 82%, var(--violet-side) 82%);
+}
+
+.kiosk {
+  position: relative;
+  z-index: 1;
+  margin: 0 22px -6px;
+  padding: 12px 12px 12px;
+  background: var(--term-bg);
+  border: 2px solid #2b2b30;
+  border-radius: 10px 10px 4px 4px;
+  color: var(--term-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 -4px 22px rgba(120, 255, 180, 0.08);
+}
+
+.kiosk-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--term-dim);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.kiosk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #39d98a;
+  box-shadow: 0 0 6px #39d98a;
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--term-dim);
+  margin-bottom: 8px;
+}
+.gauge-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #23252a;
+  overflow: hidden;
+}
+.gauge-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #39d98a;
+  transition: width 0.6s ease, background 0.6s;
+}
+.gauge-value { min-width: 34px; text-align: right; }
+
+.kiosk-screen {
+  min-height: 96px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 8px;
+  background: #07080a;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.msg { margin: 0 0 6px; }
+.msg:last-child { margin-bottom: 0; }
+.msg-user { color: #9fb6ff; }
+.msg-user::before { content: "> "; }
+.msg-ai::before { content: "IA : "; color: var(--term-dim); }
+.msg-error { color: var(--danger); font-weight: 700; }
+.msg-hint {
+  color: #ffd166;
+  border: 1px dashed rgba(255, 209, 102, 0.6);
+  padding: 6px;
+  margin-top: 6px;
+}
+
+.kiosk-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: #0f1012;
+  background: var(--term-ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+.kiosk-btn:hover { filter: brightness(1.08); }
+.kiosk-btn:active { transform: translateY(1px); }
+.kiosk-btn:disabled { opacity: 0.5; cursor: wait; }
+.kiosk-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.kiosk-btn[hidden] { display: none; }
+.kiosk-reset { background: #ffd166; }
+
+/* humeur de l'IA (selon le palier) */
+.room[data-mood="2"] .gauge-fill { background: #c6e04a; }
+.room[data-mood="3"] .gauge-fill { background: #f2b33d; }
+.room[data-mood="3"] .kiosk-btn:not(.kiosk-reset) { background: #f2c66d; }
+.room[data-mood="4"] .gauge-fill { background: #ff6a3d; }
+.room[data-mood="4"] .kiosk-btn:not(.kiosk-reset) { background: #ff8a6a; }
+.room[data-mood="4"] .kiosk-dot { background: #ff6a3d; box-shadow: 0 0 6px #ff6a3d; }
+.room[data-mood="4"] .kiosk { animation: kiosk-tremble 0.25s infinite; }
+
+/* =========================================================
+   Easter egg : surcharge puis panne de l'IA
+   ========================================================= */
+
+/* --- phase de casse (transitoire) --- */
+.room.is-breaking { animation: room-shake 0.18s infinite; }
+.room.is-breaking .spot { animation: spot-flicker 0.22s steps(2) infinite; }
+.room.is-breaking .wall::before { animation: light-flicker 0.22s steps(2) infinite; }
+.room.is-breaking .canvas::before,
+.room.is-breaking .canvas::after { opacity: 0.85; }
+.room.is-breaking .canvas::before {
+  mix-blend-mode: screen;
+  filter: hue-rotate(-60deg) saturate(3);
+  animation: glitch-a 0.35s steps(1) infinite;
+}
+.room.is-breaking .canvas::after {
+  mix-blend-mode: screen;
+  filter: hue-rotate(140deg) saturate(3);
+  animation: glitch-b 0.3s steps(1) infinite;
+}
+.room.is-breaking .canvas img { filter: contrast(1.6) saturate(2); }
+.room.is-breaking .gauge-fill { background: var(--danger); }
+
+/* --- état cassé (persistant) --- */
+.room.is-broken .spot {
+  background: #3a3736;
+  box-shadow: none;
+}
+.room.is-broken .spot:nth-child(2) {
+  background: #ff4a4a;
+  box-shadow: 0 0 12px 4px rgba(255, 40, 40, 0.6);
+  animation: emergency 1.6s ease-in-out infinite;
+}
+.room.is-broken .wall::before,
+.room.is-broken .floor::after { opacity: 0; }
+.room.is-broken .wall::after { opacity: 1; }
+.room.is-broken .floor::before { filter: brightness(0.45); }
+.room.is-broken .wall-text,
+.room.is-broken .exhibit { position: relative; z-index: 4; }
+.room.is-broken .wall-text h1,
+.room.is-broken .wall-subtitle,
+.room.is-broken .back-link { color: #d7d2cf; }
+.room.is-broken .label { filter: brightness(0.78); }
+.room.is-broken .canvas img { filter: grayscale(0.7) contrast(1.25) brightness(0.8); }
+.room.is-broken .cracks { opacity: 1; }
+.room.is-broken .canvas::before {
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  filter: hue-rotate(-60deg) saturate(3);
+  animation: glitch-a 3.2s steps(1) infinite;
+}
+.room.is-broken .kiosk-dot {
+  background: var(--danger);
+  box-shadow: 0 0 6px var(--danger);
+  animation: emergency 0.8s ease-in-out infinite;
+}
+.room.is-broken .gauge-fill { background: var(--danger); }
+.room.is-broken .kiosk { border-color: #5a1d1d; }
+
+@keyframes room-shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3px, 1px); }
+  50%  { transform: translate(2px, -2px); }
+  75%  { transform: translate(-1px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes kiosk-tremble {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1px); }
+}
+
+@keyframes spot-flicker {
+  0%   { background: #fffdf6; }
+  50%  { background: #2c2a29; box-shadow: none; }
+}
+
+@keyframes light-flicker {
+  0%  { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes emergency {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes glitch-a {
+  0%   { clip-path: inset(10% 0 78% 0); transform: translate(-8px, 0); }
+  20%  { clip-path: inset(45% 0 40% 0); transform: translate(10px, 0); }
+  40%  { clip-path: inset(72% 0 12% 0); transform: translate(-6px, 0); }
+  60%  { clip-path: inset(30% 0 58% 0); transform: translate(7px, 0); }
+  80%  { clip-path: inset(88% 0 2% 0);  transform: translate(-10px, 0); }
+  100% { clip-path: inset(0 0 100% 0);  transform: none; }
+}
+
+@keyframes glitch-b {
+  0%   { clip-path: inset(60% 0 25% 0); transform: translate(9px, 0); }
+  25%  { clip-path: inset(15% 0 70% 0); transform: translate(-11px, 0); }
+  50%  { clip-path: inset(80% 0 8% 0);  transform: translate(6px, 0); }
+  75%  { clip-path: inset(38% 0 50% 0); transform: translate(-7px, 0); }
+  100% { clip-path: inset(0 0 100% 0);  transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .wall { padding: 20px 16px calc(var(--pedestal-rise) + 28px); }
+
+  .exhibit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .label { max-width: 520px; width: 100%; justify-self: center; }
+
+  .artwork { gap: 8px; }
+  .nav { width: 34px; height: 34px; font-size: 15px; }
+
+  .canvas img { max-height: 70vh; }
+
+  .floor-inner {
+    padding: 0 16px;
+    justify-content: center;
+  }
+
+  .pedestal { width: min(var(--label-w), 100%); }
+
+  .floor { height: 150px; }
+}
+
+@media (max-width: 420px) {
+  .frame { padding: 8px; }
+  .mat { padding: 12px; }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .room.is-breaking,
+  .room[data-mood="4"] .kiosk { animation: none; }
+  .room.is-breaking .spot,
+  .room.is-breaking .wall::before,
+  .room.is-broken .spot:nth-child(2),
+  .room.is-broken .kiosk-dot { animation: none; }
+  .room.is-breaking .canvas::before,
+  .room.is-breaking .canvas::after,
+  .room.is-broken .canvas::before {
+    animation: none;
+    clip-path: inset(40% 0 45% 0);
+    transform: translateX(6px);
+  }
+}
