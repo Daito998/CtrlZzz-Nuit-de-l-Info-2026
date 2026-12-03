@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Room — Musée Temporel</title>
-  <meta name="description" content="Salle de l'intelligence artificielle du Musée Temporel : promesses et revers de l'IA.">
+  <meta name="description" content="Salle de l'intelligence artificielle du Musée Temporel.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -26,7 +26,6 @@
       <header class="wall-text">
         <a class="back-link" href="../../index.html">← Retour au musée</a>
         <h1>AI&nbsp;Room</h1>
-        <p class="wall-subtitle">Salle 01 — L'intelligence artificielle, promesses et revers</p>
       </header>
 
       <section class="exhibit" aria-label="Œuvre exposée">
@@ -61,52 +60,57 @@
           <button class="nav nav-next" id="next" type="button" aria-label="Œuvre suivante">→</button>
         </div>
 
-        <!-- Cartel -->
+        <!-- Cartel : plaque de laiton gravée -->
         <aside class="label" id="label" aria-live="polite">
-          <p class="label-meta" id="label-num"></p>
+          <p class="label-artist" id="label-artist"></p>
           <h2 class="label-title" id="label-title"></h2>
-          <p class="label-author" id="label-author"></p>
-          <dl class="label-facts">
-            <div><dt>Technique</dt><dd id="label-technique"></dd></div>
-            <div><dt>Provenance</dt><dd id="label-provenance"></dd></div>
-          </dl>
-          <hr>
-          <h3>Lecture de l'œuvre</h3>
-          <p id="label-lecture"></p>
-          <h3>Les promesses</h3>
-          <p id="label-promesses"></p>
-          <h3>Le revers</h3>
-          <p id="label-revers"></p>
+          <p class="label-meta" id="label-meta"></p>
+          <p class="label-meta" id="label-provenance"></p>
+          <div class="label-sep" aria-hidden="true">◆</div>
+          <p class="label-text" id="label-text"></p>
+          <div class="label-sep" aria-hidden="true">◆</div>
+          <div class="label-cols">
+            <div>
+              <h3>Promesses</h3>
+              <ul class="list-plus" id="label-promet"></ul>
+            </div>
+            <div>
+              <h3>Revers</h3>
+              <ul class="list-minus" id="label-coute"></ul>
+            </div>
+          </div>
         </aside>
       </section>
     </main>
 
     <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
 
-    <!-- Sol + socle violet avec le terminal de l'IA (easter egg) -->
-    <div class="floor">
-      <div class="floor-inner">
-        <div class="pedestal">
-          <div class="kiosk" id="kiosk">
-            <div class="kiosk-head">
-              <span class="kiosk-dot" aria-hidden="true"></span>
-              <span>assistant://ai-room</span>
-            </div>
-            <div class="gauge" aria-hidden="true">
-              <span class="gauge-label">Charge GPU</span>
-              <span class="gauge-track"><span class="gauge-fill" id="gauge-fill"></span></span>
-              <span class="gauge-value" id="gauge-value">0%</span>
-            </div>
-            <div class="kiosk-screen" id="kiosk-screen" aria-live="polite">
-              <p class="msg msg-ai">Bonjour. Je suis l'IA de cette salle. Posez-moi une question sur l'œuvre.</p>
-            </div>
-            <button class="kiosk-btn" id="ask" type="button">💬 Poser une question à l'IA</button>
-            <button class="kiosk-btn kiosk-reset" id="reset" type="button" hidden>⟳ Redémarrer l'IA</button>
-          </div>
-          <div class="pedestal-top" aria-hidden="true"></div>
-          <div class="pedestal-front" aria-hidden="true"></div>
+    <!-- Socle violet + bulle de l'IA (easter egg) -->
+    <div class="pedestal">
+      <div class="bubble" id="kiosk" role="dialog" aria-label="Dialogue avec l'IA" hidden>
+        <div class="kiosk-head">
+          <span class="kiosk-dot" aria-hidden="true"></span>
+          <span>assistant://ai-room</span>
+          <button class="kiosk-close" id="close" type="button" aria-label="Fermer">×</button>
         </div>
+        <div class="gauge" aria-hidden="true">
+          <span class="gauge-label">Charge GPU</span>
+          <span class="gauge-track"><span class="gauge-fill" id="gauge-fill"></span></span>
+          <span class="gauge-value" id="gauge-value">0%</span>
+        </div>
+        <div class="kiosk-screen" id="kiosk-screen" aria-live="polite">
+          <p class="msg msg-ai">Bonjour. Je suis l'IA de cette salle. Posez-moi une question sur l'œuvre.</p>
+        </div>
+        <button class="kiosk-btn" id="ask" type="button">💬 Poser une question</button>
+        <button class="kiosk-btn kiosk-reset" id="reset" type="button" hidden>⟳ Redémarrer l'IA</button>
       </div>
+
+      <button class="pedestal-screen" id="talk" type="button" aria-expanded="false" aria-controls="kiosk">
+        <span id="talk-label">💬 Parler à l'IA</span>
+      </button>
+      <div class="pedestal-top" aria-hidden="true"></div>
+      <div class="pedestal-front" aria-hidden="true"></div>
     </div>
 
   </div>

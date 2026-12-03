@@ -19,15 +19,15 @@ const STORAGE_KEY = 'ai-room:etat';
 const OEUVRES = [
   {
     id: 'algorithme-agit',
+    artiste: 'Rayane',
     titre: "L'algorithme agit",
-    auteur: 'Rayane, 2025',
+    meta: '2025 · affiche, impression numérique',
+    provenance: "Nuit de l'Info — couloir de l'IUT",
     image: './assets/ia-algorithme-agit.webp',
     alt: "Affiche de style peinture : sur un trône doré, un aigle bicéphale couronné des logos ChatGPT, Claude et Gemini déverse des flux de données lumineux ; à droite, un travailleur en manteau, un clavier à la main, lève les yeux. Texte : « L'algorithme agit, l'ouvrier rend son clavier, le futur s'écrit ».",
-    technique: 'Affiche numérique imprimée',
-    provenance: "Campagne de communication de la Nuit de l'Info 2025, couloir de l'IUT",
-    lecture: "Sur un trône doré, l'aigle bicéphale impérial a troqué ses couronnes contre les logos de ChatGPT, Claude et Gemini : une nouvelle dynastie dont s'échappent des flux de données. Face à elle, un travailleur, clavier à la main, lève les yeux. Rend-il les armes, ou s'apprête-t-il à écrire la suite ?",
-    promesses: "L'IA simplifie déjà le quotidien : traduire, résumer, coder, chercher. En mathématiques, couplée aux assistants de preuve, elle aide à vérifier des démonstrations et pourrait un jour contribuer à percer des problèmes du siècle comme l'hypothèse de Riemann, toujours non démontrée.",
-    revers: "Son appétit a un prix : des datacenters gourmands en électricité et en eau de refroidissement, une demande en puces qui fait flamber le prix de la RAM et des processeurs, et des métiers bouleversés. L'ouvrier rend son clavier… mais qui écrit vraiment le futur ?"
+    texte: "Un trône, et au-dessus l'aigle impérial qui porte désormais les logos de ChatGPT, Claude et Gemini. En bas, un ouvrier du code, clavier à la main, lève les yeux. Il le rend… ou il s'apprête à taper la suite ?",
+    promet: ['Moins de corvées', 'Des preuves vérifiées', 'Riemann en ligne de mire'],
+    coute: ['RAM et CPU hors de prix', "Des litres d'eau", 'Des métiers en sursis']
   }
 ];
 
@@ -84,14 +84,21 @@ function afficherOeuvre(index) {
   img.alt = o.alt;
   canvas.style.setProperty('--art', `url("${o.image}")`);
 
-  $('label-num').textContent = `AI Room — œuvre ${courante + 1} / ${OEUVRES.length}`;
+  $('label-artist').textContent = o.artiste;
   $('label-title').textContent = o.titre;
-  $('label-author').textContent = o.auteur;
-  $('label-technique').textContent = o.technique;
+  $('label-meta').textContent = o.meta;
   $('label-provenance').textContent = o.provenance;
-  $('label-lecture').textContent = o.lecture;
-  $('label-promesses').textContent = o.promesses;
-  $('label-revers').textContent = o.revers;
+  $('label-text').textContent = o.texte;
+  remplirListe($('label-promet'), o.promet);
+  remplirListe($('label-coute'), o.coute);
+}
+
+function remplirListe(ul, items) {
+  ul.replaceChildren(...items.map((t) => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    return li;
+  }));
 }
 
 const plusieurs = OEUVRES.length > 1;
@@ -106,6 +113,28 @@ document.addEventListener('keydown', (e) => {
 });
 
 afficherOeuvre(0);
+
+/* ---------- bulle de l'IA (ouverture / fermeture) ---------- */
+const bulle = $('kiosk');
+const btnTalk = $('talk');
+
+function ouvrirBulle(focus = true) {
+  bulle.hidden = false;
+  btnTalk.setAttribute('aria-expanded', 'true');
+  if (focus) (btnAsk.hidden ? btnReset : btnAsk).focus();
+}
+
+function fermerBulle() {
+  bulle.hidden = true;
+  btnTalk.setAttribute('aria-expanded', 'false');
+  btnTalk.focus();
+}
+
+btnTalk.addEventListener('click', () => (bulle.hidden ? ouvrirBulle() : fermerBulle()));
+$('close').addEventListener('click', fermerBulle);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !bulle.hidden) fermerBulle();
+});
 
 /* ---------- terminal de l'IA ---------- */
 const screen = $('kiosk-screen');
@@ -165,6 +194,7 @@ function afficherPanne() {
   ajouterMessage('msg-hint', INDICE_ESCAPE);
   btnAsk.hidden = true;
   btnReset.hidden = false;
+  $('talk-label').textContent = '⚠ IA HORS SERVICE';
 }
 
 async function poserQuestion() {
@@ -207,7 +237,8 @@ function redemarrer() {
   etat = { step: 0, broken: false };
   room.classList.remove('is-broken', 'is-breaking');
   screen.innerHTML = MESSAGE_ACCUEIL;
-  regler(0, null, '💬 Poser une question à l\'IA');
+  regler(0, null, '💬 Poser une question');
+  $('talk-label').textContent = '💬 Parler à l\'IA';
   btnReset.hidden = true;
   btnAsk.hidden = false;
   btnAsk.focus();
