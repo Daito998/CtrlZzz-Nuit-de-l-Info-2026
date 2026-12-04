@@ -2,7 +2,8 @@
    OVNI Room : même galerie que les autres salles
    (décor commun dans css/galerie.css). Le Chat-Soucoupe 1:1
    dans un cadre noir à passe-partout, et un cartel en laiton.
-   Appuyer sur le chat active son rayon et fait tomber des pelotes.
+   Mini-jeu : la soucoupe va et vient, un appui lâche une pelote,
+   trois pelotes dans le panier donnent le fragment SE.
    ========================================================= */
 
 :root {
@@ -72,6 +73,17 @@
   overflow: hidden;
 }
 
+/* calque mobile : la soucoupe (image carrée) se déplace en translateX */
+.ovni {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .ovni-layer {
   position: absolute;
   inset: 0;
@@ -81,7 +93,7 @@
   object-fit: contain;
   user-select: none;
   pointer-events: none;
-  transition: opacity 0.12s ease, filter 0.18s ease;
+  transition: opacity 120ms cubic-bezier(.2, .7, .2, 1), filter 220ms cubic-bezier(.2, .7, .2, 1);
 }
 
 .ovni-kidnap {
@@ -100,47 +112,85 @@
   filter: brightness(1.06) drop-shadow(0 0 10px rgba(255, 245, 190, 0.25));
 }
 
-/* zone cliquable sur le chat et sa soucoupe */
+/* tout le tableau est le bouton « lâcher une pelote » */
 .saucer-btn {
   position: absolute;
-  left: 15%;
-  top: 1%;
-  width: 70%;
-  height: 37%;
+  inset: 0;
   padding: 0;
   border: 0;
-  border-radius: 50% / 44%;
   background: transparent;
   cursor: pointer;
-  z-index: 2;
+  z-index: 4;
   -webkit-tap-highlight-color: transparent;
 }
 
 .saucer-btn:focus-visible {
   outline: 3px solid #b98f3c;
-  outline-offset: 4px;
+  outline-offset: -3px;
 }
 
-/* ---------- Pelotes de laine ---------- */
-.pelote-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
+/* ---------- Panier ---------- */
+.panier {
+  position: absolute;
+  left: 0;
+  bottom: 4%;
+  width: 20%;
+  height: auto;
+  z-index: 2;
   pointer-events: none;
-  overflow: hidden;
+  transition: transform 420ms cubic-bezier(.2, .7, .2, 1);
+}
+
+/* fragment livré (texte gravé) */
+.ovni-fragment {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panier,
+  .ovni-layer { transition: none; }
+}
+
+/* ---------- Pelotes de laine (dans le tableau) ---------- */
+.pelote-zone {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .pelote {
   position: absolute;
   left: 0;
   top: 0;
+  width: 10%;
   height: auto;
   will-change: transform;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3));
-  transition: opacity 0.6s;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+  transition: opacity 280ms cubic-bezier(.2, .7, .2, 1);
 }
-.pelote.is-settling { transition: transform 0.3s ease-out, opacity 0.6s; }
 .pelote.is-leaving { opacity: 0; }
+
+/* ---------- Score, en haut à droite du tableau ---------- */
+.ovni-score {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  z-index: 3;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(236, 230, 220, 0.12);
+  color: #ece6dc;
+  font-family: var(--ui);
+  font-size: 13px;
+  pointer-events: none;
+}
+.ovni-score b { font-variant-numeric: tabular-nums; }
 
 /* ---------- Cartel : plaque de laiton gravée ---------- */
 .label {

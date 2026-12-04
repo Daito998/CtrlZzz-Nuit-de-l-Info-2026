@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OVNI Room, Musée Temporel</title>
-  <meta name="description" content="Le Chat-Soucoupe : appuyez sur le chat dans sa soucoupe pour allumer son rayon et faire tomber des pelotes de laine.">
+  <meta name="description" content="Le Chat-Soucoupe : lâchez des pelotes de laine depuis la soucoupe et visez le panier.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/galerie.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../css/escape.css">
 </head>
-<body>
+<body data-escape="ovni">
   <div class="room">
 
     <!-- Plafond + spots encastrés -->
@@ -33,30 +34,46 @@
         <figure class="frame">
           <div class="mat">
             <div class="screen" id="screen">
-              <img
-                id="ovni-img"
-                class="ovni-layer ovni-normal"
-                src="./ChatSecoupe.png"
-                width="860"
-                height="860"
-                alt="Chat extraterrestre vert à antennes pilotant une soucoupe volante bleue"
-                draggable="false"
-              >
-              <img
-                id="ovni-img-kidnap"
-                class="ovni-layer ovni-kidnap"
-                src="./chatSecoupeQuiKidnaplesGens.png"
-                width="860"
-                height="860"
-                alt=""
-                aria-hidden="true"
-                draggable="false"
-              >
+              <div class="ovni" id="ovni">
+                <img
+                  class="ovni-layer ovni-normal"
+                  src="./ChatSecoupe.png"
+                  width="860"
+                  height="860"
+                  alt="Chat extraterrestre vert à antennes pilotant une soucoupe volante bleue"
+                  draggable="false"
+                >
+                <img
+                  class="ovni-layer ovni-kidnap"
+                  src="./chatSecoupeQuiKidnaplesGens.png"
+                  width="860"
+                  height="860"
+                  alt=""
+                  aria-hidden="true"
+                  draggable="false"
+                >
+              </div>
+              <div class="pelote-zone" id="pelote-zone" aria-hidden="true"></div>
+              <!-- Panier en osier (dessin maison) -->
+              <svg class="panier" id="panier" viewBox="0 0 100 60" aria-hidden="true">
+                <path d="M6 14 L16 56 Q17 59 21 59 L79 59 Q83 59 84 56 L94 14 Z" fill="#a8743a"/>
+                <g stroke="#7a4f22" stroke-width="2.2" fill="none" stroke-linecap="round">
+                  <path d="M9 26 Q50 32 91 26"/>
+                  <path d="M12 38 Q50 44 88 38"/>
+                  <path d="M14 49 Q50 54 86 49"/>
+                  <path d="M30 15 L33 58"/>
+                  <path d="M50 16 L50 59"/>
+                  <path d="M70 15 L67 58"/>
+                </g>
+                <ellipse cx="50" cy="13" rx="45" ry="6" fill="none" stroke="#7a4f22" stroke-width="4"/>
+              </svg>
+              <p class="ovni-score">Panier&nbsp;: <b id="score">0</b>&nbsp;sur&nbsp;3</p>
+              <p class="escape-revele ovni-fragment" id="ovni-fragment" hidden>Fragment <strong>SE</strong></p>
               <button
                 type="button"
                 class="saucer-btn"
                 id="saucer-btn"
-                aria-label="Appuyer sur le chat dans sa soucoupe pour faire tomber des pelotes de laine"
+                aria-label="Lâcher une pelote de laine depuis la soucoupe"
               ></button>
             </div>
           </div>
@@ -71,9 +88,9 @@
           <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
 
           <p class="label-text">
-            Venue d'une galaxie lointaine, cette soucoupe pilotée par un chat extraterrestre semble
-            inoffensive… jusqu'à ce qu'on clique dessus. Son rayon d'enlèvement s'active alors pour
-            larguer des pelotes de laine sur tout le musée.
+            Un chat extraterrestre patrouille en soucoupe au-dessus d'un panier. Cliquez sur le
+            tableau&nbsp;: son rayon lâche une pelote de laine. Trois pelotes dedans, et il livre
+            un&nbsp;fragment.
           </p>
 
           <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
@@ -104,10 +121,9 @@
     <div class="floor" aria-hidden="true"></div>
   </div>
 
-  <!-- Calque où tombent les pelotes de laine -->
-  <div class="pelote-layer" id="pelote-layer" aria-hidden="true"></div>
   <p class="sr-only" id="annonce" aria-live="polite"></p>
 
+  <script src="../../js/escape.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
