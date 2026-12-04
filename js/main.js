@@ -22,37 +22,44 @@ scene.add(dirLight);
 // Vérifie bien que 'cam' et 'mesh' correspondent aux noms exacts dans Blender
 const stops = [
     {
-        cam: 'Stop_0',
-        mesh: 'Tableau_1',
+        cam: 'Stop_0'
+    },
+    {
+        cam: 'Stop_1',
+        mesh: 'Tableau_0',
         title: 'AI Room',
         url: './salles/ai-room/index.html'
     },
     {
-        cam: 'Stop_1',
-        mesh: 'Tableau_2',
+        cam: 'Stop_2',
+        mesh: 'Porte_0',
+        title: '?',
+        url: './defis/defis1/index.html'
+    },
+    {
+        cam: 'Stop_3',
+        mesh: 'Tableau_4',
         title: 'Blob Room',
         url: './salles/blob-room/index.html'
     },
     {
-        cam: 'Stop_2',
-        mesh: 'Tableau_4',
-        title: 'Porte 1 — Salle annexe',
-        url: './defis/defi-1/index.html'
-    },
-    {
-        cam: 'Stop_3',
-        mesh: 'Porte_1',
-        period: 'Défi Nuit de l’Info',
-        title: 'Porte 2 — Expérience interactive',
-        url: './defis/defi-2/index.html'
-    },
-    {
         cam: 'Stop_4',
-        mesh: 'Tableau_4',
-        period: '2026 - 2046',
-        title: 'Demain et après',
-        url: './salles/salle-3/index.html'
-    }
+        mesh: 'Tableau_6',
+        title: 'Toaster Room',
+        url: './salles/toaster-room/index.html'
+    },
+    {
+        cam: 'Stop_5',
+        mesh: 'Tableau_7',
+        title: 'Flying Car Room',
+        url: './salles/voiture-room/index.html'
+    },
+    {
+        cam: 'Stop_6',
+        mesh: 'Porte_1',
+        title: '?',
+        url: './defis/defi2/index.html'
+    },
 ];
 
 const cameraMap = {};
