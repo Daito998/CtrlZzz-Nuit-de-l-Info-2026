@@ -60,6 +60,12 @@ const stops = [
         title: '?',
         url: './defis/defi2/index.html'
     },
+    {
+        cam: 'Stop_7',
+        mesh: 'Tableau_9',
+        title: 'Ovni Room',
+        url: './salles/ovni-room/index.html'
+    },
 ];
 
 const cameraMap = {};
