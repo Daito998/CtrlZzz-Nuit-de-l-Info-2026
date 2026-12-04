@@ -44,7 +44,7 @@
   /* ---------- démarrage ---------- */
   const chatpristi = window.Chatpristi.demarrer({
     pose: 'hoverboard',
-    poseEnvol: 'hoverboard',
+    poseEnvol: 'astroChat',
     funFacts: FUN_FACTS,
     textes: { clippy: CLIPPY }
   });
