@@ -49,7 +49,7 @@ export function rechercherOeuvres(m: Musee, q: RechercheInput) {
     if (q.annee_min !== undefined && o.annee < q.annee_min) continue;
     if (q.annee_max !== undefined && o.annee > q.annee_max) continue;
     const tags = o.tags.map(normaliser);
-    if (theme && !tags.some((t) => t.includes(theme) || theme.includes(t))) continue;
+    if (theme && !tags.some((t) => t === theme || (theme.length >= 3 && t.includes(theme)))) continue;
     let score = 1;
     if (mots.length) {
       const champs = [normaliser(o.titre), tags.join(" "), normaliser(o.resume), normaliser(`${o.description} ${o.artiste ?? ""}`)];

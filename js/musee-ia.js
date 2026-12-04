@@ -48,7 +48,7 @@ function afficher(titre, texte, boutons = []) {
   sousTitre.replaceChildren();
   if (!titre && !texte) { sousTitre.hidden = true; return; }
   if (titre) sousTitre.append(Object.assign(document.createElement('b'), { textContent: titre }));
-  if (texte) sousTitre.append(document.createTextNode(texte));
+  if (texte) sousTitre.append(document.createTextNode(`Guide IA : ${texte}`)); // toujours signalé comme écrit par une IA
   if (boutons.length) {
     const ligne = document.createElement('div');
     for (const [label, action] of boutons) {

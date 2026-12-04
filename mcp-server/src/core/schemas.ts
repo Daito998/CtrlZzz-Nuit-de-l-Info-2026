@@ -69,7 +69,10 @@ export const SouvenirInput = z.object({
 
 export const CODE_ECRAN = /^[A-HJ-NP-Z2-9]{6}$/;
 export const GuiderInput = z.object({
-  code_ecran: z.string().regex(CODE_ECRAN, "code d'écran invalide (6 caractères affichés en haut à droite du musée)").describe("Code de 6 caractères affiché sur l'écran du musée."),
+  code_ecran: z.preprocess(
+    (v) => (typeof v === "string" ? v.trim().toUpperCase() : v),
+    z.string().regex(CODE_ECRAN, "code d'écran invalide (6 caractères affichés en bas à droite du musée)"),
+  ).describe("Code de 6 caractères affiché en bas à droite de l'écran du musée."),
   oeuvre_id: IdOeuvre.describe("Œuvre vers laquelle emmener l'écran."),
   commentaire: z.string().max(300).optional().describe("Phrase du guide affichée en sous-titre."),
 }).strict();

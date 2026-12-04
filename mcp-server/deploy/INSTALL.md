@@ -45,7 +45,7 @@ sed 's#__DEPLOY_PATH__#/var/www/musee#' /var/www/musee/mcp-server/deploy/musee-m
 sudo loginctl enable-linger "$USER"      # le service tourne même sans session ouverte
 systemctl --user daemon-reload
 systemctl --user enable --now musee-mcp
-curl -s http://127.0.0.1:3000/health     # → {"ok":true,...,"oeuvres":6,"salles":6}
+curl -s http://127.0.0.1:3000/health     # → {"ok":true,...,"oeuvres":6,"salles":7}
 journalctl --user -u musee-mcp -n 20     # en cas de souci
 ```
 

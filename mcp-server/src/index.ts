@@ -18,10 +18,14 @@ import { enregistrerOutilsAction } from "./tools/actions.js";
 import { enregistrerOutilsLecture, enregistrerPrompts } from "./tools/lecture.js";
 
 const VERSION = "1.0.0";
-const INSTRUCTIONS =
+const DEBUT = {
+  classique: "Pour découvrir le musée, commencez par lister_salles. ",
+  code: "Pour découvrir le musée, utilisez explorer_musee (par ex. `async () => musee.listerSalles()`). ",
+};
+const instructions = (mode: Mode) =>
   "Serveur du Musée Temporel, musée virtuel des réussites de l'Humanité (2006-2046), fait de salles interactives. " +
   "Les œuvres avec fiction=true sont des « souvenirs du futur » imaginés par l'équipe : précisez-le toujours. " +
-  "Pour découvrir le musée, commencez par lister_salles. Donnez les liens renvoyés pour que l'utilisateur voie les salles. " +
+  DEBUT[mode] + "Donnez les liens renvoyés pour que l'utilisateur voie les salles. " +
   "Pour faire visiter en direct, demandez le code d'écran affiché sur le musée et utilisez guider_ecran. " +
   "Le musée contient un escape game (« NÖOGENÈSE », salle Nöogène) : ne donnez jamais les solutions " +
   "(lettres des fragments, mot caché, bonnes réponses), seulement des indices qui aident à chercher. " +
@@ -32,7 +36,7 @@ type Mode = "classique" | "code";
 function creerServeurMcp(mode: Mode): McpServer {
   const server = new McpServer(
     { name: mode === "code" ? "musee-temporel-code" : "musee-temporel", title: "Musée Temporel", version: VERSION },
-    { instructions: INSTRUCTIONS },
+    { instructions: instructions(mode) },
   );
   if (mode === "code") enregistrerCodeMode(server);
   else enregistrerOutilsLecture(server);

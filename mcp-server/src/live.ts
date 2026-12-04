@@ -12,16 +12,20 @@ import { WebSocketServer, type WebSocket } from "ws";
 import { config } from "./config.js";
 import { CODE_ECRAN } from "./core/schemas.js";
 import { codeAleatoire } from "./core/store.js";
+import { autoriser } from "./core/ratelimit.js";
 
 interface Ecran {
   cle: string;
   ws: WebSocket | null;
+  ip: string;
   enAttente: string | null;
   expire: number;
 }
 
 const ecrans = new Map<string, Ecran>();
-const MAX_ECRANS = 200;
+const MAX_ECRANS = 500;
+const MAX_ECRANS_PAR_IP = 3;       // un hall, un vidéoprojecteur, un téléphone : largement assez
+const NOUVEAUX_CODES_PAR_MIN = 10; // par IP
 const RESERVATION_MS = 2 * 60_000;
 
 export interface CommandeEcran {
@@ -49,6 +53,8 @@ export function brancherLive(serveur: Server) {
     const origine = req.headers.origin ?? "";
     if (config.siteOrigins.length && !config.siteOrigins.includes(origine)) return refuser(socket, "403 Forbidden");
 
+    // IP réelle derrière nginx (X-Forwarded-For posé par le proxy), sinon l'IP de la connexion
+    const ip = (config.trustProxy ? String(req.headers["x-forwarded-for"] ?? "").split(",").pop()?.trim() : "") || req.socket.remoteAddress || "?";
     const code = url.searchParams.get("code") ?? "";
     const cle = url.searchParams.get("cle") ?? "";
     let ecran: Ecran | undefined;
@@ -58,8 +64,12 @@ export function brancherLive(serveur: Server) {
       codeFinal = code; // reconnexion après changement de page
     } else {
       if (ecrans.size >= MAX_ECRANS) return refuser(socket, "503 Service Unavailable");
+      if (!autoriser(`live:${ip}`, NOUVEAUX_CODES_PAR_MIN)) return refuser(socket, "429 Too Many Requests");
+      let parIp = 0;
+      for (const e of ecrans.values()) if (e.ip === ip && e.ws) parIp++; // écrans ouverts en même temps
+      if (parIp >= MAX_ECRANS_PAR_IP) return refuser(socket, "429 Too Many Requests");
       do codeFinal = codeAleatoire(6); while (ecrans.has(codeFinal));
-      ecran = { cle: randomBytes(16).toString("base64url"), ws: null, enAttente: null, expire: 0 };
+      ecran = { cle: randomBytes(16).toString("base64url"), ws: null, ip, enAttente: null, expire: 0 };
       ecrans.set(codeFinal, ecran);
     }
 

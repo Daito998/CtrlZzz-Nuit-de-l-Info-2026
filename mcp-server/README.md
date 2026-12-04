@@ -25,7 +25,9 @@ N'activez qu'une des deux adresses sur un même client.
 - **Claude Code** : `claude mcp add --transport http musee https://<site>/mcp`
 - **Claude.ai / Claude Desktop** : *Paramètres → Connecteurs → Ajouter un connecteur personnalisé*, URL `https://<site>/mcp/code`
 - **ChatGPT** : *Paramètres → Applications et connecteurs → Mode développeur → Créer*, URL `https://<site>/mcp/code`, sans authentification
-- **Cursor / VS Code** (`.cursor/mcp.json` ou `.vscode/mcp.json`) : `{ "mcpServers": { "musee": { "url": "https://<site>/mcp" } } }`
+- Les connecteurs personnalisés de Claude.ai et le mode développeur de ChatGPT dépendent de l'abonnement, et demandent une URL publique en **HTTPS**
+- **Cursor** (`.cursor/mcp.json`) : `{ "mcpServers": { "musee": { "url": "https://<site>/mcp" } } }`
+- **VS Code** (`.vscode/mcp.json`) : `{ "servers": { "musee": { "type": "http", "url": "https://<site>/mcp" } } }`
 - **Tester sans IA** : `npx @modelcontextprotocol/inspector`, transport « Streamable HTTP »
 
 ### Faire guider le grand écran
@@ -59,10 +61,10 @@ En plus : la ressource `musee://oeuvres/{id}` (fiche en Markdown) et le prompt `
 |---|---|
 | Une IA casse quelque chose | Aucun tool ne supprime ni ne modifie le contenu. La seule écriture est un souvenir, qui passe en modération |
 | Entrées malveillantes | Chaque paramètre est validé par **Zod** en mode strict (champs inconnus refusés, années bornées, longueurs maximales). Les ids d'œuvres sont pris dans une **liste fermée** |
-| Action sans accord de l'humain | Le souvenir se dépose en deux temps, avec un jeton **HMAC** lié au texte exact et valable 5 min. Il est ensuite relu par l'équipe |
-| Injection de prompt | Les textes des visiteurs sont nettoyés (balises, liens, caractères invisibles). Les textes suspects vont en **quarantaine**, et ne sont **jamais** renvoyés aux IA, même s'ils ont été validés par erreur. Tout est balisé `<contenu_visiteur>` |
-| Fausse visite au nom du musée | Les liens de visite sont **signés** : un commentaire modifié est refusé |
-| Prendre la main sur un écran à distance | Il faut le code **affiché sur l'écran**. En plus, une clé secrète empêche de reprendre un code, et l'IA est limitée à une étape toutes les 1,5 s |
+| Action sans accord de l'humain | Le souvenir se dépose en deux temps, avec un jeton **HMAC** lié au texte exact, valable 5 min et **utilisable une seule fois**. Il est ensuite relu par l'équipe avant publication : c'est la vraie barrière, car la confirmation repose sur l'IA |
+| Injection de prompt | Les textes des visiteurs sont nettoyés (balises, liens, caractères invisibles). Un filtre (FR/EN, chiffres déguisés compris) envoie les textes suspects en **quarantaine** ; ils ne sont **jamais** renvoyés aux IA, même validés par erreur. Tout est balisé `<contenu_visiteur>`. Le filtre n'est pas infaillible : la relecture humaine reste obligatoire |
+| Fausse visite au nom du musée | Les liens de visite sont **signés** (impossible de les modifier). À la création, un titre ou un commentaire qui ressemble à une arnaque (paiement, lien, instructions) est refusé, et le site affiche toujours « Guide IA : » devant les commentaires |
+| Prendre la main sur un écran à distance | Il faut le code **affiché sur l'écran**. Une clé secrète empêche de reprendre un code, l'IA est limitée à une étape toutes les 1,5 s, et chaque IP ne peut ouvrir que 3 écrans (pas de saturation) |
 | Code exécuté par l'IA | Bac à sable **QuickJS (WebAssembly)** : pas de réseau, pas de fichiers, pas de secrets. Limites : 1,5 s, 32 Mo, 50 appels, 4 Ko de code |
 | Abus | Limites de requêtes par IP. Protection contre le DNS rebinding. Le serveur n'écoute que sur 127.0.0.1, derrière nginx en HTTPS |
 | XSS | Tout texte venant de l'IA est affiché avec `textContent` |
