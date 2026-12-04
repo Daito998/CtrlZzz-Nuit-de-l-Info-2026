@@ -1,5 +1,6 @@
 'use strict';
 
+/* Accueil (hub 3D) : Chatpristi présente le musée en quelques bulles rapides. */
 (function () {
   const chatpristi = window.Chatpristi.demarrer({
     pose: 'assis',
@@ -13,7 +14,17 @@
     ]
   });
 
-  setTimeout(() => {
-    chatpristi.dire("Bienvenue au Musée Temporel ! Moi, c’est Chatpristi. Choisis une salle pour commencer la visite.");
-  }, 1200);
+  /* présentation express : une bulle courte toutes les ~3,5 s */
+  const PRESENTATION = [
+    'Bienvenue au Musée Temporel ! Moi, c’est Chatpristi, ton guide.',
+    'Ici, on expose 40 ans de réussites de l’Humanité : de 2006 à aujourd’hui… et jusqu’en 2046.',
+    'Le but : te donner envie de construire le futur. Attention, certaines œuvres sont des souvenirs du futur !',
+    'Ce musée a été imaginé par l’équipe Ctrl Zzz pour la Nuit de l’Info 2026.',
+    'Utilise Suivant et Précédent, puis clique sur un tableau pour entrer dans une salle.'
+  ];
+  const DUREE_BULLE = 3500;
+
+  PRESENTATION.forEach((phrase, i) => {
+    setTimeout(() => chatpristi.dire(phrase, { duree: DUREE_BULLE - 200 }), 800 + i * DUREE_BULLE);
+  });
 })();
