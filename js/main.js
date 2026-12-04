@@ -60,7 +60,7 @@ const stops = [
         mesh: 'Porte_1',
         invisible: true,
         title: 'All In Room',
-        url: './defi/all-in/index.html'
+        url: './defis/all_in/index.html'
     },
     {
         cam: 'Stop_7',
