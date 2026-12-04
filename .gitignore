@@ -1,0 +1,21 @@
+/NUIT INFO RESSOURCES/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+*.iml
+
+# Développement local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.swp
+*.swo
