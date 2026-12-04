@@ -1,0 +1,352 @@
+/* =========================================================
+   Toaster Room — même galerie que les autres salles.
+   Le grille-pain photographique sur son socle violet,
+   et une petite plaque blanche.
+   ========================================================= */
+
+:root {
+  --ceiling-top: #9a9590;
+  --ceiling-bottom: #b3aea9;
+  --cornice: #2a2725;
+  --wall: #d8d6d4;
+  --wall-shade: #c4c2c0;
+  --baseboard: #34302d;
+  --wood-1: #7a6656;
+  --wood-2: #6c5948;
+  --wood-joint: #4d3f33;
+  --ink: #1d1c1b;
+  --ink-soft: #5d5a57;
+  --violet-top: #6b4886;
+  --violet-front: #4d2f63;
+  --violet-side: #3c244e;
+  --light: rgba(255, 248, 230, 0.6);
+
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ceiling-h: 40px;
+  --floor-h: max(90px, 24vh);
+  --header-h: 36px;
+  --pad: clamp(16px, 2.4vw, 32px);
+  --gap: clamp(24px, 5vw, 80px);
+  --plaque-w: clamp(260px, 26vw, 320px);
+
+  /* hauteur du mur disponible au-dessus du socle */
+  --avail: calc(100vh - var(--ceiling-h) - 6px - 10px - var(--floor-h) - var(--header-h) - 28px);
+
+  /* largeur du grille-pain (image 794 × 611) */
+  --toaster-w: min(
+    calc(var(--avail) * 0.62 * 1.3),
+    calc(100vw - var(--plaque-w) - var(--gap) - 2 * var(--pad) - 40px),
+    540px
+  );
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.room {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: var(--ceiling-h) 6px minmax(0, 1fr) 10px var(--floor-h);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Plafond ---------- */
+.ceiling {
+  background: linear-gradient(var(--ceiling-top), var(--ceiling-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 8%;
+  position: relative;
+  z-index: 2;
+}
+
+.spot {
+  width: 78px;
+  height: 11px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: 0 0 12px 4px rgba(255, 250, 235, 0.9), 0 0 40px 14px rgba(255, 245, 220, 0.45);
+}
+
+.cornice {
+  background: var(--cornice);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Mur ---------- */
+.wall {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px var(--pad) 0;
+  background:
+    radial-gradient(ellipse 60% 18% at 50% 0, rgba(0, 0, 0, 0.06), transparent 70%),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall) 65%, var(--wall-shade) 100%);
+  isolation: isolate;
+}
+
+.wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 70% at 18% 0, var(--light), transparent 75%),
+    radial-gradient(ellipse 30% 80% at 50% 0, var(--light), transparent 75%),
+    radial-gradient(ellipse 26% 70% at 82% 0, var(--light), transparent 75%);
+}
+
+.wall-text {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.back-link {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.back-link:hover,
+.back-link:focus-visible { color: var(--ink); text-decoration: underline; }
+
+.wall-text h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #4a4744;
+}
+
+.exhibit {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--gap);
+}
+
+/* ---------- Grille-pain + socle ---------- */
+.toaster-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toaster {
+  position: relative;
+  display: block;
+  width: var(--toaster-w);
+  margin: 0 0 -4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.3));
+  transition: transform 0.12s ease;
+}
+.toaster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.toaster:hover { filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.3)) brightness(1.04); }
+.toaster:active,
+.toaster.is-pressed { transform: translateY(3px) scale(0.985); }
+.toaster:focus-visible {
+  outline: 3px solid #6b4886;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* lueur orange des fentes pendant la cuisson */
+.slot-glow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 2%;
+  height: 7%;
+  border-radius: 6px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 140, 40, 0.95), rgba(255, 80, 0, 0.35) 60%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.toaster.is-toasting .slot-glow { opacity: 1; }
+
+.pedestal-top {
+  width: calc(var(--toaster-w) * 1.25);
+  height: 22px;
+  background: linear-gradient(90deg, #7a559a, var(--violet-top));
+  transform: perspective(260px) rotateX(40deg);
+  transform-origin: bottom;
+  position: relative;
+  z-index: 1;
+}
+
+.pedestal-front {
+  width: calc(var(--toaster-w) * 1.25);
+  height: calc(3vh + 10px + var(--floor-h) * 0.6);
+  margin-bottom: calc(-10px - var(--floor-h) * 0.6);
+  background: linear-gradient(90deg, var(--violet-front) 86%, var(--violet-side) 86%);
+  box-shadow: 0 22px 18px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Plaque blanche ---------- */
+.plaque {
+  align-self: center;
+  position: relative;
+  width: var(--plaque-w);
+  padding: 16px 20px 15px;
+  background: linear-gradient(160deg, #ffffff, #f4f3f1);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 10px 20px -8px rgba(0, 0, 0, 0.3);
+}
+
+/* entretoises */
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2f2f2, #9a9a9a);
+}
+.plaque::before { left: 8px; }
+.plaque::after { right: 8px; }
+
+.plaque h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.plaque p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Plinthe + sol ---------- */
+.baseboard {
+  background: linear-gradient(var(--baseboard), #221f1d);
+  position: relative;
+  z-index: 2;
+}
+
+.floor {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--wood-2);
+}
+.floor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  right: -60%;
+  height: 520px;
+  transform-origin: top center;
+  transform: perspective(300px) rotateX(55deg);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 30%),
+    repeating-linear-gradient(90deg, transparent 0 79px, var(--wood-joint) 79px 81px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 81px, transparent 81px 162px, rgba(0, 0, 0, 0.05) 162px 243px),
+    linear-gradient(180deg, var(--wood-1), var(--wood-2));
+}
+
+/* ---------- Tartines ---------- */
+.toast-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.toast {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  will-change: transform;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3));
+  transition: opacity 0.6s;
+}
+.toast.is-settling { transition: transform 0.3s ease-out, opacity 0.6s; }
+.toast.is-leaving { opacity: 0; }
+
+.sr-only {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Téléphone en portrait ---------- */
+@media (max-width: 640px) {
+  :root {
+    /* le socle fait 1,25 × le grille-pain : il doit tenir dans 100vw - 32px */
+    --toaster-w: min(calc((100vw - 40px) / 1.25), 400px);
+  }
+
+  .room {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: var(--ceiling-h) 6px auto 10px 110px;
+  }
+
+  .wall { padding: 6px 16px 0; }
+
+  .exhibit {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding-top: 40vh;
+  }
+
+  .toaster-col { order: 0; }
+  .plaque { order: 1; width: 100%; max-width: 420px; margin-bottom: 24px; }
+
+  .pedestal-front {
+    height: 60px;
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toaster Room — Musée Temporel</title>
+  <meta name="description" content="Le grille-pain photographique : cliquez, une tartine sort avec un portrait grillé.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="room" id="room">
+
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html">← Retour au musée</a>
+        <h1>Toaster&nbsp;Room</h1>
+      </header>
+
+      <div class="exhibit">
+        <div class="toaster-col">
+          <button class="toaster" id="toaster" type="button" aria-label="Grille-pain photographique : cliquer pour griller un portrait">
+            <img src="./assets/toaster.webp" alt="" width="794" height="611" draggable="false">
+            <span class="slot-glow" aria-hidden="true"></span>
+          </button>
+          <div class="pedestal-top" id="pedestal-top" aria-hidden="true"></div>
+          <div class="pedestal-front" aria-hidden="true"></div>
+        </div>
+
+        <!-- Plaque : titre + 3 lignes -->
+        <aside class="plaque">
+          <h2>Grille-pain photographique</h2>
+          <p>Ctrl Zzz, 2026 · inox, pain de mie</p>
+          <p>Il fait ce que son nom indique.</p>
+          <p>Cliquez pour un portrait.</p>
+        </aside>
+      </div>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <!-- Calque où volent les tartines -->
+  <div class="toast-layer" id="toast-layer" aria-hidden="true"></div>
+  <p class="sr-only" id="annonce" aria-live="polite"></p>
+
+  <script src="./script.js"></script>
+</body>
+</html>
