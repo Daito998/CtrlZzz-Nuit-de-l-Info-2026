@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ROOM - Exposition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="museum-wall">
+    <div class="room-label">AI ROOM</div>
+
+    <div class="museum-frame">
+        <video id="artwork-video" src="voitureVolante.mp4" autoplay loop muted playsinline>
+            Votre navigateur ne supporte pas la balise vidéo.
+        </video>
+        <div class="video-controls">
+            <button id="btn-play" type="button">Pause</button>
+            <button id="btn-mute" type="button">Activer le son</button>
+        </div>
+    </div>
+
+    <aside class="brass-plaque">
+        <div class="plaque-author">COLLECTION NUMÉRIQUE</div>
+        <h1 class="plaque-title">De la fiction à la réalité</h1>
+        <div class="plaque-meta">2026 · installation vidéo, boucle 10 s<br>AI Room — Galerie Principale</div>
+
+        <div class="plaque-divider"><span>♦</span></div>
+
+        <p class="plaque-desc">
+            Le rêve humain de voler au volant a pris vie dans <em>Rocket League</em>, où des bolides propulsés défient la gravité. Le 15 octobre 2026, Elon Musk a concrétisé cette fiction en dévoilant le Tesla Roadster doté de propulseurs SpaceX.
+        </p>
+
+        <div class="plaque-divider"><span>♦</span></div>
+
+        <div class="plaque-columns">
+            <div>
+                <h3>PROMESSES</h3>
+                <ul>
+                    <li>+ Affranchir la gravité</li>
+                    <li>+ Propulseurs SpaceX</li>
+                    <li>+ Le jeu devient réel</li>
+                </ul>
+            </div>
+            <div>
+                <h3>REVERS</h3>
+                <ul>
+                    <li>– Production dès 2028</li>
+                    <li>– Usage hors route</li>
+                    <li>– Tarif élitiste</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+</main>
+
+<footer class="museum-floor"></footer>
+
+<script src="script.js"></script>
+</body>
+</html>

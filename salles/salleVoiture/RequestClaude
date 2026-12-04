@@ -1,0 +1,43 @@
+Tu es un développeur front-end senior et architecte UI/UX spécialisé dans la création d'expériences web immersives de type galerie d'art / musée virtuel (HTML5, CSS3 moderne, JavaScript Vanilla).
+
+### CONTEXTE DU PROJET
+Je développe une page d'exposition virtuelle située dans le dossier `salle2/` contenant actuellement :
+- `index.html`
+- `style.css`
+- `script.js`
+- `voitureVolante.mp4` (une vidéo au format 16:9 de 10 secondes)
+
+### OBJECTIF PRINCIPAL
+Refondre et corriger l'intégralité des fichiers (`index.html`, `style.css`, `script.js`) pour créer une salle d'exposition réaliste et esthétique directement inspirée de l'architecture et de l'ambiance visuelle de la salle "AI ROOM" de référence (mur de musée éclairé par un halo lumineux zénithal subtil, plinthe sombre, sol en parquet chaleureux avec effet de profondeur/perspective, cadre noir épais avec passe-partout blanc et ombres portées réalistes, accompagné à droite d'un cartel descriptif en laiton brossé doré fixé par 4 vis aux coins, avec filet intérieur, séparateurs à losange `♦` et double colonne).
+
+### CORRECTIONS ET EXIGENCES IMPÉRATIVES
+
+1. **Suppression de la mention "AI ROOM" :**
+   - Supprime complètement l'élément `<div class="room-label">AI ROOM</div>` du HTML ainsi que ses styles associés dans le CSS. Cette salle est dédiée à l'œuvre `voitureVolante` et ne doit pas afficher le titre de l'autre salle.
+
+2. **Résolution complète des bugs de lecture vidéo (`voitureVolante.mp4`) :**
+   - Actuellement, `voitureVolante.mp4` ne s'affiche pas ou ne se lit pas correctement dans le navigateur.
+   - **Dimensionnement :** Assure-toi que la balise `<video>` et son conteneur `.museum-frame` possèdent des dimensions explicites et responsives (`aspect-ratio: 16 / 9`, largeur calculée via `clamp()` ou `vw`/`max-width`) afin que le lecteur ne s'écrase jamais à `0px` pendant le chargement des métadonnées.
+   - **Compatibilité & Autoplay :** Configure la balise `<video>` avec `autoplay`, `loop`, `muted`, `playsinline` et `preload="auto"`.
+   - **Gestion d'erreurs & Diagnostic en JS (`script.js`) :**
+     - Force le déclenchement programmatique de `video.play()` au chargement (`loadeddata` / `canplay`) avec un bloc `try / catch` ou `.catch()` pour gérer les restrictions d'autoplay des navigateurs.
+     - Ajoute un écouteur d'événement `error` sur la vidéo : si le fichier est introuvable ou si le codec vidéo (ex: H.265/HEVC non supporté par Chrome/Firefox) échoue au décodage, affiche un message d'erreur clair et élégant directement dans le cadre (avec le code d'erreur exact `video.error.code`) plutôt qu'un écran noir silencieux.
+   - **Contrôles personnalisés fluides :** Rends les boutons Lecture/Pause et Son/Muet fiables, synchronisés avec l'état réel de la vidéo (`play`, `pause`, `volumechange`), et accessibles au clic sur la vidéo comme au clavier (barre Espace).
+
+3. **Fidélité visuelle à la template de référence (Direction Artistique) :**
+   - **Le mur :** Dégradé radial lumineux (`#f4f3ef` vers `#b8b4ac`) simulant un éclairage de galerie braqué sur les œuvres, avec une plinthe basse sombre (`#3a3734`) et une ombre portée au bas du mur.
+   - **Le cadre de musée :** Bordure noire mate épaisse (`#161616`), passe-partout blanc pur (`#ffffff`) avec ombre intérieure légère pour donner de l'épaisseur au carton, et double ombre portée extérieure réaliste sur le mur.
+   - **Le cartel en laiton brossé (`<aside class="brass-plaque">`) :**
+     - Texture métallique dorée réaliste (dégradé linéaire multi-stops + léger grain ou reflets satinés), bordure fine gravée à l'intérieur, et 4 têtes de vis positionnées précisément aux quatre coins (via des éléments dédiés ou pseudo-éléments fiables qui ne débordent pas quelle que soit la largeur).
+     - Typographie éditoriale : *Cormorant Garamond* pour les titres en italique et le texte, *Montserrat* en capitales espacées pour les surtitres et en-têtes de colonnes.
+     - Conserve exactement le contenu éditorial suivant sur la plaque :
+       - Surtitre : `COLLECTION NUMÉRIQUE`
+       - Titre : `De la fiction à la réalité`
+       - Métadonnées : `2026 · installation vidéo, boucle 10 s` / `Galerie Principale`
+       - Corps : `Le rêve humain de voler au volant a pris vie dans Rocket League, où des bolides propulsés défient la gravité. Le 15 octobre 2026, Elon Musk a concrétisé cette fiction en dévoilant le Tesla Roadster doté de propulseurs SpaceX.`
+       - Colonnes bas : `PROMESSES` (+ Affranchir la gravité, + Propulseurs SpaceX, + Le jeu devient réel) et `REVERS` (– Production dès 2028, – Usage hors route, – Tarif élitiste).
+   - **Le sol en parquet :** Lames de bois chaleureuses avec un dégradé d'ombre sous la plinthe pour ancrer la pièce dans l'espace.
+   - **Responsive :** Sur grands écrans, le cadre et le cartel sont côte à côte et centrés harmonieusement. Sur écrans plus étroits (`< 950px`), adapte proprement la mise en page (passage en colonne avec défilement autorisé) pour éviter tout chevauchement ou coupure.
+
+### FORMAT DE RÉPONSE ATTENDU
+Fournis uniquement les trois fichiers complets, propres, commentés et prêts à l'emploi (`index.html`, `style.css`, `script.js`), sans code tronqué ni placeholders.
