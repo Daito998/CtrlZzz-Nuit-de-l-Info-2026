@@ -2,7 +2,9 @@
 
 (function () {
   const chatpristi = window.Chatpristi.demarrer({
-    pose: 'hoverboard',
+    pose: 'assis',
+    poseParle: 'parle',
+    marche: true,
     funFacts: [
       "Sur l’affiche, le personnage qui tient un clavier lève les yeux vers un aigle à deux têtes.",
       "Le cartel met côte à côte les promesses de l’IA et leurs coûts.",

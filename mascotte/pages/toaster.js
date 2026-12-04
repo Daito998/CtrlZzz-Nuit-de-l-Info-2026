@@ -2,7 +2,9 @@
 
 (function () {
   const chatpristi = window.Chatpristi.demarrer({
-    pose: 'hoverboard',
+    pose: 'assis',
+    poseParle: 'parle',
+    marche: true,
     funFacts: [
       "Le cartel indique les matériaux de cette œuvre : inox et pain de mie.",
       "Chaque portrait est grillé sur une tartine. Regarde bien quand elle sort de la fente.",

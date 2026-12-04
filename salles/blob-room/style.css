@@ -259,8 +259,19 @@
 .sugar-bag.is-carried { transform: translate(-12%, -14%) rotate(-24deg); }
 
 /* curseur « pincée de sucre » quand on tient le sac */
+body.has-sugar,
 body.has-sugar .dish canvas {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='12' height='12' rx='2' fill='%23fff' stroke='%23999' stroke-width='1.2' transform='rotate(-12 15 15)'/%3E%3Cpath d='M11 12l7 0M11 15l7 0' stroke='%23e2e2e2' stroke-width='1'/%3E%3C/svg%3E") 15 15, crosshair;
+}
+
+/* calque où le blob déborde de sa boîte (pseudopode, sucre posé dehors) */
+#blob-dehors {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 42;            /* au-dessus de Chatpristi (40) et de sa pelote : on voit le blob le toucher */
+  pointer-events: none;
 }
 
 .pedestal-top {

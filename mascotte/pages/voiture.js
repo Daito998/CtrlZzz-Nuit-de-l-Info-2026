@@ -2,7 +2,9 @@
 
 (function () {
   const chatpristi = window.Chatpristi.demarrer({
-    pose: 'hoverboard',
+    pose: 'assis',
+    poseParle: 'parle',
+    marche: true,
     funFacts: [
       "Le cartel rapproche les voitures propulsées de Rocket League du projet de Roadster à propulseurs.",
       "La vidéo tourne en boucle. Regarde où la voiture prend son élan avant d’entrer dans la boucle.",

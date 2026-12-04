@@ -2,7 +2,9 @@
 
 (function () {
   const chatpristi = window.Chatpristi.demarrer({
-    pose: 'hoverboard',
+    pose: 'assis',
+    poseParle: 'parle',
+    marche: true,
     funFacts: [
       'Envie de mettre la main à la pâte ? Dans la Blob Room, tu peux nourrir le blob.',
       'Si tu as un creux, le grille-pain du musée te prépare une tartine avec un portrait.',

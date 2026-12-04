@@ -24,6 +24,13 @@
   align-items: flex-start;
   gap: 8px;
   max-width: min(360px, calc(100vw - 16px));
+}
+
+/* hors Fusion : plus grand, il marche au sol (translateX posé par le script) */
+.cp--marcheur {
+  --cp-taille: clamp(170px, 28vh, 260px);
+  bottom: 0;
+  max-width: none;
   pointer-events: none;           /* seuls les éléments visibles captent les clics */
 }
 .cp > * { pointer-events: auto; }
@@ -99,6 +106,7 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+.cp-img.is-gauche { transform: scaleX(-1); }   /* il marche vers la gauche */
 .cp[data-pose="joue"] .cp-img,
 .cp[data-pose="endormi"] .cp-img { width: calc(var(--cp-taille) * 1.25); }
 
@@ -258,8 +266,8 @@
 /* ---------- pelote ---------- */
 .cp-pelote {
   position: fixed;
-  right: clamp(16px, 4vw, 64px);
-  bottom: clamp(16px, 9vh, 96px);   /* posée au sol, à droite */
+  left: 0;
+  top: 0;                           /* position et rotation posées par le script (physique) */
   z-index: 41;
   width: 80px;
   height: 80px;
@@ -269,8 +277,8 @@
   border-radius: 999px;
   cursor: grab;
   touch-action: none;
-  animation: cp-entree 220ms var(--cp-courbe);
 }
+.cp-pelote[hidden] { display: none; }
 .cp-pelote img {
   display: block;
   width: 100%;
@@ -278,8 +286,7 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-.cp-pelote.is-glisse { cursor: grabbing; }
-.cp-pelote.is-retour { transition: transform 220ms var(--cp-courbe); }
+.cp-pelote.is-tenue { cursor: grabbing; }
 
 /* ---------- focus clavier : visible et instantané ---------- */
 .cp-chat:focus-visible,
@@ -325,6 +332,7 @@
 /* ---------- petits écrans ---------- */
 @media (max-width: 600px) {
   .cp { --cp-taille: 110px; }
+  .cp--marcheur { --cp-taille: 140px; }
   .cp-menu { width: 170px; }
   .cp-desc { width: 180px; }
   .cp-pelote { width: 64px; height: 64px; }
@@ -333,11 +341,9 @@
 /* ---------- mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {
   .cp-bulle,
-  .cp-reglages,
-  .cp-pelote { animation: none; }
+  .cp-reglages { animation: none; }
   .cp-bulle.is-sortie { animation: none; }
-  .cp-menu,
-  .cp-pelote.is-retour { transition: none; transform: none; }
+  .cp-menu { transition: none; transform: none; }
   .cp-desc { transition: none; transform: translate(0, -50%); }
   .cp.is-envol .cp-chat { animation: cp-fondu 420ms var(--cp-courbe) forwards; }
 }
