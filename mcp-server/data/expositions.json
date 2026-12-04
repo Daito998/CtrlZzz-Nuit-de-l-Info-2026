@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ai-room",
+    "titre": "AI Room",
+    "description": "Salle de l'intelligence artificielle : une affiche sur le pouvoir des algorithmes, et une IA de salle qui s'agace si on insiste.",
+    "url": "./salles/ai-room/index.html"
+  },
+  {
+    "id": "blob-room",
+    "titre": "Blob Room",
+    "description": "Le blob (Physarum polycephalum), organisme sans cerveau devenu en 2038 la source d'un procédé de rajeunissement.",
+    "url": "./salles/blob-room/index.html"
+  },
+  {
+    "id": "toaster-room",
+    "titre": "Toaster Room",
+    "description": "Un grille-pain photographique qui imprime le portrait des membres de l'équipe sur du pain de mie.",
+    "url": "./salles/toaster-room/index.html"
+  },
+  {
+    "id": "voiture-room",
+    "titre": "Voiture Room",
+    "description": "Installation vidéo « De la fiction à la réalité » : de Rocket League à la voiture volante.",
+    "url": "./salles/voiture-room/index.html"
+  },
+  {
+    "id": "ovni-room",
+    "titre": "OVNI Room",
+    "description": "Collection féline et spatiale : une soucoupe pilotée par un chat extraterrestre, qui largue des pelotes de laine.",
+    "url": "./salles/ovni-room/index.html"
+  },
+  {
+    "id": "fusion-room",
+    "titre": "Fusion Room",
+    "description": "Le Soleil en bouteille : la première fusion nucléaire à gain net, et un réacteur miniature à piloter.",
+    "url": "./salles/fusion-room/index.html"
+  },
+  {
+    "id": "noogene-room",
+    "titre": "Nöogène (escape game)",
+    "description": "Salle finale de l'escape game « NÖOGENÈSE » : la porte est verrouillée par trois épreuves de cybersécurité (code César, hameçonnage, mot de passe), puis il faut remettre dans l'ordre chronologique les cinq fragments trouvés dans les autres salles.",
+    "url": "./salles/noogene-room/index.html"
+  }
+]

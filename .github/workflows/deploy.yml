@@ -1,0 +1,53 @@
+name: Deploy to webinfo
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Serveur MCP : compilé ici, envoyé tout prêt (dist/ + dépendances de prod, sans module natif)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp-server/package-lock.json
+
+      - name: Build du serveur MCP
+        working-directory: mcp-server
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm prune --omit=dev
+
+      - name: Vérifier la destination
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          # avec rsync --delete, un chemin vide ou "/" effacerait le serveur
+          if [ -z "$DEPLOY_PATH" ] || [ "$DEPLOY_PATH" = "/" ]; then
+            echo "::error::Le secret DEPLOY_PATH est vide ou vaut /"; exit 1
+          fi
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy with rsync
+        run: |
+          rsync -avz --delete --exclude='.git' --exclude='.github' \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" \
+            ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/
+
+      - name: Redémarrer le serveur MCP
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            'export XDG_RUNTIME_DIR=/run/user/$(id -u); if systemctl --user is-enabled musee-mcp >/dev/null 2>&1; then systemctl --user restart musee-mcp && echo "MCP redémarré"; else echo "Service musee-mcp pas encore installé : site déployé, MCP ignoré"; fi'
