@@ -1,7 +1,7 @@
 /**
  * musee-ia.js — le « guide IA » du hall 3D (serveur MCP du musée).
  *
- * - Bouton « Laisser une IA me guider » : ouvre une connexion /live et affiche un code d'écran.
+ * - Bouton 🤖 dans le bandeau du bas : ouvre une connexion /live et affiche un code d'écran.
  *   Une IA (tool MCP guider_ecran) déplace alors la caméra jusqu'au tableau, ouvre la salle
  *   et affiche son commentaire en sous-titre.
  * - Lien #visite=… (tool creer_visite_guidee) : visite guidée étape par étape, signature vérifiée par le serveur.
@@ -21,12 +21,12 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 /* ---------- interface ---------- */
 const style = document.createElement('style');
 style.textContent = `
-.mia-bouton{position:fixed;left:1rem;bottom:1rem;z-index:150;font:600 .95rem system-ui,sans-serif;padding:.7em 1.1em;
-  border-radius:999px;border:1px solid #c9a227;background:#14110b;color:#f3e6b5;cursor:pointer;box-shadow:0 4px 18px #0006}
-.mia-bouton:focus-visible{outline:3px solid #f3e6b5;outline-offset:2px}
-.mia-code{position:fixed;right:1rem;bottom:1rem;z-index:150;font:700 1.3rem ui-monospace,monospace;padding:.5em .9em;
-  background:#14110b;color:#f3e6b5;border:2px solid #c9a227;border-radius:.5em;letter-spacing:.15em}
-.mia-code small{display:block;font:500 .7rem system-ui,sans-serif;letter-spacing:0;opacity:.8}
+#hud .mia-separateur{align-self:stretch;width:1px;background:rgba(255,255,255,.15)}
+#hud .mia-bouton{padding:10px 14px;font-size:1.1rem;line-height:1}
+#hud .mia-bouton[aria-pressed="true"]{background:#3b82f6}
+#hud .mia-bouton:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.mia-code{font:700 1rem ui-monospace,monospace;letter-spacing:.12em;color:#fff;white-space:nowrap}
+.mia-code small{display:block;font:500 .7rem system-ui,sans-serif;letter-spacing:0;color:#93c5fd}
 .mia-sous-titre{position:fixed;left:50%;bottom:6.5rem;transform:translateX(-50%);z-index:150;max-width:min(46rem,90vw);
   padding:.8em 1.2em;background:#000d;color:#fff;font:1.1rem/1.45 system-ui,sans-serif;border-radius:.6em;text-align:center}
 .mia-sous-titre b{display:block;color:#f3e6b5;font-size:.85rem;margin-bottom:.2em}
@@ -34,13 +34,24 @@ style.textContent = `
 [hidden]{display:none!important}`;
 document.head.append(style);
 
-const bouton = Object.assign(document.createElement('button'), { className: 'mia-bouton', type: 'button', textContent: 'Laisser une IA me guider' });
+// bouton discret intégré au bandeau du bas (même style que Précédent / Suivant)
+const LIBELLE_OFF = 'Connecter mon IA : afficher un code pour qu’une IA guide la visite';
+const LIBELLE_ON = 'Déconnecter l’IA';
+const bouton = Object.assign(document.createElement('button'), { className: 'secondary mia-bouton', type: 'button', textContent: '🤖' });
+bouton.setAttribute('aria-label', LIBELLE_OFF);
+bouton.setAttribute('aria-pressed', 'false');
+bouton.title = 'Connecter mon IA (MCP)';
 const badge = Object.assign(document.createElement('div'), { className: 'mia-code', hidden: true });
 badge.setAttribute('aria-live', 'polite');
+const separateur = Object.assign(document.createElement('div'), { className: 'mia-separateur' });
+separateur.setAttribute('aria-hidden', 'true');
 const sousTitre = Object.assign(document.createElement('div'), { className: 'mia-sous-titre', hidden: true });
 sousTitre.setAttribute('role', 'status');
 sousTitre.setAttribute('aria-live', 'polite');
-document.body.append(bouton, badge, sousTitre);
+const hud = document.getElementById('hud');
+if (hud) hud.append(separateur, badge, bouton);
+else document.body.append(badge, bouton); // page sans bandeau : rare, on reste fonctionnel
+document.body.append(sousTitre);
 // le hall 3D écoute les clics sur toute la fenêtre (tableaux cliquables) : nos boutons ne doivent pas les déclencher
 for (const el of [bouton, badge, sousTitre]) el.addEventListener('click', (e) => e.stopPropagation());
 
@@ -86,9 +97,12 @@ function connecter() {
     let msg; try { msg = JSON.parse(ev.data); } catch { return; }
     if (msg.type === 'code' && /^[A-HJ-NP-Z2-9]{6}$/.test(msg.code)) {
       ecrire(CLE_ECRAN, { code: msg.code, cle: msg.cle });
-      badge.replaceChildren(document.createTextNode(msg.code), Object.assign(document.createElement('small'), { textContent: 'code à donner à votre IA' }));
+      badge.replaceChildren(Object.assign(document.createElement('small'), { textContent: 'Code pour votre IA :' }), document.createTextNode(` ${msg.code}`));
+      badge.dataset.code = msg.code;
       badge.hidden = false;
-      bouton.textContent = 'Arrêter le guide IA';
+      bouton.setAttribute('aria-pressed', 'true');
+      bouton.setAttribute('aria-label', `${LIBELLE_ON} (code ${msg.code})`);
+      bouton.title = LIBELLE_ON;
     }
     if (msg.type === 'aller_a' && msg.oeuvre && typeof msg.oeuvre.url === 'string') {
       if (new URL(msg.oeuvre.url, location.href).origin !== location.origin) return; // jamais vers un autre site
@@ -101,7 +115,9 @@ function arreter() {
   ecrire(CLE_ECRAN, null);
   ws?.close();
   badge.hidden = true;
-  bouton.textContent = 'Laisser une IA me guider';
+  bouton.setAttribute('aria-pressed', 'false');
+  bouton.setAttribute('aria-label', LIBELLE_OFF);
+  bouton.title = 'Connecter mon IA (MCP)';
   afficher('', '');
 }
 bouton.addEventListener('click', () => (lire(CLE_ECRAN) ? arreter() : connecter()));

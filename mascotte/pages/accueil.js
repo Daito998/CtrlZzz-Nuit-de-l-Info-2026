@@ -3,8 +3,8 @@
 /* =========================================================
    Accueil (hub 3D) : introduction obligatoire par Chatpristi.
    Le chat, allongé, présente le musée phrase par phrase.
-   Le musée reste bloqué derrière jusqu'à la fin ; un bouton
-   apparaît alors pour entrer. Ensuite le chat quitte le hall :
+   Le musée reste bloqué derrière jusqu'à la fin (ou « Passer ») ;
+   un bouton apparaît alors pour entrer. Ensuite le chat quitte le hall :
    on le retrouve dans chaque salle (mascotte/pages/<salle>.js).
    ========================================================= */
 (function () {
@@ -41,6 +41,10 @@
     .cp-intro-entrer { margin-top: 4px; padding: 12px 26px; font: 700 1.05rem system-ui, sans-serif; color: #fbf6ee; background: #a8392b;
       border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 18px #0007; }
     .cp-intro-entrer:hover { background: #8e2f23; }
+    .cp-intro-passer { position: absolute; top: 12px; right: 14px; padding: 6px 14px; font: 600 .8rem system-ui, sans-serif;
+      color: #2a211c; background: transparent; border: 1.5px solid #2a211c; border-radius: 999px; cursor: pointer; opacity: .75; }
+    .cp-intro-passer:hover { opacity: 1; background: #2a211c; color: #fbf6ee; }
+    .cp-intro-passer:focus-visible { outline: 3px solid #a8392b; outline-offset: 2px; opacity: 1; }
     .cp-intro-entrer:focus-visible { outline: 3px solid #fbf6ee; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .cp-intro, .cp-intro.is-parle .cp-intro-chat { transition: none; animation: none; } }
   `;
@@ -57,6 +61,7 @@
         <span class="cp-intro-nom">Chatpristi</span>
         <p class="cp-intro-texte" aria-live="polite"></p>
         <span class="cp-intro-progression" aria-hidden="true"></span>
+        <button class="cp-intro-passer" type="button">Passer ›</button>
       </div>
       <img class="cp-intro-chat" alt="Chatpristi, le chat du musée, allongé" src="${IMAGE_ALLONGE}">
       <button class="cp-intro-entrer" type="button" hidden>Entrer dans le musée</button>
@@ -66,6 +71,8 @@
   const texte = intro.querySelector('.cp-intro-texte');
   const progression = intro.querySelector('.cp-intro-progression');
   const bouton = intro.querySelector('.cp-intro-entrer');
+  const passer = intro.querySelector('.cp-intro-passer');
+  let fini = false;
 
   /* le musée derrière est inerte tant que l'intro est affichée (clavier et lecteurs d'écran compris) */
   const arrierePlan = [...document.body.children].filter((el) => el !== intro && el.tagName !== 'SCRIPT');
@@ -93,6 +100,7 @@
       // calé sur l'horloge : même durée sur un PC lent ou occupé par la 3D
       const debut = performance.now();
       for (;;) {
+        if (fini) return;
         const n = Math.min(phrase.length, Math.floor((performance.now() - debut) / VITESSE_FRAPPE));
         texte.textContent = phrase.slice(0, n);
         if (n >= phrase.length) break;
@@ -104,6 +112,8 @@
   }
 
   function entrer() {
+    if (fini) return;
+    fini = true;
     EVENEMENTS.forEach((t) => window.removeEventListener(t, bloquer, { capture: true }));
     arrierePlan.forEach((el) => el.removeAttribute('inert'));
     intro.classList.add('is-sortie');
@@ -111,12 +121,18 @@
     document.getElementById('next-btn')?.focus();
   }
 
+  passer.addEventListener('click', entrer);
+  passer.focus({ preventScroll: true }); // clavier : Entrée passe directement l'introduction
+
   (async () => {
     await attendre(600);
     for (let i = 0; i < PHRASES.length; i++) {
+      if (fini) return;
       progression.textContent = `${i + 1}/${PHRASES.length}`;
       await dire(PHRASES[i]);
     }
+    if (fini) return;
+    passer.hidden = true;
     bouton.hidden = false;
     bouton.addEventListener('click', entrer);
     bouton.focus();

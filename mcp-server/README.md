@@ -32,9 +32,11 @@ N'activez qu'une des deux adresses sur un même client.
 
 ### Faire guider le grand écran
 
-1. Ouvrez le musée, écoutez Chatpristi, puis cliquez sur **« Laisser une IA me guider »** (en bas à gauche).
-2. Un code de 6 caractères s'affiche en bas à droite.
+1. Ouvrez le musée (Chatpristi présente le musée ; bouton « Passer » pour aller plus vite), puis cliquez sur le bouton **🤖 « Connecter mon IA »** du bandeau en bas.
+2. Un code de 6 caractères s'affiche dans le bandeau.
 3. Demandez à votre IA : *« Fais-moi visiter le musée, le code de l'écran est K7P2QX. »*
+
+Pratique pour une personne qui a du mal à utiliser la souris ou la 3D : elle peut visiter tout le musée à la voix ou au clavier, à travers son assistant IA.
 
 ---
 

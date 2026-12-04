@@ -42,7 +42,7 @@ export function enregistrerOutilsAction(server: McpServer) {
       title: "Guider l'écran du musée en direct",
       description:
         "Emmène EN DIRECT l'écran du musée vers la salle d'une œuvre et affiche votre commentaire en sous-titre, comme un guide. " +
-        "Il faut le code de 6 caractères affiché en bas à droite du musée après un clic sur « Laisser une IA me guider » : demandez-le à l'utilisateur. " +
+        "Il faut le code de 6 caractères affiché dans le bandeau en bas du musée après un clic sur le bouton 🤖 « Connecter mon IA » : demandez-le à l'utilisateur. " +
         "Appelez une fois par étape, en laissant au visiteur le temps de lire (au moins 1,5 s entre deux appels). " +
         "Renvoie une erreur si aucun écran n'affiche ce code (le code change quand on relance le guide sur l'écran).",
       inputSchema: GuiderInput,
@@ -59,7 +59,7 @@ export function enregistrerOutilsAction(server: McpServer) {
           commentaire: args.commentaire ? nettoyerTexte(args.commentaire) : undefined,
         });
         if (etat === "inconnu") {
-          throw new ErreurMusee("Aucun écran avec ce code. Demandez à l'utilisateur de cliquer sur « Laisser une IA me guider » et de vous donner le code affiché.");
+          throw new ErreurMusee("Aucun écran avec ce code. Demandez à l'utilisateur de cliquer sur le bouton 🤖 du bandeau en bas du musée et de vous donner le code affiché.");
         }
         return ok(
           { etat, ecran: args.code_ecran, oeuvre: { id: o.id, titre: o.titre } },

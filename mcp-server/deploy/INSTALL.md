@@ -69,7 +69,7 @@ npx tsx scripts/smoke.ts https://musee.example.org   # SANS le token admin : les
 npx @modelcontextprotocol/inspector                                   # URL : https://musee.example.org/mcp
 ```
 
-Puis brancher une vraie IA (voir le README) et cliquer « Laisser une IA me guider » dans le hall.
+Puis brancher une vraie IA (voir le README) et cliquer sur le bouton 🤖 du bandeau en bas du hall.
 
 ## Exploitation
 
