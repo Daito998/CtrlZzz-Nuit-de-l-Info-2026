@@ -110,8 +110,8 @@
     "annee": 2026,
     "type": "oeuvre",
     "fiction": false,
-    "resume": "Peinture numérique interactive : une soucoupe pilotée par un chat extraterrestre, en apparence inoffensive.",
-    "description": "Venue d'une galaxie lointaine, cette soucoupe pilotée par un chat extraterrestre semble inoffensive… jusqu'à ce qu'on clique dessus. Son rayon d'enlèvement s'active alors pour larguer des pelotes de laine sur tout le musée. Peinture numérique interactive, 2026, Galerie principale.",
+    "resume": "Peinture numérique interactive : un chat extraterrestre patrouille en soucoupe au-dessus d'un panier.",
+    "description": "Un chat extraterrestre patrouille en soucoupe au-dessus d'un panier. Cliquez sur le tableau : son rayon lâche une pelote de laine. Peinture numérique interactive, 2026, Galerie principale.",
     "promesses": [
       "Ronronnement orbital",
       "Pluie de pelotes",
@@ -122,7 +122,7 @@
       "Tentative d'enlèvement",
       "Griffures cosmiques"
     ],
-    "interaction": "Cliquez sur la soucoupe : son rayon d'enlèvement s'active et largue des pelotes de laine sur tout le musée.",
+    "interaction": "Cliquez sur le tableau pour que le rayon de la soucoupe lâche une pelote de laine, et visez le panier. Réussir le défi fait avancer l'escape game du musée.",
     "tags": [
       "espace",
       "humour",

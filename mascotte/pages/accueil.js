@@ -24,7 +24,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .cp-intro { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center;
+    .cp-intro { position: fixed; inset: 0; z-index: 2147483600; cursor: default; pointer-events: auto; display: flex; align-items: flex-end; justify-content: center;
       padding: 0 4vw 6vh; background: rgba(10, 8, 6, .72); backdrop-filter: blur(3px);
       font-family: system-ui, sans-serif; color: #2a211c; transition: opacity .4s; }
     .cp-intro.is-sortie { opacity: 0; }
@@ -70,8 +70,18 @@
   /* le musée derrière est inerte tant que l'intro est affichée (clavier et lecteurs d'écran compris) */
   const arrierePlan = [...document.body.children].filter((el) => el !== intro && el.tagName !== 'SCRIPT');
   arrierePlan.forEach((el) => el.setAttribute('inert', ''));
-  const bloquer = (e) => { if (!intro.contains(e.target)) { e.stopPropagation(); e.preventDefault(); } };
-  ['click', 'pointerdown', 'wheel', 'keydown'].forEach((t) => window.addEventListener(t, bloquer, { capture: true, passive: false }));
+  // tout ce qui pourrait atteindre le musée (clic, survol, molette, toucher, clavier) est arrêté avant lui
+  const EVENEMENTS = ['click', 'dblclick', 'auxclick', 'contextmenu', 'mousedown', 'mouseup', 'mousemove',
+    'pointerdown', 'pointerup', 'pointermove', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown', 'keyup'];
+  const bloquer = (e) => {
+    if (intro.contains(e.target)) return;
+    e.stopImmediatePropagation();
+    if (e.cancelable && e.type !== 'mousemove' && e.type !== 'pointermove') e.preventDefault();
+  };
+  EVENEMENTS.forEach((t) => window.addEventListener(t, bloquer, { capture: true, passive: false }));
+  // et un clic SUR l'intro ne doit pas remonter jusqu'à la fenêtre, où le hall 3D vise les tableaux sous la souris
+  const retenir = (e) => e.stopPropagation();
+  EVENEMENTS.forEach((t) => intro.addEventListener(t, retenir));
 
   const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -94,7 +104,7 @@
   }
 
   function entrer() {
-    ['click', 'pointerdown', 'wheel', 'keydown'].forEach((t) => window.removeEventListener(t, bloquer, { capture: true }));
+    EVENEMENTS.forEach((t) => window.removeEventListener(t, bloquer, { capture: true }));
     arrierePlan.forEach((el) => el.removeAttribute('inert'));
     intro.classList.add('is-sortie');
     setTimeout(() => intro.remove(), reduceMotion ? 0 : 400);

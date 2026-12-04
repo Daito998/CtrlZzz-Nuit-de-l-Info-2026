@@ -34,5 +34,11 @@
     "titre": "Fusion Room",
     "description": "Le Soleil en bouteille : la première fusion nucléaire à gain net, et un réacteur miniature à piloter.",
     "url": "./salles/fusion-room/index.html"
+  },
+  {
+    "id": "noogene-room",
+    "titre": "Nöogène (escape game)",
+    "description": "Salle finale de l'escape game « NÖOGENÈSE » : la porte est verrouillée par trois épreuves de cybersécurité (code César, hameçonnage, mot de passe), puis il faut remettre dans l'ordre chronologique les cinq fragments trouvés dans les autres salles.",
+    "url": "./salles/noogene-room/index.html"
   }
 ]

@@ -29,7 +29,7 @@ const tools = (await mcp.listTools()).tools.map((t) => t.name).sort();
 verifier("7 tools sur /mcp", tools.join() === "consulter_oeuvres,creer_visite_guidee,deposer_souvenir_du_futur,guider_ecran,lire_souvenirs_du_futur,lister_salles,rechercher_oeuvres", tools.join());
 
 let r: any = await mcp.callTool({ name: "lister_salles", arguments: {} });
-verifier("lister_salles : 6 salles du site + thèmes", r.structuredContent?.salles?.length === 6 && r.structuredContent?.themes?.length > 0, texte(r));
+verifier("lister_salles : 7 salles du site + thèmes", r.structuredContent?.salles?.length === 7 && r.structuredContent?.themes?.length > 0, texte(r));
 
 r = await mcp.callTool({ name: "rechercher_oeuvres", arguments: { requete: "energie", tri: "chronologique" } });
 verifier("rechercher_oeuvres (accents ignorés)", !r.isError && texte(r).includes("soleil-en-bouteille"), texte(r));
@@ -128,7 +128,7 @@ const toolsCode = (await code_.listTools()).tools.map((t) => t.name).sort();
 verifier("/mcp/code : explorer_musee + 3 actions", toolsCode.join() === "creer_visite_guidee,deposer_souvenir_du_futur,explorer_musee,guider_ecran", toolsCode.join());
 const ex = (c: string) => code_.callTool({ name: "explorer_musee", arguments: { code: c } });
 r = await ex(`async () => { const s = await musee.listerSalles(); const f = await musee.rechercher({ fiction: true }); const d = await musee.consulter(f.map(o => o.id)); return { salles: s.length, futur: d.map(x => x.titre) }; }`);
-verifier("code mode : 3 appels → un seul résultat", !r.isError && r.structuredContent?.appels === 3 && r.structuredContent?.resultat?.salles === 6, texte(r));
+verifier("code mode : 3 appels → un seul résultat", !r.isError && r.structuredContent?.appels === 3 && r.structuredContent?.resultat?.salles === 7, texte(r));
 r = await ex(`async () => [typeof fetch, typeof require, typeof process, typeof WebSocket]`);
 verifier("code mode : pas de réseau ni de process", texte(r).includes('"undefined",\n  "undefined",\n  "undefined",\n  "undefined"') || /undefined.*undefined.*undefined.*undefined/s.test(texte(r)), texte(r));
 r = await ex(`async () => { while (true) {} }`);
