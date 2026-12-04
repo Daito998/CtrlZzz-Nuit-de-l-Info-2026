@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nöogène, Musée Temporel</title>
+  <meta name="description" content="La dernière salle du Musée Temporel. Sa porte, verrouillée, ne s'ouvre qu'avec trois verrous de sécurité et les cinq fragments de l'escape game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/galerie.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../css/escape.css">
+</head>
+<body>
+  <div class="room" id="room">
+
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
+        <h1>Nöogène</h1>
+      </header>
+
+      <!-- ========== La porte verrouillée ========== -->
+      <div class="exhibit porte-scene" id="porte-scene">
+
+        <div class="porte-cadre" aria-hidden="true">
+          <div class="porte-lumiere"></div>
+          <div class="porte" id="porte">
+            <p class="porte-inscription">HVSULW</p>
+            <div class="porte-voyants">
+              <span class="voyant" data-voyant="0"></span>
+              <span class="voyant" data-voyant="1"></span>
+              <span class="voyant" data-voyant="2"></span>
+              <span class="voyant" data-voyant="3"></span>
+            </div>
+            <span class="porte-poignee"></span>
+          </div>
+        </div>
+
+        <section class="pupitre" aria-labelledby="pupitre-titre">
+          <h2 id="pupitre-titre">Cyber Escape Challenge</h2>
+          <p class="pupitre-intro">La porte de la dernière salle est verrouillée. Trois verrous de sécurité à ouvrir, puis les cinq fragments à remettre dans l'ordre&nbsp;chronologique.</p>
+
+          <ol class="etapes" id="etapes">
+            <li data-etape="0">Code César</li>
+            <li data-etape="1">Hameçonnage</li>
+            <li data-etape="2">Mot de passe</li>
+            <li data-etape="3">Fragments</li>
+          </ol>
+
+          <!-- Verrou 1 : crypto, code César -->
+          <form class="etape" id="etape-0" data-etape="0" hidden>
+            <h3>Verrou 1, cryptographie</h3>
+            <p>Sur la porte est gravé <code class="code">HVSULW</code>. Chaque lettre a été décalée de quelques rangs dans l'alphabet, comme le faisait Jules&nbsp;César. Réglez le décalage pour lire le mot&nbsp;caché.</p>
+            <div class="cesar">
+              <label for="cesar-decalage">Décalage&nbsp;: <output id="cesar-valeur" for="cesar-decalage">0</output></label>
+              <input type="range" id="cesar-decalage" min="0" max="25" value="0">
+              <p class="cesar-lecture">Lecture&nbsp;: <output class="code" id="cesar-lecture" for="cesar-decalage">HVSULW</output></p>
+            </div>
+            <label class="champ" for="cesar-reponse">Mot déchiffré</label>
+            <div class="ligne">
+              <input type="text" id="cesar-reponse" autocomplete="off" spellcheck="false" required>
+              <button type="submit" class="bouton">Essayer ce mot</button>
+            </div>
+          </form>
+
+          <!-- Verrou 2 : hameçonnage -->
+          <form class="etape" id="etape-1" data-etape="1" hidden>
+            <h3>Verrou 2, hameçonnage</h3>
+            <fieldset>
+              <legend>Le musée a reçu trois messages. Lequel est une tentative d'hameçonnage&nbsp;?</legend>
+              <label class="choix">
+                <input type="radio" name="message" value="a" required>
+                <span><code class="code">accueil@musee-temporel.fr</code><br>Vos horaires de visite pour samedi</span>
+              </label>
+              <label class="choix">
+                <input type="radio" name="message" value="b">
+                <span><code class="code">contact@rnusee-temporel.fr</code><br>Votre billet expire, confirmez votre mot de passe ici</span>
+              </label>
+              <label class="choix">
+                <input type="radio" name="message" value="c">
+                <span><code class="code">lettre@musee-temporel.fr</code><br>Nouvelle salle&nbsp;: la soucoupe de 2040</span>
+              </label>
+            </fieldset>
+            <button type="submit" class="bouton">Signaler ce message</button>
+          </form>
+
+          <!-- Verrou 3 : mot de passe -->
+          <form class="etape" id="etape-2" data-etape="2" hidden>
+            <h3>Verrou 3, mot de passe</h3>
+            <fieldset>
+              <legend>Le conservateur doit choisir un nouveau mot de passe. Lequel est le plus&nbsp;solide&nbsp;?</legend>
+              <label class="choix"><input type="radio" name="mdp" value="a" required><code class="code">123456</code></label>
+              <label class="choix"><input type="radio" name="mdp" value="b"><code class="code">chat2026</code></label>
+              <label class="choix"><input type="radio" name="mdp" value="c"><code class="code">MuseeTemporel</code></label>
+              <label class="choix"><input type="radio" name="mdp" value="d"><code class="code">Bl0b!Soucoupe#2040</code></label>
+            </fieldset>
+            <button type="submit" class="bouton">Choisir ce mot de passe</button>
+          </form>
+
+          <!-- Dernière étape : ordonner les fragments -->
+          <div class="etape" id="etape-3" data-etape="3" hidden>
+            <h3>Les cinq fragments</h3>
+            <div id="fragments-manquants" hidden>
+              <p id="fragments-compte"></p>
+              <ul class="liens-salles" id="fragments-liens"></ul>
+            </div>
+            <div id="fragments-jeu" hidden>
+              <p>Remettez les fragments dans l'ordre chronologique des salles, de la plus ancienne à la plus récente. Chaque salle affiche son époque à côté de son&nbsp;titre.</p>
+              <p class="sous-titre" id="cartes-titre">Fragments récoltés</p>
+              <div class="cartes" id="cartes" role="group" aria-labelledby="cartes-titre"></div>
+              <p class="sous-titre" id="cases-titre">Ordre de la porte</p>
+              <ol class="cases" id="cases" aria-labelledby="cases-titre"></ol>
+              <div class="ligne">
+                <button type="button" class="bouton" id="ouvrir" disabled>Ouvrir la porte</button>
+                <button type="button" class="bouton bouton-discret" id="vider">Tout reprendre</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="retour" id="retour" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <!-- ========== La salle finale ========== -->
+      <div class="exhibit salle-finale" id="salle-finale" hidden>
+        <figure class="frame">
+          <div class="mat">
+            <img class="illustration" src="./assets/noogenese.webp" width="1024" height="1024" alt="Spirale de lumière violette, faite de boucles entrelacées autour d'un cœur blanc">
+          </div>
+        </figure>
+
+        <article class="article" aria-labelledby="article-titre">
+          <h2 id="article-titre">Nöogène</h2>
+          <p class="article-sous">ou «&nbsp;l'intelligence nöogène&nbsp;»</p>
+          <p>Du grec <em>noûs</em> (<span lang="grc">νοῦς</span>, «&nbsp;esprit, intelligence&nbsp;») et <em>-genès</em> (<span lang="grc">γενής</span>, «&nbsp;né de, engendré par&nbsp;»), littéralement «&nbsp;l'intelligence engendrée par l'esprit&nbsp;», c'est-à-dire par une autre intelligence plutôt que par la nature ou&nbsp;l'humain.</p>
+          <p>Après le façonnage de l'Homme au fil de l'évolution, l'Homme a conçu l'IA, et l'IA engendre à son tour sa propre intelligence&nbsp;: l'intelligence&nbsp;nöogène.</p>
+          <p class="article-mot">NÖOGENÈSE</p>
+          <button type="button" class="bouton bouton-discret" id="recommencer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Recommencer l'escape game</button>
+        </article>
+      </div>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <script src="../../js/escape.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

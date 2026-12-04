@@ -25,6 +25,12 @@ const REBOND = 0.42;           // énergie gardée à chaque rebond
 const FROTTEMENT = 0.9;        // ralentissement horizontal au contact
 const TAILLE_TARTINE = 0.4;    // largeur d'une tartine / largeur du grille-pain
 
+// Escape game NÖOGENÈSE : une tartine gravée « NÖ » sort au hasard,
+// garantie au plus tard au 10e toast si elle n'est pas encore sortie.
+const CHANCE_INDICE = 1 / 6;
+const GARANTI_AU = 10;
+const DUREE_INDICE_MS = 9000;  // la tartine gravée reste plus longtemps
+
 const toaster = document.getElementById('toaster');
 const pedestalTop = document.getElementById('pedestal-top');
 const floor = document.querySelector('.floor');
@@ -52,7 +58,32 @@ function retirer(t) {
   if (i !== -1) tartines.splice(i, 1);
 }
 
+let nbToasts = 0;
+let indiceSorti = false;
+
+function tartineIndice() {
+  const el = document.createElement('div');
+  el.className = 'toast toast-indice';
+  el.innerHTML = '<span>NÖ</span>';
+  return el;
+}
+
 function lancer() {
+  nbToasts++;
+  const special = !indiceSorti && (nbToasts >= GARANTI_AU || Math.random() < CHANCE_INDICE);
+  if (special) {
+    indiceSorti = true;
+    const el = tartineIndice();
+    toaster.classList.add('is-toasting', 'is-pressed');
+    setTimeout(() => toaster.classList.remove('is-pressed'), 140);
+    setTimeout(() => {
+      toaster.classList.remove('is-toasting');
+      sauter(el, null);
+      if (window.Escape) Escape.trouver('toaster');
+    }, reduceMotion ? 0 : CUISSON_MS);
+    return;
+  }
+
   const choix = tirage();
   const el = new Image();
   el.className = 'toast';
@@ -75,9 +106,11 @@ function sauter(el, nom) {
   const fente = r.top + r.height * 0.05;   // ligne des fentes
 
   el.style.width = `${largeur}px`;
+  if (nom === null) el.style.fontSize = `${largeur * 0.14}px`; // lettres gravées à l'échelle
   layer.appendChild(el);
 
-  annonce.textContent = /^[aeiouyéèh]/i.test(nom) ? `Tartine d'${nom}` : `Tartine de ${nom}`;
+  if (nom === null) annonce.textContent = 'Une tartine gravée sort du grille-pain. Fragment trouvé\u00A0: NÖ.';
+  else annonce.textContent = /^[aeiouyéèh]/i.test(nom) ? `Tartine d'${nom}` : `Tartine de ${nom}`;
 
   const t = {
     el,
@@ -91,6 +124,7 @@ function sauter(el, nom) {
     hauteur,
     largeur,
     fente,
+    duree: nom === null ? DUREE_INDICE_MS : DUREE_POSEE_MS,
     sorti: false,
     pose: false,
     partie: false
@@ -109,7 +143,7 @@ function sauter(el, nom) {
     t.sorti = true;
     t.pose = true;
     placer(t);
-    setTimeout(() => retirer(t), DUREE_POSEE_MS);
+    setTimeout(() => retirer(t), t.duree);
   }
 
   tartines.push(t);
@@ -164,7 +198,7 @@ function avancer(t, dt, plateau, solParquet) {
       // elle se redresse en se posant
       t.rot = Math.max(-10, Math.min(10, ((t.rot % 360) + 540) % 360 - 180));
       t.el.classList.add('is-settling');
-      setTimeout(() => retirer(t), DUREE_POSEE_MS);
+      setTimeout(() => retirer(t), t.duree);
     }
   }
 

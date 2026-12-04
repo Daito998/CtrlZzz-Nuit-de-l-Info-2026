@@ -174,6 +174,17 @@ function mettreAJourCompteur() {
   plate.classList.add('is-bump');
 }
 
+/* ---------- Escape game : plus de 50 sucres mangés, fragment NÈ ---------- */
+const SEUIL_FRAGMENT = 50;
+const fragmentEl = document.getElementById('blob-fragment');
+
+function revelerFragment() {
+  if (!fragmentEl.hidden) return;
+  fragmentEl.hidden = false;
+  annonce.textContent = `Le blob a dévoré plus de ${SEUIL_FRAGMENT} morceaux. Un fragment apparaît\u00A0: NÈ.`;
+  if (window.Escape) Escape.trouver('blob');
+}
+
 function bouchee(ps) {
   const t = ps.tas;
   const m = [...t.morceaux].reverse().find((k) => k.mange < 0);
@@ -181,6 +192,7 @@ function bouchee(ps) {
   t.restant--;
   mange++;
   mettreAJourCompteur();
+  if (mange > SEUIL_FRAGMENT) revelerFragment();
 
   // le blob grossit : une particule naît au bout du pseudopode
   if (particules.length < N_MAX) {

@@ -1,198 +1,194 @@
 'use strict';
 
 /* =========================================================
-   OVNI Room : appuyer sur le chat dans sa soucoupe active
-   son rayon (chatSecoupeQuiKidnaplesGens.png) pendant que
-   des pelotes de laine tombent, puis il redevient normal.
+   OVNI Room : « pelote dans la cible ».
+   La soucoupe-chat va et vient au-dessus d'un panier.
+   Un appui active son rayon (chatSecoupeQuiKidnaplesGens.png)
+   et lâche une pelote, qui tombe tout droit.
+   3 pelotes dans le panier : fragment SE de l'escape game.
    ========================================================= */
 
 const PELOTE_SRC = './peloteLaine.png';
+const CLE = 'ovni-room:etat';
+const NBSP = ' ';
 
-const PELOTES_PAR_CLIC = 3;    // nombre de pelotes larguées à chaque appui
-const DELAI_SALVE_MS = 95;     // décalage entre deux pelotes d'une même salve
-const MAX_PELOTES = 21;        // au-delà, la plus ancienne disparaît
-const DUREE_POSEE_MS = 4500;   // temps posée avant de disparaître
-const REBOND = 0.45;           // énergie gardée à chaque rebond
-const FROTTEMENT = 0.88;       // ralentissement horizontal au contact
+const OBJECTIF = 3;                 // pelotes à mettre dans le panier
+const LARG_OVNI = 0.56;             // largeur du calque soucoupe / largeur du tableau
+const AMPLITUDE = 0.31;             // va-et-vient du centre de la soucoupe (0,5 ± 0,31)
+const LARG_PANIER = 0.2;            // largeur du panier / largeur du tableau
+const TOLERANCE = 0.075;            // écart toléré entre pelote et centre du panier
+const LARG_PELOTE = 0.1;
+const DEPART_Y = 0.17;              // sortie de la pelote, sous la soucoupe
+const BORD_PANIER_Y = 0.86;         // hauteur du bord du panier
+const SOL_Y = 0.97;                 // bas du tableau
+const FOND_PANIER_Y = 0.93;         // où repose une pelote dans le panier
+const POSITIONS_PANIER = [0.24, 0.74, 0.46, 0.66, 0.3];
 
 const screen = document.getElementById('screen');
-const saucerBtn = document.getElementById('saucer-btn');
-const floor = document.querySelector('.floor');
-const layer = document.getElementById('pelote-layer');
+const ovni = document.getElementById('ovni');
+const panier = document.getElementById('panier');
+const zone = document.getElementById('pelote-zone');
+const bouton = document.getElementById('saucer-btn');
+const scoreEl = document.getElementById('score');
+const fragmentEl = document.getElementById('ovni-fragment');
 const annonce = document.getElementById('annonce');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Préchargement de la pelote pour éviter tout délai au premier clic
-const preloadPelote = new Image();
-preloadPelote.src = PELOTE_SRC;
+// Le jeu reste jouable avec les animations réduites : la soucoupe va juste plus lentement.
+const PERIODE_S = reduceMotion ? 7 : 3.4;
 
-const pelotes = [];
-let pendingSpawns = 0;
-let reducedMotionTimer = 0;
+// Préchargement de la pelote pour éviter tout délai au premier appui
+const preload = new Image();
+preload.src = PELOTE_SRC;
 
-function actualiserEtatSoucoupe() {
-  const enChute = pendingSpawns > 0 || pelotes.some(p => !p.pose && !p.partie);
-  screen.classList.toggle('is-kidnapping', enChute);
+function lireEtat() {
+  try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; }
+}
+function ecrireEtat(e) {
+  try { localStorage.setItem(CLE, JSON.stringify(e)); } catch (err) { /* rien */ }
 }
 
-function retirer(p) {
-  if (p.partie) return;
-  p.partie = true;
-  p.el.classList.add('is-leaving');
-  setTimeout(() => p.el.remove(), 650);
-  const i = pelotes.indexOf(p);
-  if (i !== -1) pelotes.splice(i, 1);
-  actualiserEtatSoucoupe();
+const etat = lireEtat();
+let score = etat.gagne ? OBJECTIF : 0;
+let indexPanier = 0;
+let panierX = POSITIONS_PANIER[0];
+let centre = 0.5;
+let temps = 0;
+let pelote = null;      // une seule pelote en vol à la fois
+
+/* ---------- Affichage ---------- */
+function placerPanier() {
+  panier.style.transform = `translateX(${((panierX - LARG_PANIER / 2) / LARG_PANIER) * 100}%)`;
 }
 
-function faireTomberUne(offsetIndex) {
+function placerOvni() {
+  ovni.style.transform = `translateX(${((centre - LARG_OVNI / 2) / LARG_OVNI) * 100}%)`;
+}
+
+function afficherScore() {
+  scoreEl.textContent = String(score);
+}
+
+function revelerFragment() {
+  fragmentEl.hidden = false;
+  if (window.Escape) Escape.trouver('ovni');
+}
+
+/* ---------- Pelote ---------- */
+function placerPelote(p) {
+  const w = screen.clientWidth;
+  const taille = w * LARG_PELOTE;
+  p.el.style.transform = `translate(${p.x * w - taille / 2}px, ${p.y * w - taille}px) rotate(${p.rot}deg)`;
+}
+
+function lacher() {
+  if (pelote) return;
+
   const el = new Image();
   el.className = 'pelote';
   el.src = PELOTE_SRC;
   el.alt = '';
   el.draggable = false;
+  zone.appendChild(el);
 
-  const r = screen.getBoundingClientRect();
-  const parquet = floor.getBoundingClientRect();
-  const taille = Math.max(46, Math.min(92, r.width * 0.14));
-  const sortieY = r.top + r.height * 0.35; // juste sous la soucoupe, dans le rayon
-
-  el.style.width = `${taille}px`;
-  layer.appendChild(el);
-
-  const spread = (offsetIndex - (PELOTES_PAR_CLIC - 1) / 2) * r.width * 0.07 + (Math.random() - 0.5) * r.width * 0.07;
-  const startX = r.left + r.width * 0.5 - taille / 2 + spread;
-
-  const p = {
-    el,
-    x: startX,
-    y: sortieY - taille * 0.25,
-    vx: spread * 1.3 + (Math.random() - 0.5) * r.width * 0.22,
-    vy: r.height * (0.35 + Math.random() * 0.2),
-    g: r.height * 3.8,
-    rot: (Math.random() - 0.5) * 30,
-    vrot: (Math.random() - 0.5) * 240,
-    taille,
-    sortieY,
-    solY: parquet.top + parquet.height * (0.28 + Math.random() * 0.25),
-    sorti: false,
-    pose: false,
-    partie: false
-  };
+  pelote = { el, x: centre, y: DEPART_Y + LARG_PELOTE, vy: 0, rot: 0, verdict: null };
+  screen.classList.add('is-kidnapping');
 
   if (reduceMotion) {
-    p.y = p.solY - taille;
-    p.vx = 0;
-    p.vy = 0;
-    p.vrot = 0;
-    p.sorti = true;
-    p.pose = true;
-    placer(p);
-    setTimeout(() => retirer(p), DUREE_POSEE_MS);
-  }
-
-  pelotes.push(p);
-  while (pelotes.length > MAX_PELOTES) retirer(pelotes[0]);
-  if (!reduceMotion) demarrerBoucle();
-  actualiserEtatSoucoupe();
-}
-
-function lancerSalve() {
-  pendingSpawns += PELOTES_PAR_CLIC;
-  actualiserEtatSoucoupe();
-  annonce.textContent = 'Le Chat-Soucoupe active son rayon et largue des pelotes de laine.';
-
-  if (reduceMotion) {
-    screen.classList.add('is-kidnapping');
-    clearTimeout(reducedMotionTimer);
-    reducedMotionTimer = setTimeout(() => {
-      pendingSpawns = Math.max(0, pendingSpawns - PELOTES_PAR_CLIC);
-      actualiserEtatSoucoupe();
-    }, 650);
-    for (let i = 0; i < PELOTES_PAR_CLIC; i++) {
-      faireTomberUne(i);
-    }
+    // pas de chute animée : la pelote apparaît directement là où elle tombe
+    pelote.verdict = Math.abs(pelote.x - panierX) <= TOLERANCE ? 'dedans' : 'dehors';
+    pelote.y = pelote.verdict === 'dedans' ? FOND_PANIER_Y : SOL_Y;
+    placerPelote(pelote);
+    conclure(pelote);
     return;
   }
+  placerPelote(pelote);
+}
 
-  for (let i = 0; i < PELOTES_PAR_CLIC; i++) {
-    setTimeout(() => {
-      pendingSpawns = Math.max(0, pendingSpawns - 1);
-      faireTomberUne(i);
-    }, i * DELAI_SALVE_MS);
+function avancerPelote(p, dt) {
+  const g = 2.4; // en largeurs de tableau par seconde²
+  p.vy += g * dt;
+  p.y += p.vy * dt;
+  p.rot += 160 * dt;
+
+  if (!p.verdict && p.y >= BORD_PANIER_Y) {
+    p.verdict = Math.abs(p.x - panierX) <= TOLERANCE ? 'dedans' : 'dehors';
+  }
+  const fond = p.verdict === 'dedans' ? FOND_PANIER_Y : SOL_Y;
+  if (p.y >= fond) {
+    p.y = fond;
+    placerPelote(p);
+    conclure(p);
   }
 }
 
-function placer(p) {
-  let clip = 'none';
-  if (!p.sorti) {
-    const cache = p.sortieY - p.y;
-    if (cache > 0) clip = `inset(${Math.min(p.taille, cache)}px 0 0 0)`;
+function conclure(p) {
+  pelote = null;
+  screen.classList.remove('is-kidnapping');
+  const el = p.el;
+  setTimeout(() => {
+    el.classList.add('is-leaving');
+    setTimeout(() => el.remove(), 420);
+  }, p.verdict === 'dedans' ? 500 : 1100);
+
+  if (p.verdict === 'dedans') {
+    el.classList.add('is-in');
+    if (score < OBJECTIF) score++;
+    afficherScore();
+    if (score >= OBJECTIF && !etat.gagne) {
+      etat.gagne = true;
+      ecrireEtat(etat);
+      revelerFragment();
+      annonce.textContent = `Trois pelotes dans le panier. La soucoupe livre un fragment${NBSP}: SE.`;
+    } else {
+      annonce.textContent = `Dans le panier. ${score} sur ${OBJECTIF}.`;
+    }
+    // le panier se déplace pour la pelote suivante
+    indexPanier = (indexPanier + 1) % POSITIONS_PANIER.length;
+    panierX = POSITIONS_PANIER[indexPanier];
+    setTimeout(placerPanier, 500);
+  } else {
+    annonce.textContent = 'À côté du panier. Lâchez la pelote quand la soucoupe passe au-dessus.';
   }
-  p.el.style.clipPath = clip;
-  p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`;
 }
 
-let enCours = false;
+/* ---------- Boucle ---------- */
 let avant = 0;
+let enCours = false;
 
-function demarrerBoucle() {
+function boucle(now) {
+  if (!enCours) return;
+  const dt = Math.min(0.05, (now - avant) / 1000);
+  avant = now;
+
+  temps += dt;
+  centre = 0.5 + AMPLITUDE * Math.sin((2 * Math.PI * temps) / PERIODE_S);
+  placerOvni();
+
+  if (pelote && !reduceMotion) {
+    avancerPelote(pelote, dt);
+    if (pelote) placerPelote(pelote);
+  }
+  requestAnimationFrame(boucle);
+}
+
+function demarrer() {
   if (enCours) return;
   enCours = true;
   avant = performance.now();
   requestAnimationFrame(boucle);
 }
 
-const PAS = 1 / 120;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) enCours = false;
+  else demarrer();
+});
 
-function avancer(p, dt) {
-  p.vy += p.g * dt;
-  p.x += p.vx * dt;
-  p.y += p.vy * dt;
-  p.rot += p.vrot * dt;
+bouton.addEventListener('click', lacher);
 
-  if (!p.sorti && p.y >= p.sortieY) p.sorti = true;
-
-  if (p.vy > 0 && p.y + p.taille > p.solY) {
-    p.y = p.solY - p.taille;
-    p.vy = -p.vy * REBOND;
-    p.vx *= FROTTEMENT;
-    p.vrot *= 0.45;
-    if (Math.abs(p.vy) < p.g * 0.045) {
-      p.vy = 0;
-      p.vx = 0;
-      p.pose = true;
-      p.rot = ((p.rot % 360) + 540) % 360 - 180;
-      p.el.classList.add('is-settling');
-      setTimeout(() => retirer(p), DUREE_POSEE_MS);
-    }
-  }
-
-  if (p.x > innerWidth + 60 || p.x + p.taille < -60) retirer(p);
-}
-
-function boucle(now) {
-  const ecoule = Math.min(0.25, (now - avant) / 1000);
-  avant = now;
-  let active = false;
-
-  for (let i = pelotes.length - 1; i >= 0; i--) {
-    const p = pelotes[i];
-    if (p.pose) continue;
-    let reste = ecoule;
-    while (reste > 0 && !p.pose && !p.partie) {
-      const dt = Math.min(PAS, reste);
-      avancer(p, dt);
-      reste -= dt;
-    }
-    placer(p);
-    if (!p.pose && !p.partie) active = true;
-  }
-
-  actualiserEtatSoucoupe();
-
-  if (active) requestAnimationFrame(boucle);
-  else enCours = false;
-}
-
-saucerBtn.addEventListener('click', lancerSalve);
+/* ---------- Démarrage ---------- */
+placerPanier();
+placerOvni();
+afficherScore();
+if (etat.gagne) revelerFragment();
+demarrer();
