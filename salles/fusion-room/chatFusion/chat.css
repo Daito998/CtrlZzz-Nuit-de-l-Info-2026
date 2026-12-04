@@ -1,0 +1,177 @@
+/* =========================================================
+   Styles du compagnon chat (en bas à gauche de la Fusion Room)
+   ========================================================= */
+
+#compagnon-chat-container {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 40; /* Au-dessus du décor, sous l'explosion (48-60) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--sans, "IBM Plex Sans", system-ui, sans-serif);
+}
+
+/* Bulle de dialogue */
+#chat-bulle {
+  background-color: #ffffff;
+  color: var(--ink, #1d1c1b);
+  border: 2px solid #2a2725;
+  border-radius: 12px;
+  padding: 9px 13px;
+  margin-bottom: 10px;
+  max-width: 240px;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: opacity 0.25s ease;
+}
+
+/* Flèche sous la bulle */
+#chat-bulle::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 28px;
+  border-width: 9px 9px 0;
+  border-style: solid;
+  border-color: #2a2725 transparent;
+  display: block;
+  width: 0;
+}
+
+/* GIF du chat */
+#chat-gif {
+  width: 110px;
+  height: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s ease;
+}
+
+#chat-gif:hover {
+  transform: scale(1.06);
+}
+
+#chat-gif:focus-visible {
+  outline: 3px solid #e5701c;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Conteneur des boutons */
+#chat-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#chat-actions.cache {
+  display: none;
+}
+
+/* Boutons et infobulles */
+.btn-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-wrapper button {
+  background: linear-gradient(#ff9a3d, #e5701c);
+  color: #1d0d00;
+  border: 1px solid #1d0d00;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  transition: filter 0.15s, transform 0.08s;
+}
+
+.btn-wrapper button:hover {
+  filter: brightness(1.1);
+}
+
+.btn-wrapper button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Infobulle au survol */
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  width: 165px;
+  background-color: #1d2329;
+  color: #cfe3f2;
+  border: 1px solid #0e1216;
+  text-align: center;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  z-index: 45;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.btn-wrapper:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* La première infobulle s'aligne sur le bord gauche pour ne pas sortir de l'écran */
+.btn-wrapper:first-child .tooltip {
+  left: 0;
+  transform: none;
+}
+
+/* Écrans peu hauts : la bulle passe à droite du chat pour ne pas masquer le cartel */
+@media (max-height: 880px) {
+  #compagnon-chat-container {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "actions actions"
+      "gif bulle";
+    align-items: end;
+    column-gap: 10px;
+    row-gap: 8px;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  #chat-actions {
+    grid-area: actions;
+    margin-bottom: 0;
+  }
+
+  #chat-gif {
+    grid-area: gif;
+    width: 92px;
+  }
+
+  #chat-bulle {
+    grid-area: bulle;
+    max-width: 230px;
+    margin-bottom: 6px;
+  }
+
+  #chat-bulle::after {
+    top: 50%;
+    bottom: auto;
+    left: -9px;
+    border-width: 8px 8px 8px 0;
+    border-color: transparent #2a2725 transparent transparent;
+    transform: translateY(-50%);
+  }
+}
