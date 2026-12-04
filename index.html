@@ -3,27 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Musée Temporel</title>
-    <link rel="stylesheet" href="./mascotte/chatpristi.css">
-    <link rel="stylesheet" href="./css/escape.css">
+    <title>Musée Temporel 2006 - 2046</title>
+    <meta charset="UTF-8">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { overflow: hidden; font-family: system-ui, sans-serif; background: #111; color: #fff; }
+        canvas { display: block; width: 100vw; height: 100vh; }
+
+        /* Interface par-dessus la 3D */
+        #hud {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 15, 20, 0.85); backdrop-filter: blur(8px);
+            padding: 16px 28px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; gap: 20px; z-index: 10;
+        }
+        button {
+            padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 600; background: #3b82f6; color: white; transition: 0.2s;
+        }
+        button:hover { background: #2563eb; }
+        button.secondary { background: rgba(255,255,255,0.15); }
+
+        /* Modale Iframe pour entrer dans une salle */
+        #modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 100; flex-direction: column;
+        }
+        #modal.active { display: flex; }
+        #modal-header {
+            padding: 12px 24px; background: #18181b; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        #modal iframe { flex: 1; border: none; width: 100%; background: #fff; }
+    </style>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          }
+        }
+    </script>
 </head>
 <body>
-    <main>
-        <h1>Le Musée Temporel</h1>
-        <nav aria-label="Pages du musée">
-            <ul>
-                <li><a href="./salles/ai-room/index.html">AI Room</a></li>
-                <li><a href="./salles/blob-room/index.html">Blob Room</a></li>
-                <li><a href="./salles/fusion-room/index.html">Fusion Room</a></li>
-                <li><a href="./salles/toaster-room/index.html">Toaster Room</a></li>
-                <li><a href="./salles/voiture-room/index.html">Voiture Room</a></li>
-                <li><a href="./salles/ovni-room/index.html">Soucoupe Room</a></li>
-                <li><a href="./salles/noogene-room/index.html">Nöogène</a></li>
-            </ul>
-        </nav>
-    </main>
-    <script src="./js/escape.js"></script>
-    <script src="./mascotte/chatpristi.js" defer></script>
-    <script src="./mascotte/pages/accueil.js" defer></script>
+<div id="hud">
+    <button class="secondary" id="prev-btn">← Précédent</button>
+    <div>
+        <div id="step-period" style="font-size: 0.8rem; color: #93c5fd;">Chargement...</div>
+        <div id="step-title" style="font-weight: bold;">Musée Temporel</div>
+    </div>
+    <button class="secondary" id="next-btn">Suivant →</button>
+</div>
+
+<div id="modal">
+    <div id="modal-header">
+        <span id="modal-title">Exposition</span>
+        <button id="close-modal">✕ Retour au musée</button>
+    </div>
+    <iframe id="room-frame" src=""></iframe>
+</div>
+
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
