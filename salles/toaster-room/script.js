@@ -2,7 +2,6 @@
 
 /* =========================================================
    Toaster Room — le grille-pain photographique.
-   Adapté du prototype Toaster/script.js de l'équipe :
    un clic → une tartine au portrait d'un membre de l'équipe
    saute, retombe et rebondit sur le socle.
    ========================================================= */
@@ -28,17 +27,16 @@ const TAILLE_TARTINE = 0.4;    // largeur d'une tartine / largeur du grille-pain
 
 const toaster = document.getElementById('toaster');
 const pedestalTop = document.getElementById('pedestal-top');
+const floor = document.querySelector('.floor');
 const layer = document.getElementById('toast-layer');
 const annonce = document.getElementById('annonce');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// préchargement
-TOASTS.forEach((t) => { new Image().src = t.src; });
-
 let dernier = -1;
 function tirage() {
-  let i;
-  do { i = Math.floor(Math.random() * TOASTS.length); } while (TOASTS.length > 1 && i === dernier);
+  const choix = dernier < 0 ? TOASTS.length : TOASTS.length - 1;
+  let i = Math.floor(Math.random() * choix);
+  if (dernier >= 0 && i >= dernier) i++;
   dernier = i;
   return TOASTS[i];
 }
@@ -54,39 +52,32 @@ function retirer(t) {
   if (i !== -1) tartines.splice(i, 1);
 }
 
-/* sol de la physique : plateau du socle sous le grille-pain,
-   parquet (plus bas) si la tartine tombe à côté du socle */
-function solPour(xCentre) {
-  const p = pedestalTop.getBoundingClientRect();
-  if (xCentre >= p.left && xCentre <= p.right) return p.top + p.height * 0.55;
-  const floor = document.querySelector('.floor').getBoundingClientRect();
-  return floor.top + floor.height * 0.35;
-}
-
 function lancer() {
+  const choix = tirage();
+  const el = new Image();
+  el.className = 'toast';
+  el.src = choix.src;
+  el.alt = '';
+  el.draggable = false;
+
   toaster.classList.add('is-toasting', 'is-pressed');
   setTimeout(() => toaster.classList.remove('is-pressed'), 140);
   setTimeout(() => {
     toaster.classList.remove('is-toasting');
-    sauter(tirage());
+    sauter(el, choix.nom);
   }, reduceMotion ? 0 : CUISSON_MS);
 }
 
-function sauter(choix) {
+function sauter(el, nom) {
   const r = toaster.getBoundingClientRect();
   const largeur = r.width * TAILLE_TARTINE;
   const hauteur = largeur * 1.07;          // proportions moyennes des tartines
   const fente = r.top + r.height * 0.05;   // ligne des fentes
 
-  const el = document.createElement('img');
-  el.className = 'toast';
-  el.src = choix.src;
-  el.alt = '';
-  el.draggable = false;
   el.style.width = `${largeur}px`;
   layer.appendChild(el);
 
-  annonce.textContent = /^[aeiouyéèh]/i.test(choix.nom) ? `Tartine d'${choix.nom}` : `Tartine de ${choix.nom}`;
+  annonce.textContent = /^[aeiouyéèh]/i.test(nom) ? `Tartine d'${nom}` : `Tartine de ${nom}`;
 
   const t = {
     el,
@@ -149,7 +140,7 @@ function demarrerBoucle() {
 
 const PAS = 1 / 120; // pas fixe de la physique : même vitesse quelle que soit la cadence
 
-function avancer(t, dt) {
+function avancer(t, dt, plateau, solParquet) {
   t.vy += t.g * dt;
   t.x += t.vx * dt;
   t.y += t.vy * dt;
@@ -157,7 +148,10 @@ function avancer(t, dt) {
 
   if (!t.sorti && t.y + t.hauteur < t.fente) t.sorti = true;
 
-  const sol = solPour(t.x + t.largeur / 2);
+  const centre = t.x + t.largeur / 2;
+  const sol = centre >= plateau.left && centre <= plateau.right
+    ? plateau.top + plateau.height * 0.55
+    : solParquet;
   if (t.sorti && t.vy > 0 && t.y + t.hauteur > sol) {
     t.y = sol - t.hauteur;
     t.vy = -t.vy * REBOND;
@@ -181,21 +175,26 @@ function avancer(t, dt) {
 function boucle(now) {
   const ecoule = Math.min(0.25, (now - avant) / 1000);
   avant = now;
-  let actives = 0;
+  const plateau = pedestalTop.getBoundingClientRect();
+  const parquet = floor.getBoundingClientRect();
+  const solParquet = parquet.top + parquet.height * 0.35;
+  let active = false;
 
-  for (const t of tartines) {
-    if (t.pose || t.partie) continue;
-    actives++;
+  // Parcourir à rebours permet de retirer une tartine sans sauter la suivante.
+  for (let i = tartines.length - 1; i >= 0; i--) {
+    const t = tartines[i];
+    if (t.pose) continue;
     let reste = ecoule;
     while (reste > 0 && !t.pose && !t.partie) {
       const dt = Math.min(PAS, reste);
-      avancer(t, dt);
+      avancer(t, dt, plateau, solParquet);
       reste -= dt;
     }
     placer(t);
+    if (!t.pose && !t.partie) active = true;
   }
 
-  if (actives > 0) requestAnimationFrame(boucle);
+  if (active) requestAnimationFrame(boucle);
   else enCours = false;
 }
 

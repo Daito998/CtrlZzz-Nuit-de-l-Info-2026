@@ -5,40 +5,20 @@
    ========================================================= */
 
 :root {
-  --ceiling-top: #9a9590;
-  --ceiling-bottom: #b3aea9;
-  --cornice: #2a2725;
-  --wall: #d8d6d4;
-  --wall-shade: #c4c2c0;
-  --baseboard: #34302d;
-  --wood-1: #7a6656;
-  --wood-2: #6c5948;
-  --wood-joint: #4d3f33;
-  --ink: #1d1c1b;
   --ink-soft: #55524f;
   --steel-ink: #18273a;
   --steel-ink-soft: #33465c;
-  --violet-top: #6b4886;
-  --violet-front: #4d2f63;
-  --violet-side: #3c244e;
-  --light: rgba(255, 248, 230, 0.6);
 
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* proportions (vue plus proche que l'AI Room) */
-  --ceiling-h: 40px;
-  --floor-h: max(90px, 24vh);
-  --header-h: 36px;
-  --pad: clamp(16px, 2.4vw, 32px);
   --gap: clamp(14px, 3vw, 48px);
   --label-w: clamp(260px, 30vw, 340px);
   --console-w: clamp(190px, 18vw, 250px);
   --ped-visible: 3vh;
 
   /* hauteur dispo sur le mur pour le cartel et le pupitre */
-  --avail: calc(100vh - var(--ceiling-h) - 6px - 10px - var(--floor-h) - var(--header-h) - 28px);
 
   /* taille du « plateau » du réacteur (carré) */
   --stage: min(
@@ -48,110 +28,36 @@
   );
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html, body { margin: 0; }
-
 body {
-  background: var(--wall);
-  color: var(--ink);
   font-family: var(--sans);
-  -webkit-font-smoothing: antialiased;
   transition: background 0.6s;
 }
 
 .room {
   --amp: 0;
-  height: 100vh;
-  display: grid;
-  grid-template-rows: var(--ceiling-h) 6px minmax(0, 1fr) 10px var(--floor-h);
-  position: relative;
-  overflow: hidden;
 }
 
 /* ---------- Plafond ---------- */
-.ceiling {
-  background: linear-gradient(var(--ceiling-top), var(--ceiling-bottom));
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  padding: 0 8%;
-  position: relative;
-  z-index: 2;
-}
 
 .spot {
-  width: 78px;
-  height: 11px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background: #fffdf6;
-  box-shadow: 0 0 12px 4px rgba(255, 250, 235, 0.9), 0 0 40px 14px rgba(255, 245, 220, 0.45);
   transition: background 0.2s, box-shadow 0.2s;
-}
-
-.cornice {
-  background: var(--cornice);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-  position: relative;
-  z-index: 2;
 }
 
 /* ---------- Mur ---------- */
 .wall {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 6px var(--pad) 0;
-  background:
-    radial-gradient(ellipse 60% 18% at 50% 0, rgba(0, 0, 0, 0.06), transparent 70%),
-    linear-gradient(180deg, var(--wall) 0%, var(--wall) 65%, var(--wall-shade) 100%);
-  isolation: isolate;
   transition: background 0.6s;
 }
 
 .wall::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 26% 70% at 18% 0, var(--light), transparent 75%),
-    radial-gradient(ellipse 30% 80% at 50% 0, var(--light), transparent 75%),
-    radial-gradient(ellipse 26% 70% at 82% 0, var(--light), transparent 75%);
   transition: opacity 0.3s;
-}
-
-.wall-text {
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 .back-link {
   font-family: var(--ui);
-  font-size: 13px;
-  color: var(--ink-soft);
-  text-decoration: none;
 }
-.back-link:hover,
-.back-link:focus-visible { color: var(--ink); text-decoration: underline; }
 
 .wall-text h1 {
-  margin: 0;
   font-family: var(--ui);
-  font-weight: 300;
-  font-size: clamp(18px, 2.4vw, 26px);
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: #4a4744;
 }
 
 .exhibit {
@@ -197,7 +103,6 @@ body {
     var(--rivet) bottom 3px left 3px / 10px 10px no-repeat,
     var(--rivet) bottom 3px right 3px / 10px 10px no-repeat;
 }
-
 
 .label-body {
   padding: clamp(10px, 1.8vh, 16px) clamp(14px, 1.6vw, 20px) clamp(12px, 2vh, 18px);
@@ -613,33 +518,7 @@ body {
 }
 
 /* ---------- Plinthe + sol ---------- */
-.baseboard {
-  background: linear-gradient(var(--baseboard), #221f1d);
-  position: relative;
-  z-index: 2;
-}
 
-.floor {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  background: var(--wood-2);
-}
-.floor::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  right: -60%;
-  height: 520px;
-  transform-origin: top center;
-  transform: perspective(300px) rotateX(55deg);
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 30%),
-    repeating-linear-gradient(90deg, transparent 0 79px, var(--wood-joint) 79px 81px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 81px, transparent 81px 162px, rgba(0, 0, 0, 0.05) 162px 243px),
-    linear-gradient(180deg, var(--wood-1), var(--wood-2));
-}
 .floor::after {
   content: "";
   position: absolute;
@@ -763,7 +642,11 @@ body.boom .debris { filter: brightness(0.7) sepia(0.4); }
   letter-spacing: 0.04em;
 }
 .blast-screen p { margin: 0; color: #c9b8ac; }
-.blast-icon { font-size: 54px; }
+.blast-icon { font-size: 54px; line-height: 1; margin: 0 0 8px; }
+
+/* icônes Lucide dans les boutons et l'écran */
+.ctrl .icon { margin-right: 0.4em; }
+.slot .icon { width: 18px; height: 18px; opacity: 0.6; }
 .ctrl-rebuild {
   width: auto;
   margin-top: 14px;

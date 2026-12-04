@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Toaster Room — Musée Temporel</title>
+  <title>Toaster Room, Musée Temporel</title>
   <meta name="description" content="Le grille-pain photographique : cliquez, une tartine sort avec un portrait grillé.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/galerie.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../mascotte/chatpristi.css">
 </head>
 <body>
   <div class="room" id="room">
@@ -22,7 +24,7 @@
 
     <main class="wall">
       <header class="wall-text">
-        <a class="back-link" href="../../index.html">← Retour au musée</a>
+        <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
         <h1>Toaster&nbsp;Room</h1>
       </header>
 
@@ -39,7 +41,7 @@
         <!-- Plaque : titre + 3 lignes -->
         <aside class="plaque">
           <h2>Grille-pain photographique</h2>
-          <p>Ctrl Zzz, 2026 · inox, pain de mie</p>
+          <p>Ctrl Zzz, 2026. Inox, pain de mie.</p>
           <p>Il fait ce que son nom indique.</p>
           <p>Cliquez pour un portrait.</p>
         </aside>
@@ -55,5 +57,7 @@
   <p class="sr-only" id="annonce" aria-live="polite"></p>
 
   <script src="./script.js"></script>
+  <script src="../../mascotte/chatpristi.js" defer></script>
+  <script src="../../mascotte/pages/toaster.js" defer></script>
 </body>
 </html>

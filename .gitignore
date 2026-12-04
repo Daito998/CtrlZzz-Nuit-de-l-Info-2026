@@ -1,0 +1,34 @@
+/NUIT INFO RESSOURCES/
+
+# Système
+.DS_Store
+Thumbs.db
+.directory
+
+# IDE
+.idea/
+*.iml
+
+# Développement local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Cache et rapports de tests
+.cache/
+coverage/
+
+# Journaux et fichiers temporaires
+*.log
+*debug.log*
+*.tmp
+*.swp
+*.swo
+/.claude/
+/.idea/
+/Toaster/

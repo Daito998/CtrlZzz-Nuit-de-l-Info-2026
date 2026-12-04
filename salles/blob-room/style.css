@@ -1,0 +1,363 @@
+/* =========================================================
+   Blob Room — même galerie que les autres salles.
+   Une boîte de Pétri où vit le blob, un sac de sucre,
+   et une plaque où des morceaux de blob se sont collés.
+   ========================================================= */
+
+:root {
+  --blob: #f5c400;
+  --blob-deep: #b97c00;
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --gap: clamp(28px, 5vw, 80px);
+  --plaque-w: clamp(250px, 25vw, 310px);
+
+  /* hauteur du mur disponible au-dessus du socle */
+
+  /* diamètre de la boîte de Pétri ; le socle fait ~1,5 × ce diamètre (boîte + sac) */
+  --dish: min(
+    calc(var(--avail) * 0.78),
+    calc((100vw - var(--plaque-w) - var(--gap) - 2 * var(--pad) - 30px) / 1.5),
+    460px
+  );
+  --bag-w: calc(var(--dish) * 0.36);
+}
+
+.exhibit {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--gap);
+}
+
+/* SVG de définitions (dégradés partagés), invisible mais référencable */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Plaque blanche couverte de blob ---------- */
+.plaque {
+  align-self: center;
+  position: relative;
+  width: var(--plaque-w);
+  padding: 40px 24px 34px 26px;
+  background: linear-gradient(160deg, #ffffff, #f2f0ec);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 12px 22px -8px rgba(0, 0, 0, 0.32);
+}
+
+.plaque-over {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: #8a6a00;
+}
+
+.plaque h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.plaque-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.plaque-invite {
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid #e3ded4;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #6d5300;
+}
+
+/* morceaux de blob collés */
+.goo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.goo-piece {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(120, 80, 0, 0.35));
+  animation: goo-breathe 7s ease-in-out infinite;
+}
+
+.goo-vein {
+  fill: none;
+  stroke: rgba(170, 110, 0, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.goo-shine { fill: rgba(255, 255, 255, 0.75); }
+
+.goo-a { left: -18px; top: -20px; width: 82px; transform-origin: 30% 30%; }
+.goo-b { right: -14px; top: -16px; width: 60px; transform-origin: 60% 40%; animation-delay: -2s; }
+.goo-c { left: -12px; bottom: 26%; width: 26px; transform-origin: 30% 50%; animation-delay: -4.5s; }
+.goo-d { right: 16px; bottom: -78px; width: 58px; transform-origin: 50% 12%; animation-delay: -1s; }
+.goo-thread {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: goo-sway 5s ease-in-out infinite;
+}
+
+@keyframes goo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045, 1.03); }
+}
+
+@keyframes goo-sway {
+  0%, 100% { transform: rotate(-4deg) scaleY(1); }
+  50% { transform: rotate(4deg) scaleY(1.06); }
+}
+
+/* ---------- Boîte de Pétri + sac + socle ---------- */
+.blob-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bench {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--dish) * 0.06);
+  position: relative;
+  z-index: 2;
+  margin-bottom: -6px;
+}
+
+.dish-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* la boîte, vue de face sur son présentoir rétroéclairé */
+.dish {
+  position: relative;
+  width: var(--dish);
+  height: var(--dish);
+  border-radius: 50%;
+  overflow: hidden;
+  /* gélose ambrée éclairée par-dessous */
+  background:
+    radial-gradient(circle at 50% 55%, rgba(255, 252, 230, 0.95), rgba(255, 236, 180, 0.9) 45%, rgba(232, 196, 120, 0.95) 80%, #c79b55 100%);
+  box-shadow:
+    0 0 0 calc(var(--dish) * 0.022) rgba(255, 255, 255, 0.55),
+    0 0 0 calc(var(--dish) * 0.034) rgba(150, 160, 170, 0.55),
+    inset 0 0 calc(var(--dish) * 0.07) rgba(120, 80, 20, 0.45),
+    0 0 calc(var(--dish) * 0.12) rgba(255, 240, 190, 0.7),
+    0 14px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* grain de la gélose */
+.dish::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(200, 150, 60, 0.12) 0 2px, transparent 3px) 0 0 / 23px 23px,
+    radial-gradient(circle at 70% 60%, rgba(200, 150, 60, 0.1) 0 1.5px, transparent 2.5px) 0 0 / 31px 31px;
+  pointer-events: none;
+}
+
+.dish canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dish canvas:focus { outline: none; }
+.dish:has(canvas:focus-visible) { outline: 3px solid #6b4886; outline-offset: calc(var(--dish) * 0.05); }
+
+/* reflet du couvercle en verre */
+.dish-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 18% at 32% 16%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(ellipse 12% 30% at 88% 62%, rgba(255, 255, 255, 0.25), transparent 70%),
+    radial-gradient(circle at 50% 50%, transparent 66%, rgba(255, 255, 255, 0.18) 69%, transparent 73%);
+}
+
+.dish-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--dish) * 0.1 + 14px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(29, 28, 27, 0.72);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.dish-hint.is-hidden { opacity: 0; }
+.dish-hint .icon { margin-left: 0.35em; }
+
+/* présentoir lumineux sous la boîte */
+.dish-stand {
+  width: calc(var(--dish) * 0.56);
+  height: 16px;
+  margin-top: calc(var(--dish) * -0.02);
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #fff8dc 0 3px, #8f9aa3 3px, #5d666e);
+  box-shadow: 0 -4px 14px rgba(255, 240, 190, 0.8);
+}
+
+/* sac de sucre */
+.sugar-bag {
+  display: block;
+  width: var(--bag-w);
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.3));
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(.3, 1.4, .5, 1);
+}
+.sugar-bag svg { display: block; width: 100%; height: auto; }
+.sugar-bag:hover { transform: rotate(-3deg); }
+.sugar-bag:focus-visible { outline: 3px solid #6b4886; outline-offset: 6px; border-radius: 8px; }
+.sugar-bag.is-carried { transform: translate(-12%, -14%) rotate(-24deg); }
+
+/* curseur « pincée de sucre » quand on tient le sac */
+body.has-sugar,
+body.has-sugar .dish canvas {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='12' height='12' rx='2' fill='%23fff' stroke='%23999' stroke-width='1.2' transform='rotate(-12 15 15)'/%3E%3Cpath d='M11 12l7 0M11 15l7 0' stroke='%23e2e2e2' stroke-width='1'/%3E%3C/svg%3E") 15 15, crosshair;
+}
+
+/* calque où le blob déborde de sa boîte (pseudopode, sucre posé dehors) */
+#blob-dehors {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 42;            /* au-dessus de Chatpristi (40) et de sa pelote : on voit le blob le toucher */
+  pointer-events: none;
+}
+
+.pedestal-top {
+  width: calc(var(--dish) * 1.5 + 20px);
+  height: 22px;
+  background: linear-gradient(90deg, #7a559a, var(--violet-top));
+  transform: perspective(260px) rotateX(40deg);
+  transform-origin: bottom;
+  position: relative;
+  z-index: 1;
+}
+
+.pedestal-front {
+  width: calc(var(--dish) * 1.5 + 20px);
+  height: calc(3vh + 10px + var(--floor-h) * 0.6);
+  margin-bottom: calc(-10px - var(--floor-h) * 0.6);
+  padding-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(90deg, var(--violet-front) 88%, var(--violet-side) 88%);
+  box-shadow: 0 22px 18px -6px rgba(0, 0, 0, 0.4);
+}
+
+.pedestal-plate {
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e9e6e0, #cbc6bd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.4);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #3a3634;
+  white-space: nowrap;
+}
+.pedestal-plate b {
+  display: inline-block;
+  min-width: 1.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #6d5300;
+}
+.pedestal-plate.is-bump b { animation: bump 0.35s ease-out; }
+@keyframes bump {
+  40% { transform: scale(1.5); }
+}
+
+/* ---------- Écrans bas : on resserre la plaque ---------- */
+@media (max-height: 640px) and (min-width: 641px) {
+  .plaque { padding: 32px 20px 16px 22px; }
+  .plaque h2 { font-size: 18px; margin-bottom: 6px; }
+  .plaque-text { font-size: 12px; line-height: 1.45; margin-bottom: 7px; }
+  .plaque-invite { font-size: 13px; padding-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goo-piece, .goo-thread { animation: none; }
+  .sugar-bag { transition: none; }
+}
+
+/* ---------- Téléphone en portrait ---------- */
+@media (max-width: 640px) {
+  :root {
+    --dish: min(calc((100vw - 52px) / 1.5), 360px);
+  }
+
+  .room {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: var(--ceiling-h) 6px auto 10px 110px;
+  }
+
+  .wall { padding: 6px 16px 0; }
+
+  .exhibit {
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+    padding-top: 36px;
+  }
+
+  .blob-col { order: 0; }
+  .plaque { order: 1; width: calc(100% - 20px); max-width: 420px; margin-bottom: 90px; }
+
+  .pedestal-front {
+    height: 60px;
+    margin-bottom: 0;
+  }
+}
