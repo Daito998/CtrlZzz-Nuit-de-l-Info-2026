@@ -10,6 +10,14 @@
    Monde : boîte de rayon 1 centrée en (0, 0).
    ========================================================= */
 
+/* Icônes Lucide (lucide.dev, licence ISC), insérées en SVG inline */
+const ICONES = {
+  'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+};
+function icone(nom) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom]}</svg>`;
+}
+
 const canvas = document.getElementById('blob-canvas');
 const ctx = canvas.getContext('2d');
 const dish = document.getElementById('dish');
@@ -584,7 +592,7 @@ document.addEventListener('visibilitychange', () => {
 let minuterieIndice = 0;
 
 function dire(texte, temporaire) {
-  hint.textContent = texte;
+  hint.innerHTML = texte; // textes écrits ici uniquement (jamais une saisie)
   hint.classList.remove('is-hidden');
   clearTimeout(minuterieIndice);
   if (temporaire) minuterieIndice = setTimeout(cacherIndice, 2200);
@@ -631,7 +639,7 @@ canvas.addEventListener('click', (e) => {
   const y = (e.clientY - r.top) / r.height * 2 - 1;
   if (Math.hypot(x, y) > 1) return;
   if (!tenu) {
-    dire('Prenez d’abord le sac de sucre →', true);
+    dire('Prenez d’abord le sac de sucre' + icone('arrow-right'), true);
     return;
   }
   viseur.visible = false;
@@ -642,7 +650,7 @@ canvas.addEventListener('keydown', (e) => {
   if (!tenu) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      dire('Prenez d’abord le sac de sucre →', true);
+      dire('Prenez d’abord le sac de sucre' + icone('arrow-right'), true);
     }
     return;
   }

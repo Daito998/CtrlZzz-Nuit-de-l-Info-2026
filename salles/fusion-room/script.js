@@ -9,6 +9,17 @@
 
 /* ⚠️ VALEUR PROVISOIRE — à remplacer par l'équipe escape game.
    Révélée quand la fusion réussit. */
+/* Icônes Lucide (lucide.dev, licence ISC), insérées en SVG inline */
+const ICONES = {
+  'circle-dashed': '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+  'triangle-alert': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  'check': '<path d="M20 6 9 17l-5-5"/>',
+  'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+};
+function icone(nom) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom]}</svg>`;
+}
+
 const INDICE_ESCAPE = '[INDICE À DÉFINIR PAR L\'ÉQUIPE ESCAPE GAME]';
 
 const STORAGE_KEY = 'fusion-room:etat';
@@ -117,7 +128,7 @@ function majStatut() {
     vide: 'Injectez du combustible.',
     un: 'Un noyau dans la chambre. Il en faut deux.',
     plein: 'Chambre pleine. Chauffez le plasma, puis fusionnez.',
-    critique: '<span class="warn">⚠ Température critique ! Relâchez la chauffe.</span>'
+    critique: '<span class="warn">' + icone('triangle-alert') + ' Température critique. Relâchez la chauffe.</span>'
   };
   message(textes[s]);
 }
@@ -173,7 +184,7 @@ function majSlots(enVol = false) {
       s.style.setProperty('--c-dark', a.cd);
       s.setAttribute('aria-label', `Emplacement ${i + 1} : ${a.nom}. Cliquer pour le retirer`);
     } else {
-      s.textContent = '—';
+      s.innerHTML = icone('circle-dashed');
       s.classList.remove('is-full');
       s.setAttribute('aria-label', `Emplacement ${i + 1} vide`);
     }
@@ -267,7 +278,7 @@ function reussir(depuisSauvegarde = false) {
   atomes.forEach((a) => { a.el.disabled = true; });
   slots.forEach((s) => { s.disabled = true; });
   message(
-    'FUSION RÉUSSIE ✔<br>D + T → He + n · 17,6 MeV' +
+    'FUSION RÉUSSIE ' + icone('check') + '<br>D + T ' + icone('arrow-right') + ' He + n, 17,6&nbsp;MeV' +
     '<span class="hint"></span>'
   );
   screen.querySelector('.hint').textContent = `Indice : ${INDICE_ESCAPE}`;

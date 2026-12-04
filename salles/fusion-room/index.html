@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fusion Room — Musée Temporel</title>
+  <title>Fusion Room, Musée Temporel</title>
   <meta name="description" content="Salle de la fusion nucléaire du Musée Temporel : un mini réacteur à faire démarrer.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/galerie.css">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
     <!-- Mur -->
     <main class="wall">
       <header class="wall-text">
-        <a class="back-link" href="../../index.html">← Retour au musée</a>
+        <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
         <h1>Fusion&nbsp;Room</h1>
       </header>
 
@@ -35,7 +36,7 @@
           <div class="label-body">
             <p class="label-ref">RÉF. NIF-2022-12-05<br>LAWRENCE LIVERMORE, CALIFORNIE</p>
             <h2 class="label-title">Le Soleil en bouteille</h2>
-            <p class="label-sub">5 déc. 2022 · 192 lasers · une bille de combustible plus petite qu'un grain de poivre</p>
+            <p class="label-sub">5 déc. 2022, 192 lasers, une bille de combustible plus petite qu'un grain de poivre</p>
 
             <dl class="label-data">
               <div><dt>ENTRÉE</dt><dd>2,05 MJ</dd></div>
@@ -132,20 +133,20 @@
 
           <div class="pedestal-top" aria-hidden="true"></div>
           <div class="pedestal-front" aria-hidden="true">
-            <span class="pedestal-plate">Réacteur expérimental · échelle 1/10 000</span>
+            <span class="pedestal-plate">Réacteur expérimental, échelle 1/10 000</span>
           </div>
         </div>
 
         <!-- Pupitre de contrôle -->
         <section class="console" aria-label="Pupitre de contrôle du réacteur">
-          <p class="console-title">CONTRÔLE — TOKAMAK MK-I</p>
+          <p class="console-title">CONTRÔLE&nbsp;: TOKAMAK MK-I</p>
 
           <div class="console-block">
             <p class="console-label">CHAMBRE</p>
             <div class="slots">
-              <button class="slot" type="button" data-slot="0" aria-label="Emplacement 1 vide">—</button>
+              <button class="slot" type="button" data-slot="0" aria-label="Emplacement 1 vide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg></button>
               <span class="slot-plus" aria-hidden="true">+</span>
-              <button class="slot" type="button" data-slot="1" aria-label="Emplacement 2 vide">—</button>
+              <button class="slot" type="button" data-slot="1" aria-label="Emplacement 2 vide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg></button>
             </div>
           </div>
 
@@ -158,11 +159,11 @@
             <p class="thermo-value"><span id="temp-value">0</span> M °C</p>
           </div>
 
-          <button class="ctrl ctrl-heat" id="heat" type="button">🔥 Chauffer <small>(maintenir)</small></button>
-          <button class="ctrl ctrl-fuse" id="fuse" type="button">⚛ Fusionner</button>
+          <button class="ctrl ctrl-heat" id="heat" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>Chauffer <small>(maintenir)</small></button>
+          <button class="ctrl ctrl-fuse" id="fuse" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"/></svg>Fusionner</button>
 
           <div class="console-screen" id="screen" aria-live="polite">Injectez du combustible.</div>
-          <button class="ctrl ctrl-reset" id="reset" type="button" hidden>⟳ Réinitialiser le réacteur</button>
+          <button class="ctrl ctrl-reset" id="reset" type="button" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Réinitialiser le réacteur</button>
         </section>
       </div>
     </main>
@@ -176,7 +177,7 @@
   <div class="shockwave" id="shockwave" aria-hidden="true"></div>
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="blast-screen" id="blast-screen" role="alertdialog" aria-labelledby="blast-title" hidden>
-    <p class="blast-icon" aria-hidden="true">💥</p>
+    <p class="blast-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="9"/><path d="M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95"/><path d="m22 2-1.5 1.5"/></svg></p>
     <h2 id="blast-title">Le réacteur a explosé.</h2>
     <p>Le musée est en ruines. Relisez la plaque avant de recommencer…</p>
     <button class="ctrl ctrl-rebuild" id="rebuild" type="button">Reconstruire le musée</button>
