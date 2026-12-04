@@ -23,6 +23,7 @@
     saute:      { src: img('saute.webp') },
     joue:       { src: img('joue.webp') },
     jaune:      { src: img('chatJaune.webp') },
+    astroChat:  { src: img('astroChat.png') },
     'de-dos':   { src: img('de-dos.webp') }
   };
 
@@ -108,6 +109,9 @@
     const poseBase = config.pose || 'assis';
     const poseParle = config.poseParle || null;
     const poseEnvol = config.poseEnvol || poseBase;
+    if (poseEnvol !== poseBase && POSES[poseEnvol]) {
+      new Image().src = POSES[poseEnvol].src;
+    }
     const marcheur = config.marche === true;
 
     const reglages = lireReglages();
