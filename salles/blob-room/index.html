@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blob Room — Musée Temporel</title>
+  <meta name="description" content="Le blob, fontaine de jouvence : déposez du sucre, le Physarum polycephalum le trouve toujours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Dégradés partagés par les morceaux de blob de la plaque -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="goo-fill" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#fff27a"/>
+        <stop offset=".35" stop-color="#ffd21f"/>
+        <stop offset=".8" stop-color="#eaa800"/>
+        <stop offset="1" stop-color="#c98700"/>
+      </radialGradient>
+      <linearGradient id="goo-drip" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd21f"/>
+        <stop offset="1" stop-color="#e5a300"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="room" id="room">
+
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html">← Retour au musée</a>
+        <h1>Blob&nbsp;Room</h1>
+      </header>
+
+      <div class="exhibit">
+
+        <!-- Plaque couverte de morceaux de blob -->
+        <aside class="plaque" aria-label="Cartel de l'œuvre">
+          <div class="goo" aria-hidden="true">
+            <!-- coin haut-gauche : grosse coulée -->
+            <svg class="goo-piece goo-a" viewBox="0 0 120 130">
+              <path fill="url(#goo-fill)" stroke="#b97c00" stroke-width="1.2"
+                d="M14 34 C8 14 30 4 50 10 C68 2 94 8 100 24 C112 30 112 46 100 52 C88 60 70 52 58 58 C46 62 40 56 34 64 C30 72 32 88 30 104 C29 118 18 122 16 108 C14 92 18 76 12 62 C6 52 16 44 14 34 Z"/>
+              <path class="goo-vein" d="M40 30 C52 34 64 30 80 34 M52 34 C48 44 36 48 30 60 M30 60 C26 74 24 90 22 106"/>
+              <ellipse class="goo-shine" cx="42" cy="22" rx="14" ry="6" transform="rotate(-12 42 22)"/>
+              <circle class="goo-shine" cx="22" cy="104" r="2.4"/>
+            </svg>
+            <!-- coin haut-droit : éclaboussure et gouttelettes -->
+            <svg class="goo-piece goo-b" viewBox="0 0 90 70">
+              <path fill="url(#goo-fill)" stroke="#b97c00" stroke-width="1"
+                d="M22 30 C18 14 36 6 50 12 C62 4 80 12 76 28 C84 38 74 52 60 48 C52 58 34 56 30 46 C18 46 14 36 22 30 Z"/>
+              <circle fill="url(#goo-fill)" stroke="#b97c00" stroke-width=".8" cx="12" cy="18" r="5"/>
+              <circle fill="url(#goo-fill)" stroke="#b97c00" stroke-width=".8" cx="84" cy="58" r="3.5"/>
+              <path class="goo-vein" d="M34 32 C44 26 54 34 66 28"/>
+              <ellipse class="goo-shine" cx="44" cy="20" rx="9" ry="4" transform="rotate(-10 44 20)"/>
+            </svg>
+            <!-- bord gauche : petit morceau collé -->
+            <svg class="goo-piece goo-c" viewBox="0 0 50 70">
+              <path fill="url(#goo-fill)" stroke="#b97c00" stroke-width="1"
+                d="M10 12 C20 2 40 6 40 22 C46 34 36 42 34 52 C32 64 20 66 16 54 C6 48 2 30 10 12 Z"/>
+              <ellipse class="goo-shine" cx="22" cy="18" rx="6" ry="3" transform="rotate(-20 22 18)"/>
+            </svg>
+            <!-- bas-droit : coulée qui déborde, filament qui pend -->
+            <svg class="goo-piece goo-d" viewBox="0 0 110 190">
+              <g class="goo-thread">
+                <path fill="url(#goo-drip)" d="M53 66 C53 96 56 120 55 140 C54 150 50 156 50 162 C50 172 64 172 64 162 C64 156 60 150 59 140 C58 120 60 96 60 66 Z"/>
+                <circle class="goo-shine" cx="54" cy="162" r="2.2"/>
+              </g>
+              <path fill="url(#goo-fill)" stroke="#b97c00" stroke-width="1.2"
+                d="M10 30 C6 12 30 2 52 8 C74 0 102 10 100 30 C106 44 92 54 78 52 C70 56 64 62 62 72 C60 80 52 82 50 72 C48 62 40 56 26 54 C10 54 4 42 10 30 Z"/>
+              <path class="goo-vein" d="M30 30 C46 24 60 34 82 28 M56 32 C56 44 56 56 56 70"/>
+              <ellipse class="goo-shine" cx="44" cy="18" rx="12" ry="5" transform="rotate(-8 44 18)"/>
+            </svg>
+          </div>
+
+          <p class="plaque-over">PHYSARUM POLYCEPHALUM · 2038</p>
+          <h2>Le blob, fontaine de jouvence</h2>
+          <p class="plaque-text">
+            En fusionnant un blob âgé et un blob jeune, des chercheurs ont identifié
+            les molécules qu'ils s'échangent. Elles ont donné naissance à un procédé
+            médical qui rajeunit le corps. Très coûteux, il reste réservé aux plus fortunés.
+          </p>
+          <p class="plaque-invite">Sans cerveau, le blob trouve toujours son sucre. Essayez.</p>
+        </aside>
+
+        <!-- Boîte de Pétri + sac de sucre sur le socle -->
+        <div class="blob-col">
+          <div class="bench">
+            <div class="dish-wrap">
+              <div class="dish" id="dish">
+                <canvas id="blob-canvas" tabindex="0" role="img"
+                  aria-label="Boîte de Pétri où vit le blob. Avec le sac de sucre en main : flèches pour viser, Entrée pour déposer du sucre."></canvas>
+                <span class="dish-glare" aria-hidden="true"></span>
+              </div>
+              <p class="dish-hint" id="dish-hint" aria-hidden="true">Prenez le sac de sucre&nbsp;→</p>
+              <div class="dish-stand" aria-hidden="true"></div>
+            </div>
+
+            <button class="sugar-bag" id="sugar-bag" type="button" aria-pressed="false"
+              aria-label="Sac de sucre : le prendre pour nourrir le blob">
+              <svg viewBox="0 0 120 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#b48a5a"/>
+                    <stop offset=".45" stop-color="#d4ae7c"/>
+                    <stop offset=".75" stop-color="#c49a66"/>
+                    <stop offset="1" stop-color="#9c7448"/>
+                  </linearGradient>
+                </defs>
+                <!-- sucre qui dépasse -->
+                <path d="M30 26 C40 14 52 18 60 12 C70 18 82 14 90 26 Z" fill="#fbfbf7"/>
+                <g fill="#ffffff" stroke="#d9d9d2" stroke-width=".6">
+                  <rect x="40" y="14" width="9" height="9" rx="1.5" transform="rotate(-14 44 18)"/>
+                  <rect x="58" y="8" width="9" height="9" rx="1.5" transform="rotate(10 62 12)"/>
+                  <rect x="72" y="15" width="8" height="8" rx="1.5" transform="rotate(24 76 19)"/>
+                </g>
+                <!-- sac -->
+                <path d="M22 28 L98 28 L104 150 C104 155 100 158 95 158 L25 158 C20 158 16 155 16 150 Z" fill="url(#kraft)"/>
+                <!-- bord roulé -->
+                <path d="M20 24 L100 24 L101 36 L19 36 Z" fill="#a37a4c"/>
+                <path d="M20 24 L100 24" stroke="#c9a273" stroke-width="2"/>
+                <!-- plis -->
+                <path d="M34 40 L30 154 M86 40 L90 154" stroke="rgba(80,50,20,.18)" stroke-width="2" fill="none"/>
+                <!-- étiquette -->
+                <rect x="30" y="66" width="60" height="52" rx="3" fill="#f6f1e6" stroke="#6b4886" stroke-width="2"/>
+                <text x="60" y="90" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="15" fill="#3c244e">SUCRE</text>
+                <text x="60" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.2" letter-spacing=".6" fill="#6b4886">EN MORCEAUX</text>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pedestal-top" id="pedestal-top" aria-hidden="true"></div>
+          <div class="pedestal-front">
+            <p class="pedestal-plate">Sucre dévoré&nbsp;: <b id="count">0</b>&nbsp;<span id="count-unit">morceau</span></p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <p class="sr-only" id="annonce" aria-live="polite"></p>
+
+  <script src="./script.js"></script>
+</body>
+</html>
