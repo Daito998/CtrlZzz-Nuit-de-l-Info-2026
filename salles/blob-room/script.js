@@ -41,6 +41,8 @@ const MORCEAUX_PAR_TAS = 5;
 const VITESSE = reduceMotion ? 0.09 : 0.2;   // avancée d'un pseudopode (unités/s)
 const DUREE_BOUCHEE = reduceMotion ? 0.9 : 0.55;
 const PAS = 1 / 60;             // pas fixe de la physique
+const GRAVITE_PX = 2200;        // chute du sucre posé hors de la boîte (px/s²)
+const SOL_MARGE = 28;           // le sucre s'arrête à cette distance du bas de l'écran (px)
 
 const RAYON_GOUTTE = 0.13;      // rayon d'influence d'une particule (rendu)
 const SEP = 0.05;               // distance de séparation entre particules
@@ -60,6 +62,15 @@ const viseur = { x: 0.3, y: -0.2, visible: false };
 
 function alea(a, b) { return a + Math.random() * (b - a); }
 
+/* ---------- Boîte ↔ page (le monde est en unités de boîte, rayon 1) ---------- */
+function geoBoite() {
+  const r = dish.getBoundingClientRect();
+  return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, R: Math.max(1, r.width / 2) };
+}
+function rayonBoite() { return geoBoite().R; }
+function versPage(x, y, g = geoBoite()) { return { x: g.cx + x * g.R, y: g.cy + y * g.R }; }
+function depuisPage(px, py, g = geoBoite()) { return { x: (px - g.cx) / g.R, y: (py - g.cy) / g.R }; }
+
 for (let i = 0; i < N_DEPART; i++) {
   const a = Math.random() * Math.PI * 2;
   const r = Math.sqrt(Math.random()) * 0.28;
@@ -70,6 +81,10 @@ for (let i = 0; i < N_DEPART; i++) {
 function libres() { return particules.filter((q) => q.p === null); }
 
 function creerPseudopode(tx, ty, cible, nombre) {
+  // hors de la boîte : un long filament, plus garni et plus rapide
+  const dehors = Math.hypot(tx, ty) > 1;
+  const long = Math.hypot(tx - noyau.x, ty - noyau.y);
+  if (dehors) nombre = Math.max(nombre, Math.ceil(long / 0.09) + 4);
   const dispo = libres();
   const n = Math.min(nombre, dispo.length - MIN_CORPS);
   if (n < 6) return null;
@@ -84,7 +99,9 @@ function creerPseudopode(tx, ty, cible, nombre) {
     prog: 0,
     etat: 'avance',
     attente: 0,
-    courbe: alea(-0.12, 0.12),
+    courbe: dehors ? alea(-0.06, 0.06) : alea(-0.12, 0.12),
+    dehors,
+    vitesse: dehors ? Math.max(VITESSE, long / (reduceMotion ? 9 : 5)) : VITESSE,
     parts: choisies
   };
   // bout du pseudopode : les 4 plus proches ; le reste s'étale le long du filament
@@ -116,7 +133,8 @@ function pointFilament(ps, f, sortie) {
 /* ---------- Sucre ---------- */
 function deposer(x, y) {
   const d = Math.hypot(x, y);
-  if (d > DEPOT_MAX) { x *= DEPOT_MAX / d; y *= DEPOT_MAX / d; }
+  const dehors = d > 1;
+  if (!dehors && d > DEPOT_MAX) { x *= DEPOT_MAX / d; y *= DEPOT_MAX / d; }
 
   const enAttente = tas.filter((t) => t.restant > 0).length;
   if (enAttente >= MAX_TAS) {
@@ -124,7 +142,13 @@ function deposer(x, y) {
     return;
   }
 
-  const t = { x, y, morceaux: [], restant: MORCEAUX_PAR_TAS, pseudo: null, chrono: 0 };
+  const t = { x, y, morceaux: [], restant: MORCEAUX_PAR_TAS, pseudo: null, chrono: 0, dehors, chute: false, vy: 0, ySol: y };
+  if (dehors) {
+    // hors de la boîte, le sucre tombe jusqu'au sol de la salle
+    t.ySol = Math.max(y, depuisPage(0, innerHeight - SOL_MARGE).y);
+    if (reduceMotion) t.y = t.ySol;
+    else t.chute = t.y < t.ySol;
+  }
   for (let i = 0; i < MORCEAUX_PAR_TAS; i++) {
     const a = alea(0, Math.PI * 2);
     const r = i === 0 ? 0 : alea(0.035, 0.06);
@@ -136,9 +160,9 @@ function deposer(x, y) {
   // les explorations en cours sont abandonnées : le sucre d'abord
   for (const ps of pseudopodes) if (ps.exploration && ps.etat !== 'retrait') ps.etat = 'retrait';
 
-  if (!creerPseudopode(x, y, t, PAR_PSEUDOPODE)) t.enAttente = true;
+  if (t.chute || !creerPseudopode(t.x, t.y, t, PAR_PSEUDOPODE)) t.enAttente = true;
 
-  annonce.textContent = 'Sucre déposé.';
+  annonce.textContent = dehors ? 'Sucre déposé hors de la boîte. Le blob va le chercher.' : 'Sucre déposé.';
   cacherIndice();
 }
 
@@ -203,7 +227,7 @@ function avancer(dt) {
     const ps = pseudopodes[i];
     const long = Math.max(0.08, Math.hypot(ps.tx - noyau.x, ps.ty - noyau.y));
     if (ps.etat === 'avance') {
-      ps.prog += VITESSE * dt / long;
+      ps.prog += ps.vitesse * dt / long;
       if (ps.prog >= 1) {
         ps.prog = 1;
         if (ps.exploration) { ps.etat = 'pause'; ps.attente = alea(0.6, 1.4); }
@@ -219,14 +243,22 @@ function avancer(dt) {
       ps.attente -= dt;
       if (ps.attente <= 0) ps.etat = 'retrait';
     } else if (ps.etat === 'retrait') {
-      ps.prog -= VITESSE * 1.4 * dt / long;
+      ps.prog -= ps.vitesse * 1.4 * dt / long;
       if (ps.prog <= 0) relacher(ps);
     }
   }
 
+  // sucre qui tombe hors de la boîte (gravité en unités de boîte)
+  for (const t of tas) {
+    if (!t.chute) continue;
+    t.vy += GRAVITE_PX / rayonBoite() * dt;
+    t.y += t.vy * dt;
+    if (t.y >= t.ySol) { t.y = t.ySol; t.chute = false; }
+  }
+
   // tas qui attendaient des particules libres
   for (const t of tas) {
-    if (t.enAttente && t.restant > 0 && !t.pseudo) {
+    if (t.enAttente && t.restant > 0 && !t.pseudo && !t.chute) {
       if (creerPseudopode(t.x, t.y, t, PAR_PSEUDOPODE)) t.enAttente = false;
     }
   }
@@ -310,9 +342,9 @@ function avancer(dt) {
   const amorti = Math.exp(-7 * dt);
   for (let i = 0; i < n; i++) {
     const q = particules[i];
-    // paroi de la boîte
+    // paroi de la boîte (un pseudopode parti dehors la traverse)
     const d = Math.hypot(q.x, q.y);
-    if (d > BORD) {
+    if (d > BORD && !(q.p && q.p.dehors)) {
       ax[i] -= q.x / d * (d - BORD) * 90;
       ay[i] -= q.y / d * (d - BORD) * 90;
     }
@@ -375,9 +407,10 @@ function redimensionner() {
 
 function versPx(v, taille) { return (v + 1) / 2 * taille; }
 
-function dessinerSucre() {
-  const u = W / 2;
+function dessinerSucre(c2d, projX, projY, u, garder) {
+  const ctx = c2d;
   for (const t of tas) {
+    if (!garder(t)) continue;
     for (const m of t.morceaux) {
       const age = temps - m.t0;
       if (age < 0) continue;
@@ -396,8 +429,8 @@ function dessinerSucre() {
         alpha *= 1 - e;
         if (e >= 1) continue;
       }
-      const x = versPx(t.x + m.dx, W);
-      const y = versPx(t.y + m.dy, W);
+      const x = projX(t.x + m.dx);
+      const y = projY(t.y + m.dy);
       const c = m.taille * u * echelle;
 
       ctx.save();
@@ -415,7 +448,7 @@ function dessinerSucre() {
       ctx.fillStyle = g;
       ctx.strokeStyle = 'rgba(110,100,85,0.85)';
       ctx.lineWidth = Math.max(1, c * 0.06);
-      rondRect(-c / 2, -c / 2, c, c, c * 0.18);
+      rondRect(ctx, -c / 2, -c / 2, c, c, c * 0.18);
       ctx.fill();
       ctx.stroke();
       // cristaux
@@ -429,7 +462,7 @@ function dessinerSucre() {
   }
 }
 
-function rondRect(x, y, w, h, r) {
+function rondRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -455,19 +488,28 @@ function dessinerBlob() {
     }
   }
 
-  // 2. seuil + couleur + relief (lumière venant d'en haut à gauche)
-  const src = valeurs;
-  const out = image.data;
-  for (let y = 2; y < F - 2; y++) {
-    for (let x = 2; x < F - 2; x++) {
-      const j = y * F + x;
+  // 2. seuil + couleur + relief
+  colorier(valeurs, image.data, F, F);
+  sortieCtx.putImageData(image, 0, 0);
+
+  // 3. agrandi en douceur sur le vrai canvas
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(sortie, 0, 0, W, W);
+}
+
+/* seuil + couleur + relief (lumière venant d'en haut à gauche), grille L × H */
+function colorier(src, out, L, H) {
+  for (let y = 2; y < H - 2; y++) {
+    for (let x = 2; x < L - 2; x++) {
+      const j = y * L + x;
       const i = j * 4;
       const brut = src[j];
       if (brut < SEUIL - 9) { out[i + 3] = 0; continue; }
       const v = brut > 255 ? 255 : brut | 0;
       // relief (lumière en haut à gauche), seulement à l'intérieur : le bord reste net
       const dedans = brut >= SEUIL + 34 ? 1 : brut <= SEUIL ? 0 : (brut - SEUIL) / 34;
-      const pente = Math.min(255, src[j + 2 * F + 2]) - Math.min(255, src[j - 2 * F - 2]) + Math.min(255, src[j + 2 * F]) - Math.min(255, src[j - 2 * F]);
+      const pente = Math.min(255, src[j + 2 * L + 2]) - Math.min(255, src[j - 2 * L - 2]) + Math.min(255, src[j + 2 * L]) - Math.min(255, src[j - 2 * L]);
       let relief = pente * 0.25 * dedans;
       if (relief < 0) relief *= 0.4;
       const brillance = relief > 14 ? (relief - 14) * 1.5 : 0;
@@ -479,12 +521,6 @@ function dessinerBlob() {
       out[i + 3] = a * a * (3 - 2 * a) * 236;
     }
   }
-  sortieCtx.putImageData(image, 0, 0);
-
-  // 3. agrandi en douceur sur le vrai canvas
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(sortie, 0, 0, W, W);
 }
 
 function dessinerVeines() {
@@ -533,11 +569,8 @@ function dessinerVeines() {
   ctx.restore();
 }
 
-function dessinerViseur() {
-  if (!tenu || !viseur.visible) return;
-  const x = versPx(viseur.x, W);
-  const y = versPx(viseur.y, W);
-  const r = W * 0.035;
+function dessinerViseur(c2d = ctx, x = versPx(viseur.x, W), y = versPx(viseur.y, W), r = W * 0.035) {
+  const ctx = c2d;
   ctx.save();
   ctx.lineWidth = Math.max(2, W * 0.006);
   ctx.strokeStyle = 'rgba(60, 36, 78, 0.9)';
@@ -553,10 +586,183 @@ function dessinerViseur() {
 
 function dessiner() {
   ctx.clearRect(0, 0, W, W);
-  dessinerSucre();
+  dessinerSucre(ctx, (v) => versPx(v, W), (v) => versPx(v, W), W / 2, (t) => !t.dehors);
   dessinerBlob();
   dessinerVeines();
-  dessinerViseur();
+  if (tenu && viseur.visible && Math.hypot(viseur.x, viseur.y) <= 1) dessinerViseur();
+  dessinerDehors();
+}
+
+/* ---------- Rendu hors de la boîte : calque sur toute la page ---------- */
+const dehorsCanvas = document.createElement('canvas');
+dehorsCanvas.id = 'blob-dehors';
+dehorsCanvas.setAttribute('aria-hidden', 'true');
+document.body.appendChild(dehorsCanvas);
+const octx = dehorsCanvas.getContext('2d');
+let oDpr = 1;
+let oSale = false;              // le calque contient quelque chose à effacer
+
+function redimensionnerDehors() {
+  oDpr = Math.min(window.devicePixelRatio || 1, 2);
+  dehorsCanvas.width = Math.round(innerWidth * oDpr);
+  dehorsCanvas.height = Math.round(innerHeight * oDpr);
+  oSale = true;
+}
+window.addEventListener('resize', redimensionnerDehors);
+redimensionnerDehors();
+
+const O_MAX_CELLULES = 150000;  // plafond du champ hors boîte (fluidité)
+const oSortie = document.createElement('canvas');
+const oSortieCtx = oSortie.getContext('2d');
+let oValeurs = new Float32Array(O_MAX_CELLULES * 1.2);
+let oImage = null;
+let oNoyau = null;
+let oRK = 0;
+
+function preparerNoyauDehors(r) {
+  oRK = r;
+  const cote = 2 * r + 1;
+  oNoyau = new Float32Array(cote * cote);
+  for (let y = -r; y <= r; y++) {
+    for (let x = -r; x <= r; x++) {
+      const d2 = (x * x + y * y) / (r * r);
+      oNoyau[(y + r) * cote + (x + r)] = d2 >= 1 ? 0 : 76 * (1 - d2) * (1 - d2);
+    }
+  }
+}
+
+function dessinerDehors() {
+  const g = geoBoite();
+  const sucreDehors = tas.some((t) => t.dehors && t.restant > 0);
+  const viseurDehors = tenu && viseur.visible && Math.hypot(viseur.x, viseur.y) > 1;
+
+  // particules proches du bord ou sorties : elles seules comptent ici
+  const proches = [];
+  let sorti = false;
+  for (const q of particules) {
+    const d = Math.hypot(q.x, q.y);
+    if (d > 1 - 2 * RAYON_GOUTTE) {
+      proches.push(q);
+      if (d > 0.98) sorti = true;
+    }
+  }
+
+  if (!sorti && !sucreDehors && !viseurDehors) {
+    if (oSale) { octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, dehorsCanvas.width, dehorsCanvas.height); oSale = false; }
+    return;
+  }
+  oSale = true;
+  octx.setTransform(oDpr, 0, 0, oDpr, 0, 0);
+  octx.clearRect(0, 0, innerWidth, innerHeight);
+
+  // tout ce qui est dehors est découpé autour du disque de la boîte
+  octx.save();
+  octx.beginPath();
+  octx.rect(0, 0, innerWidth, innerHeight);
+  octx.arc(g.cx, g.cy, g.R * 0.985, 0, Math.PI * 2);
+  octx.clip('evenodd');
+
+  if (sucreDehors) {
+    dessinerSucre(octx, (v) => g.cx + v * g.R, (v) => g.cy + v * g.R, g.R, (t) => t.dehors);
+  }
+
+  if (sorti) {
+    // trait de fond sous les longs filaments : le pseudopode reste d'un seul tenant
+    octx.lineCap = 'round';
+    octx.lineJoin = 'round';
+    octx.strokeStyle = 'rgba(226, 168, 24, 0.92)';
+    octx.lineWidth = g.R * 0.07;
+    const pt = { x: 0, y: 0 };
+    for (const ps of pseudopodes) {
+      if (!ps.dehors || ps.prog <= 0.02) continue;
+      octx.beginPath();
+      for (let k = 0; k <= 24; k++) {
+        pointFilament(ps, ps.prog * k / 24, pt);
+        const x = g.cx + pt.x * g.R;
+        const y = g.cy + pt.y * g.R;
+        if (k === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+      }
+      octx.stroke();
+    }
+
+    // champ métaballes sur la boîte englobante des particules, en pixels de page
+    const k = RAYON_GOUTTE * g.R;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const q of proches) {
+      const px = g.cx + q.x * g.R;
+      const py = g.cy + q.y * g.R;
+      if (px < x0) x0 = px; if (px > x1) x1 = px;
+      if (py < y0) y0 = py; if (py > y1) y1 = py;
+    }
+    x0 -= k; y0 -= k; x1 += k; y1 += k;
+    let c = (2 * g.R) / F;
+    let L = Math.ceil((x1 - x0) / c) + 4;
+    let H = Math.ceil((y1 - y0) / c) + 4;
+    if (L * H > O_MAX_CELLULES) {
+      c *= Math.sqrt(L * H / O_MAX_CELLULES);
+      L = Math.ceil((x1 - x0) / c) + 4;
+      H = Math.ceil((y1 - y0) / c) + 4;
+    }
+    // tailles arrondies : on ne recrée pas l'image à chaque image
+    L = Math.ceil(L / 16) * 16;
+    H = Math.ceil(H / 16) * 16;
+    const r = Math.max(3, Math.round(k / c));
+    if (r !== oRK) preparerNoyauDehors(r);
+    if (oValeurs.length < L * H) oValeurs = new Float32Array(L * H);
+    oValeurs.fill(0, 0, L * H);
+    if (!oImage || oImage.width !== L || oImage.height !== H) {
+      oSortie.width = L;
+      oSortie.height = H;
+      oImage = oSortieCtx.createImageData(L, H);
+    }
+    const cote = 2 * r + 1;
+    const bx = x0 - 2 * c;
+    const by = y0 - 2 * c;
+    for (const q of proches) {
+      const cx = Math.round((g.cx + q.x * g.R - bx) / c);
+      const cy = Math.round((g.cy + q.y * g.R - by) / c);
+      const ya = Math.max(0, cy - r), yb = Math.min(H - 1, cy + r);
+      const xa = Math.max(0, cx - r), xb = Math.min(L - 1, cx + r);
+      for (let y = ya; y <= yb; y++) {
+        const ligneK = (y - cy + r) * cote - cx + r;
+        const ligneV = y * L;
+        for (let x = xa; x <= xb; x++) oValeurs[ligneV + x] += oNoyau[ligneK + x];
+      }
+    }
+    colorier(oValeurs, oImage.data, L, H);
+    oSortieCtx.putImageData(oImage, 0, 0);
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(oSortie, bx, by, L * c, H * c);
+
+    // veines des pseudopodes sortis
+    octx.strokeStyle = 'rgba(178, 108, 0, 0.5)';
+    for (const ps of pseudopodes) {
+      if (!ps.dehors || ps.prog <= 0.02) continue;
+      let px = g.cx + noyau.x * g.R;
+      let py = g.cy + noyau.y * g.R;
+      for (let j = 1; j <= 20; j++) {
+        const f = ps.prog * j / 20;
+        pointFilament(ps, f, pt);
+        const x = g.cx + pt.x * g.R;
+        const y = g.cy + pt.y * g.R;
+        const pulse = reduceMotion ? 0.5 : 0.5 + 0.5 * Math.sin(temps * 4 - f * 14);
+        octx.lineWidth = g.R * (0.006 + 0.007 * pulse);
+        octx.beginPath();
+        octx.moveTo(px, py);
+        octx.lineTo(x, y);
+        octx.stroke();
+        px = x;
+        py = y;
+      }
+    }
+  }
+  octx.restore();
+
+  if (viseurDehors) {
+    const p = versPage(viseur.x, viseur.y, g);
+    dessinerViseur(octx, p.x, p.y, g.R * 0.07);
+  }
 }
 
 /* ---------- Boucle ---------- */
@@ -609,8 +815,8 @@ function prendreSac(auClavier) {
   bag.classList.add('is-carried');
   bag.setAttribute('aria-pressed', 'true');
   bag.setAttribute('aria-label', 'Sac de sucre en main : cliquer pour le reposer');
-  dire('Cliquez dans la boîte pour déposer du sucre', false);
-  annonce.textContent = 'Sac de sucre en main. Cliquez dans la boîte, ou flèches puis Entrée.';
+  dire('Cliquez dans la boîte, ou ailleurs&nbsp;: le blob ira chercher le sucre', false);
+  annonce.textContent = 'Sac de sucre en main. Cliquez dans la boîte ou ailleurs dans la salle, ou flèches puis Entrée.';
   if (auClavier) {
     viseur.visible = true;
     canvas.focus();
@@ -672,8 +878,22 @@ canvas.addEventListener('keydown', (e) => {
   viseur.visible = true;
   viseur.x += dx;
   viseur.y += dy;
-  const d = Math.hypot(viseur.x, viseur.y);
-  if (d > DEPOT_MAX) { viseur.x *= DEPOT_MAX / d; viseur.y *= DEPOT_MAX / d; }
+  // le viseur peut sortir de la boîte, sans quitter l'écran
+  const g = geoBoite();
+  const min = depuisPage(12, 12, g);
+  const max = depuisPage(innerWidth - 12, innerHeight - 12, g);
+  viseur.x = Math.min(max.x, Math.max(min.x, viseur.x));
+  viseur.y = Math.min(max.y, Math.max(min.y, viseur.y));
+});
+
+// sucre posé hors de la boîte : il tombe au sol et le blob sort le chercher
+document.addEventListener('click', (e) => {
+  if (!tenu) return;
+  if (dish.contains(e.target)) return;
+  if (e.target.closest('button, a, input, label, select, textarea, [role="button"]')) return;
+  const p = depuisPage(e.clientX, e.clientY);
+  viseur.visible = false;
+  deposer(p.x, p.y);
 });
 
 document.addEventListener('keydown', (e) => {
@@ -690,6 +910,23 @@ demarrer();
 // accès pour les tests manuels dans la console
 window.blobRoom = {
   particules, pseudopodes, tas, noyau, deposer,
+  /* positions (px de page) des particules sorties de la boîte */
+  particulesHorsBoite() {
+    const g = geoBoite();
+    const res = [];
+    for (const q of particules) if (Math.hypot(q.x, q.y) > 1) res.push(versPage(q.x, q.y, g));
+    return res;
+  },
+  /* positions (px de page) des tas de sucre posés hors de la boîte, pas encore mangés */
+  sucresHorsBoite() {
+    const g = geoBoite();
+    return tas.filter((t) => t.dehors && t.restant > 0).map((t) => versPage(t.x, t.y, g));
+  },
+  /* dépose du sucre à un point de la page (dans la boîte ou dehors) */
+  deposerPage(px, py) {
+    const p = depuisPage(px, py);
+    deposer(p.x, p.y);
+  },
   get mange() { return mange; },
   simuler(sec) { for (let t = 0; t < sec; t += PAS) avancer(PAS); dessiner(); }
 };

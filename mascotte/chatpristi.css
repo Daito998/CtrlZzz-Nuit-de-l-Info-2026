@@ -1,0 +1,349 @@
+/* =========================================================
+   Chatpristi : mascotte du Musée Temporel (styles partagés)
+   ========================================================= */
+
+.cp,
+.cp-pelote {
+  --cp-papier: #fbf6ee;
+  --cp-encre: #2a211c;
+  --cp-encre-douce: #5d524a;
+  --cp-accent: #a8392b;          /* rouge pelote */
+  --cp-taille: clamp(120px, 19vh, 190px);
+  --cp-courbe: cubic-bezier(.2, .7, .2, 1);
+  font-family: var(--sans, var(--ui, system-ui, sans-serif));
+  color: var(--cp-encre);
+}
+
+.cp {
+  position: fixed;
+  left: clamp(8px, 2vw, 24px);
+  bottom: 8px;
+  z-index: 40;                    /* sous les couches de l'explosion (48 à 60) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 16px));
+}
+
+/* hors Fusion : plus grand, il marche au sol (translateX posé par le script) */
+.cp--marcheur {
+  --cp-taille: clamp(170px, 28vh, 260px);
+  bottom: 0;
+  max-width: none;
+  pointer-events: none;           /* seuls les éléments visibles captent les clics */
+}
+.cp > * { pointer-events: auto; }
+.cp [hidden] { display: none; }
+
+.cp .icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ---------- bulle ---------- */
+.cp-bulle {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 320px;
+  padding: 12px 8px 12px 16px;
+  background: var(--cp-papier);
+  border: 2px solid var(--cp-encre);
+  border-radius: 16px;
+  animation: cp-entree 220ms var(--cp-courbe);
+}
+.cp-bulle::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--cp-taille) * 0.42);
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--cp-papier);
+  border-right: 2px solid var(--cp-encre);
+  border-bottom: 2px solid var(--cp-encre);
+  transform: rotate(45deg);
+}
+.cp-bulle.is-sortie { animation: cp-sortie 160ms var(--cp-courbe) forwards; }
+.cp.is-alerte .cp-bulle { border-color: var(--cp-accent); }
+.cp.is-reglages .cp-bulle { display: none; }   /* le panneau prend la place de la bulle */
+.cp.is-alerte .cp-bulle::after { border-color: var(--cp-accent); }
+
+.cp-texte {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* ---------- corps : chat + menu ---------- */
+.cp-corps {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.cp-chat {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;             /* le glisser caresse au lieu de faire défiler */
+  border-radius: 12px;
+}
+.cp-chat:active { cursor: grabbing; }
+.cp-img {
+  display: block;
+  width: var(--cp-taille);
+  height: var(--cp-taille);
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cp-img.is-gauche { transform: scaleX(-1); }   /* il marche vers la gauche */
+.cp[data-pose="joue"] .cp-img,
+.cp[data-pose="endormi"] .cp-img { width: calc(var(--cp-taille) * 1.25); }
+
+/* menu : visible au survol ou au focus du chat */
+.cp-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 200px;
+  padding-bottom: 12px;
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition: opacity 220ms var(--cp-courbe), transform 220ms var(--cp-courbe);
+}
+.cp-corps:hover .cp-menu,
+.cp-corps:focus-within .cp-menu {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.cp-option { position: relative; }
+
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cp-papier);
+  background: var(--cp-encre);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cp-btn:hover { background: var(--cp-accent); }
+
+/* description d'un bouton : au survol ou au focus */
+.cp-desc {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  width: 220px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--cp-papier);
+  background: var(--cp-encre-douce);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  pointer-events: none;
+  transition: opacity 120ms var(--cp-courbe), transform 120ms var(--cp-courbe);
+}
+.cp-btn:hover + .cp-desc,
+.cp-btn:focus-visible + .cp-desc {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.cp-aide {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  background: var(--cp-papier);
+  border-radius: 8px;
+}
+
+/* ---------- réglages ---------- */
+.cp-reglages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 280px;
+  padding: 16px;
+  background: var(--cp-papier);
+  border: 2px solid var(--cp-encre);
+  border-radius: 16px;
+  animation: cp-entree 220ms var(--cp-courbe);
+}
+.cp-reglages-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cp-reglages-titre {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cp-label { font-size: 14px; }
+.cp-curseur {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--cp-accent);
+}
+.cp-crans {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: -8px;
+  font-size: 12px;
+  color: var(--cp-encre-douce);
+}
+.cp-crans span:nth-child(2) { text-align: center; transform: translateX(-12%); }
+.cp-crans span:nth-child(3) { text-align: center; transform: translateX(12%); }
+.cp-crans span:last-child { text-align: right; }
+.cp-case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.cp-case input { accent-color: var(--cp-accent); width: 16px; height: 16px; margin: 0; }
+.cp-reglages .cp-btn { align-self: flex-start; }
+
+.cp-icone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 16px;
+  color: var(--cp-encre);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cp-icone-btn:hover { color: var(--cp-accent); }
+
+/* ---------- languette (chat réduit) ---------- */
+.cp-languette {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cp-papier);
+  background: var(--cp-encre);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cp-languette .icon { font-size: 20px; }
+.cp-languette:hover { background: var(--cp-accent); }
+
+/* ---------- pelote ---------- */
+.cp-pelote {
+  position: fixed;
+  left: 0;
+  top: 0;                           /* position et rotation posées par le script (physique) */
+  z-index: 41;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+}
+.cp-pelote[hidden] { display: none; }
+.cp-pelote img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cp-pelote.is-tenue { cursor: grabbing; }
+
+/* ---------- focus clavier : visible et instantané ---------- */
+.cp-chat:focus-visible,
+.cp-btn:focus-visible,
+.cp-icone-btn:focus-visible,
+.cp-languette:focus-visible,
+.cp-pelote:focus-visible,
+.cp-curseur:focus-visible,
+.cp-case input:focus-visible {
+  outline: 3px solid var(--cp-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- envol à l'explosion : il dérive en tournoyant ---------- */
+.cp.is-envol {
+  z-index: 61;                    /* au-dessus de l'écran de l'explosion */
+  pointer-events: none;
+}
+.cp.is-envol > * { pointer-events: none; }
+.cp.is-envol .cp-menu,
+.cp.is-envol .cp-bulle,
+.cp.is-envol .cp-reglages { display: none; }
+.cp.is-envol .cp-chat {
+  animation: cp-envol 7s linear 0.3s forwards;
+}
+
+@keyframes cp-envol {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  12%  { transform: translate(6vw, -22vh) rotate(160deg) scale(.95); }
+  100% { transform: translate(120vw, -48vh) rotate(1080deg) scale(.7); }
+}
+@keyframes cp-entree {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cp-sortie {
+  to { opacity: 0; transform: translateY(4px); }
+}
+@keyframes cp-fondu {
+  to { opacity: 0; }
+}
+
+/* ---------- petits écrans ---------- */
+@media (max-width: 600px) {
+  .cp { --cp-taille: 110px; }
+  .cp--marcheur { --cp-taille: 140px; }
+  .cp-menu { width: 170px; }
+  .cp-desc { width: 180px; }
+  .cp-pelote { width: 64px; height: 64px; }
+}
+
+/* ---------- mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cp-bulle,
+  .cp-reglages { animation: none; }
+  .cp-bulle.is-sortie { animation: none; }
+  .cp-menu { transition: none; transform: none; }
+  .cp-desc { transition: none; transform: translate(0, -50%); }
+  .cp.is-envol .cp-chat { animation: cp-fondu 420ms var(--cp-courbe) forwards; }
+}

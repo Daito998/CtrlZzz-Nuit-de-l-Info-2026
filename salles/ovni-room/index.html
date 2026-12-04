@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OVNI Room, Musée Temporel</title>
+  <meta name="description" content="Le Chat-Soucoupe : appuyez sur le chat dans sa soucoupe pour allumer son rayon et faire tomber des pelotes de laine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/galerie.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="room">
+
+    <!-- Plafond + spots encastrés -->
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <!-- Mur -->
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
+        <h1>OVNI&nbsp;Room</h1>
+      </header>
+
+      <section class="exhibit" aria-label="Œuvre exposée">
+        <!-- L'œuvre : tableau encadré -->
+        <figure class="frame">
+          <div class="mat">
+            <div class="screen" id="screen">
+              <img
+                id="ovni-img"
+                class="ovni-layer ovni-normal"
+                src="./ChatSecoupe.png"
+                width="860"
+                height="860"
+                alt="Chat extraterrestre vert à antennes pilotant une soucoupe volante bleue"
+                draggable="false"
+              >
+              <img
+                id="ovni-img-kidnap"
+                class="ovni-layer ovni-kidnap"
+                src="./chatSecoupeQuiKidnaplesGens.png"
+                width="860"
+                height="860"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              >
+              <button
+                type="button"
+                class="saucer-btn"
+                id="saucer-btn"
+                aria-label="Appuyer sur le chat dans sa soucoupe pour faire tomber des pelotes de laine"
+              ></button>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Cartel : plaque de laiton gravée -->
+        <aside class="label" aria-label="Cartel de l'œuvre">
+          <p class="label-over">Collection féline &amp; spatiale</p>
+          <h2 class="label-title">Le Chat-Soucoupe</h2>
+          <p class="label-meta">2026, peinture numérique interactive<br>Galerie principale</p>
+
+          <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
+
+          <p class="label-text">
+            Venue d'une galaxie lointaine, cette soucoupe pilotée par un chat extraterrestre semble
+            inoffensive… jusqu'à ce qu'on clique dessus. Son rayon d'enlèvement s'active alors pour
+            larguer des pelotes de laine sur tout le musée.
+          </p>
+
+          <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
+
+          <div class="label-cols">
+            <div>
+              <h3>Promesses</h3>
+              <ul class="list-plus">
+                <li>Ronronnement orbital</li>
+                <li>Pluie de pelotes</li>
+                <li>Rayon tracteur doux</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Revers</h3>
+              <ul class="list-minus">
+                <li>Fils emmêlés partout</li>
+                <li>Tentative d'enlèvement</li>
+                <li>Griffures cosmiques</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <!-- Calque où tombent les pelotes de laine -->
+  <div class="pelote-layer" id="pelote-layer" aria-hidden="true"></div>
+  <p class="sr-only" id="annonce" aria-live="polite"></p>
+
+  <script src="./script.js"></script>
+</body>
+</html>
