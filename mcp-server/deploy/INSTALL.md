@@ -23,7 +23,7 @@ mkdir -p ~/.config/systemd/user ~/.local/share/musee-mcp
 cat > ~/.config/musee-mcp.env <<EOT
 PORT=3000
 HOST=127.0.0.1
-ALLOWED_HOSTS=musee.example.org
+ALLOWED_HOSTS=musee.example.org,localhost,127.0.0.1
 SITE_URL=https://musee.example.org
 SITE_ORIGINS=https://musee.example.org
 TRUST_PROXY=1
@@ -38,6 +38,8 @@ grep ADMIN_TOKEN ~/.config/musee-mcp.env   # à garder pour la modération des s
 ## 2. Service systemd (après un premier déploiement contenant `mcp-server/`)
 
 ```bash
+which node   # si ce n'est pas /usr/bin/node ou /usr/local/bin/node (ex. nvm), remplacer
+             # « /usr/bin/env node » par ce chemin absolu dans le fichier .service ci-dessous
 sed 's#__DEPLOY_PATH__#/var/www/musee#' /var/www/musee/mcp-server/deploy/musee-mcp.service \
   > ~/.config/systemd/user/musee-mcp.service
 sudo loginctl enable-linger "$USER"      # le service tourne même sans session ouverte
@@ -63,7 +65,7 @@ Depuis un PC avec le dépôt :
 
 ```bash
 cd mcp-server && npm ci
-npx tsx scripts/smoke.ts https://musee.example.org "<ADMIN_TOKEN>"   # crée 2 souvenirs de test
+npx tsx scripts/smoke.ts https://musee.example.org   # SANS le token admin : les souvenirs de test restent non publiés
 npx @modelcontextprotocol/inspector                                   # URL : https://musee.example.org/mcp
 ```
 
