@@ -33,8 +33,9 @@ const stops = [
     {
         cam: 'Stop_2',
         mesh: 'Porte_0',
-        title: '?',
-        url: './defis/defis1/index.html'
+        invisible: true,
+        title: 'noogene',
+        url: './salles/noogene-room/index.html'
     },
     {
         cam: 'Stop_3',
@@ -57,8 +58,9 @@ const stops = [
     {
         cam: 'Stop_6',
         mesh: 'Porte_1',
+        invisible: true,
         title: '?',
-        url: './defis/defi2/index.html'
+        url: './salles/defi2/index.html'
     },
     {
         cam: 'Stop_7',
@@ -99,8 +101,15 @@ loader.load('./assets/gallery.glb', (gltf) => {
         if (targetObj) {
             targetObj.traverse((child) => {
                 if (child.isMesh) {
-                    // Clone le matériau pour illuminer uniquement l'objet survolé
-                    child.material = child.material.clone();
+                    if (step.invisible) {
+                        child.material = new THREE.MeshBasicMaterial({
+                            transparent: true,
+                            opacity: 0,
+                            depthWrite: false // Évite tout bug d'affichage sur les objets derrière
+                        });
+                    } else {
+                        child.material = child.material.clone();
+                    }
                     child.userData.stepData = step;
                     child.userData.stepIndex = idx;
                     clickableMeshes.push(child);
