@@ -18,56 +18,48 @@ const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
 dirLight.position.set(5, 10, 7);
 scene.add(dirLight);
 
-// 3. Étapes du parcours (Modifie l'ordre de 'cam', les titres et les URLs ici)
+// 3. CONFIGURATION DES ÉTAPES, CAMÉRAS, OBJETS CLIQUABLES ET LIENS
+// Vérifie bien que 'cam' et 'mesh' correspondent aux noms exacts dans Blender
 const stops = [
     {
+        cam: 'Stop_0',
+        mesh: 'Tableau_1',
+        title: 'AI Room',
+        url: './salles/ai-room/index.html'
+    },
+    {
         cam: 'Stop_1',
-        period: '2006 - 2010',
-        title: 'Étape 1',
-        url: './salles/salle-1/index.html'
+        mesh: 'Tableau_2',
+        title: 'Blob Room',
+        url: './salles/blob-room/index.html'
     },
     {
         cam: 'Stop_2',
-        period: '2010 - 2016',
-        title: 'Étape 2',
-        url: './salles/salle-2/index.html'
+        mesh: 'Tableau_4',
+        title: 'Porte 1 — Salle annexe',
+        url: './defis/defi-1/index.html'
     },
     {
         cam: 'Stop_3',
-        period: '2016 - 2021',
-        title: 'Étape 3',
-        url: './salles/salle-3/index.html'
+        mesh: 'Porte_1',
+        period: 'Défi Nuit de l’Info',
+        title: 'Porte 2 — Expérience interactive',
+        url: './defis/defi-2/index.html'
     },
     {
         cam: 'Stop_4',
-        period: '2021 - 2026',
-        title: 'Étape 4',
-        url: './salles/salle-4/index.html'
-    },
-    {
-        cam: 'Stop_5',
-        period: '2026 - 2033',
-        title: 'Étape 5',
-        url: './salles/salle-5/index.html'
-    },
-    {
-        cam: 'Stop_6',
-        period: '2033 - 2040',
-        title: 'Étape 6',
-        url: './salles/salle-6/index.html'
-    },
-    {
-        cam: 'Stop_0',
-        period: '2040 - 2046',
-        title: 'Étape 7',
-        url: './salles/salle-7/index.html'
+        mesh: 'Tableau_4',
+        period: '2026 - 2046',
+        title: 'Demain et après',
+        url: './salles/salle-3/index.html'
     }
 ];
 
 const cameraMap = {};
+const clickableMeshes = [];
 let currentIndex = 0;
 
-// 4. Chargement du modèle GLB et indexation des caméras par leur nom
+// 4. Chargement du modèle GLB et indexation
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/draco/');
 
@@ -76,6 +68,7 @@ loader.setDRACOLoader(dracoLoader);
 loader.load('./assets/gallery.glb', (gltf) => {
     scene.add(gltf.scene);
 
+    // Indexation des caméras Stop_X
     gltf.scene.traverse((obj) => {
         if (obj.name.startsWith('Stop_')) {
             const pos = new THREE.Vector3();
@@ -86,17 +79,27 @@ loader.load('./assets/gallery.glb', (gltf) => {
         }
     });
 
-    console.table(
-        Object.entries(cameraMap).map(([name, data]) => ({
-            name,
-            x: data.pos.x.toFixed(2),
-            y: data.pos.y.toFixed(2),
-            z: data.pos.z.toFixed(2)
-        }))
-    );
+    // Indexation des tableaux et portes cliquables définis dans stops
+    stops.forEach((step, idx) => {
+        if (!step.mesh) return;
+        const targetObj = gltf.scene.getObjectByName(step.mesh);
+        if (targetObj) {
+            targetObj.traverse((child) => {
+                if (child.isMesh) {
+                    // Clone le matériau pour illuminer uniquement l'objet survolé
+                    child.material = child.material.clone();
+                    child.userData.stepData = step;
+                    child.userData.stepIndex = idx;
+                    clickableMeshes.push(child);
+                }
+            });
+        } else {
+            console.warn(`Objet 3D introuvable dans le GLB : ${step.mesh}`);
+        }
+    });
 
-    // Positionne immédiatement la caméra sur la 1ère étape
-    const firstCam = cameraMap[stops[0].cam];
+    // Position initiale sur Stop_0
+    const firstCam = cameraMap[stops[0]?.cam];
     if (firstCam) {
         camera.position.copy(firstCam.pos);
         camera.quaternion.copy(firstCam.quat);
@@ -104,9 +107,8 @@ loader.load('./assets/gallery.glb', (gltf) => {
     updateHUD();
 }, undefined, (err) => console.error('Erreur GLB :', err));
 
-// 5. Navigation (Boutons + Molette + Flèches clavier)
+// 5. Navigation HUD + Clavier + Molette
 function updateHUD() {
-    console.log(`Étape ${currentIndex + 1} / ${stops.length}`);
     const s = stops[currentIndex];
     if (!s) return;
     document.getElementById('step-period').textContent = `${s.period} (${currentIndex + 1}/${stops.length})`;
@@ -135,24 +137,75 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goToStop(currentIndex - 1);
 });
 
-// 6. Ouverture / Fermeture des salles (Iframe)
+// 6. Ouverture des liens (Modale Iframe ou Redirection directe)
 const modal = document.getElementById('modal');
 const frame = document.getElementById('room-frame');
 
-document.getElementById('enter-btn').onclick = () => {
-    const s = stops[currentIndex];
-    if (!s) return;
-    document.getElementById('modal-title').textContent = `${s.period} — ${s.title}`;
-    frame.src = s.url;
+function openStepPage(step) {
+    if (!step || !step.url) return;
+
+    // MODE A : Ouverture dans l'iframe intégrée (garde le musée chargé derrière)
+    document.getElementById('modal-title').textContent = `${step.period} — ${step.title}`;
+    frame.src = step.url;
     modal.classList.add('active');
-};
+
+    // MODE B : Si tu préfères ouvrir une vraie nouvelle page HTML à la place de l'iframe,
+    // commente les 3 lignes ci-dessus et décommente celle-ci :
+    // window.location.href = step.url;
+}
 
 document.getElementById('close-modal').onclick = () => {
     modal.classList.remove('active');
     frame.src = '';
 };
 
-// 7. Boucle d'animation fluide
+// 7. Survol lumineux et clic direct sur les tableaux / portes (Raycasting)
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let hoveredMesh = null;
+
+window.addEventListener('mousemove', (e) => {
+    if (modal.classList.contains('active')) return;
+
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
+
+    if (hoveredMesh && hoveredMesh.material.emissive) {
+        hoveredMesh.material.emissive.setHex(0x000000);
+    }
+
+    if (hits.length > 0) {
+        document.body.style.cursor = 'pointer';
+        hoveredMesh = hits[0].object;
+        if (hoveredMesh.material.emissive) {
+            hoveredMesh.material.emissive.setHex(0x223355);
+        }
+    } else {
+        document.body.style.cursor = 'default';
+        hoveredMesh = null;
+    }
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target.closest('#hud') || modal.classList.contains('active')) return;
+
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(clickableMeshes, false);
+
+    if (hits.length > 0) {
+        const hitData = hits[0].object.userData;
+        goToStop(hitData.stepIndex); // Synchronise le HUD du bas avec l'objet cliqué
+        openStepPage(hitData.stepData);
+    }
+});
+
+// 8. Boucle d'animation
 function animate() {
     requestAnimationFrame(animate);
     const currentStep = stops[currentIndex];
