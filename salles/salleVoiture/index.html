@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI ROOM - Exposition</title>
+    <title>De la fiction à la réalité, Musée Temporel</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -11,54 +11,49 @@
 <body>
 
 <main class="museum-wall">
-    <div class="room-label">AI ROOM</div>
+    <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
 
     <div class="museum-frame">
-        <video id="artwork-video" src="voitureVolante.mp4" autoplay loop muted playsinline>
+        <video src="voitureVolante.mp4" controls autoplay loop muted playsinline aria-label="De la fiction à la réalité">
             Votre navigateur ne supporte pas la balise vidéo.
         </video>
-        <div class="video-controls">
-            <button id="btn-play" type="button">Pause</button>
-            <button id="btn-mute" type="button">Activer le son</button>
-        </div>
     </div>
 
     <aside class="brass-plaque">
         <div class="plaque-author">COLLECTION NUMÉRIQUE</div>
         <h1 class="plaque-title">De la fiction à la réalité</h1>
-        <div class="plaque-meta">2026 · installation vidéo, boucle 10 s<br>AI Room — Galerie Principale</div>
+        <div class="plaque-meta">2026, installation vidéo, boucle 10&nbsp;s<br>Galerie Principale</div>
 
-        <div class="plaque-divider"><span>♦</span></div>
+        <div class="plaque-divider"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></span></div>
 
         <p class="plaque-desc">
             Le rêve humain de voler au volant a pris vie dans <em>Rocket League</em>, où des bolides propulsés défient la gravité. Le 15 octobre 2026, Elon Musk a concrétisé cette fiction en dévoilant le Tesla Roadster doté de propulseurs SpaceX.
         </p>
 
-        <div class="plaque-divider"><span>♦</span></div>
+        <div class="plaque-divider"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></span></div>
 
         <div class="plaque-columns">
             <div>
                 <h3>PROMESSES</h3>
                 <ul>
-                    <li>+ Affranchir la gravité</li>
-                    <li>+ Propulseurs SpaceX</li>
-                    <li>+ Le jeu devient réel</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Affranchir la gravité</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Propulseurs SpaceX</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Le jeu devient réel</li>
                 </ul>
             </div>
             <div>
                 <h3>REVERS</h3>
                 <ul>
-                    <li>– Production dès 2028</li>
-                    <li>– Usage hors route</li>
-                    <li>– Tarif élitiste</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Production dès 2028</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Usage hors route</li>
+                    <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Tarif élitiste</li>
                 </ul>
             </div>
         </div>
     </aside>
 </main>
 
-<footer class="museum-floor"></footer>
+<div class="museum-floor" aria-hidden="true"></div>
 
-<script src="script.js"></script>
 </body>
 </html>
