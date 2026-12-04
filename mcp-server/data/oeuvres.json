@@ -1,0 +1,151 @@
+[
+  {
+    "id": "algorithme-agit",
+    "salle": "ai-room",
+    "titre": "L'algorithme agit",
+    "artiste": "Rayane",
+    "annee": 2025,
+    "type": "oeuvre",
+    "fiction": false,
+    "resume": "Affiche : l'aigle impérial aux logos de ChatGPT, Claude et Gemini domine un ouvrier du code, clavier à la main.",
+    "description": "Un trône, et au-dessus l'aigle impérial qui porte désormais les logos de ChatGPT, Claude et Gemini. En bas, un ouvrier du code, clavier à la main, lève les yeux. Il le rend… ou il s'apprête à taper la suite ? Affiche, impression numérique, exposée dans le couloir de l'IUT pendant la Nuit de l'Info.",
+    "promesses": [
+      "Moins de corvées",
+      "Des preuves vérifiées",
+      "Riemann en ligne de mire"
+    ],
+    "revers": [
+      "RAM et CPU hors de prix",
+      "Des litres d'eau",
+      "Des métiers en sursis"
+    ],
+    "interaction": "Le socle violet permet de « parler à l'IA » de la salle. Plus on insiste, plus elle surchauffe…",
+    "tags": [
+      "intelligence artificielle",
+      "numérique",
+      "travail",
+      "énergie"
+    ],
+    "url": "./salles/ai-room/index.html"
+  },
+  {
+    "id": "blob-jouvence",
+    "salle": "blob-room",
+    "titre": "Le blob, fontaine de jouvence",
+    "artiste": "Physarum polycephalum",
+    "annee": 2038,
+    "type": "decouverte",
+    "fiction": true,
+    "resume": "Souvenir du futur : en fusionnant un blob âgé et un blob jeune, des chercheurs découvrent un procédé médical qui rajeunit le corps.",
+    "description": "En fusionnant un blob âgé et un blob jeune, des chercheurs ont identifié les molécules qu'ils s'échangent. Elles ont donné naissance à un procédé médical qui rajeunit le corps. Très coûteux, il reste réservé aux plus fortunés.",
+    "promesses": [
+      "Rajeunir le corps"
+    ],
+    "revers": [
+      "Très coûteux",
+      "Réservé aux plus fortunés"
+    ],
+    "interaction": "Sans cerveau, le blob trouve toujours son sucre : prenez le sac de sucre et déposez des morceaux dans la boîte de Petri, le blob tend ses pseudopodes pour les manger.",
+    "tags": [
+      "santé",
+      "biologie",
+      "science",
+      "inégalités"
+    ],
+    "url": "./salles/blob-room/index.html"
+  },
+  {
+    "id": "voiture-volante",
+    "salle": "voiture-room",
+    "titre": "De la fiction à la réalité",
+    "artiste": "Collection numérique",
+    "annee": 2026,
+    "type": "invention",
+    "fiction": false,
+    "resume": "De Rocket League au Tesla Roadster à propulseurs SpaceX : quand le rêve de voler au volant devient réel.",
+    "description": "Le rêve humain de voler au volant a pris vie dans Rocket League, où des bolides propulsés défient la gravité. Le 15 octobre 2026, Elon Musk a concrétisé cette fiction en dévoilant le Tesla Roadster doté de propulseurs SpaceX. Installation vidéo, boucle de 10 s, Galerie principale.",
+    "promesses": [
+      "Affranchir la gravité",
+      "Propulseurs SpaceX",
+      "Le jeu devient réel"
+    ],
+    "revers": [
+      "Production dès 2028",
+      "Usage hors route",
+      "Tarif élitiste"
+    ],
+    "interaction": "Installation vidéo en boucle.",
+    "tags": [
+      "transport",
+      "jeu vidéo",
+      "espace",
+      "innovation"
+    ],
+    "url": "./salles/voiture-room/index.html"
+  },
+  {
+    "id": "soleil-en-bouteille",
+    "salle": "fusion-room",
+    "titre": "Le Soleil en bouteille",
+    "artiste": "Lawrence Livermore, Californie",
+    "annee": 2022,
+    "type": "decouverte",
+    "fiction": false,
+    "resume": "Le 5 décembre 2022, une fusion nucléaire rend pour la première fois plus d'énergie que les lasers ne lui en ont donné.",
+    "description": "5 décembre 2022, 192 lasers, une bille de combustible plus petite qu'un grain de poivre. Entrée 2,05 MJ, sortie 3,15 MJ : gain ×1,5. Record d'avril 2025 : 8,6 MJ, gain ×4. Le secret : faire fusionner deux formes lourdes de l'hydrogène, le deutérium (1 neutron en plus) et le tritium (2 neutrons en plus). Leurs noyaux se repoussent : il faut chauffer le plasma vers 150 millions de degrés, dix fois le cœur du Soleil. Trop froid, ils rebondissent. Trop chaud, le confinement lâche.",
+    "interaction": "Un réacteur expérimental (tokamak MK-I) à piloter : injecter du combustible, chauffer le plasma, puis fusionner. Attention à la surchauffe : le musée peut exploser.",
+    "tags": [
+      "énergie",
+      "physique",
+      "science",
+      "climat"
+    ],
+    "url": "./salles/fusion-room/index.html"
+  },
+  {
+    "id": "chat-soucoupe",
+    "salle": "ovni-room",
+    "titre": "Le Chat-Soucoupe",
+    "artiste": "Collection féline & spatiale",
+    "annee": 2026,
+    "type": "oeuvre",
+    "fiction": false,
+    "resume": "Peinture numérique interactive : une soucoupe pilotée par un chat extraterrestre, en apparence inoffensive.",
+    "description": "Venue d'une galaxie lointaine, cette soucoupe pilotée par un chat extraterrestre semble inoffensive… jusqu'à ce qu'on clique dessus. Son rayon d'enlèvement s'active alors pour larguer des pelotes de laine sur tout le musée. Peinture numérique interactive, 2026, Galerie principale.",
+    "promesses": [
+      "Ronronnement orbital",
+      "Pluie de pelotes",
+      "Rayon tracteur doux"
+    ],
+    "revers": [
+      "Fils emmêlés partout",
+      "Tentative d'enlèvement",
+      "Griffures cosmiques"
+    ],
+    "interaction": "Cliquez sur la soucoupe : son rayon d'enlèvement s'active et largue des pelotes de laine sur tout le musée.",
+    "tags": [
+      "espace",
+      "humour",
+      "art numérique"
+    ],
+    "url": "./salles/ovni-room/index.html"
+  },
+  {
+    "id": "grille-pain-photographique",
+    "salle": "toaster-room",
+    "titre": "Grille-pain photographique",
+    "artiste": "Ctrl Zzz",
+    "annee": 2026,
+    "type": "oeuvre",
+    "fiction": false,
+    "resume": "Il fait ce que son nom indique : il imprime le portrait des membres de l'équipe sur des tranches de pain de mie.",
+    "description": "Ctrl Zzz, 2026. Inox, pain de mie. Il fait ce que son nom indique : un clic, et une tartine grillée au portrait d'un membre de l'équipe saute du grille-pain.",
+    "interaction": "Cliquez sur le grille-pain pour faire sauter une tartine-portrait de l'équipe.",
+    "tags": [
+      "humour",
+      "équipe",
+      "objet"
+    ],
+    "url": "./salles/toaster-room/index.html"
+  }
+]

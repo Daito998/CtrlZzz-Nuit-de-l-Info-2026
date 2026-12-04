@@ -1,0 +1,19 @@
+# Service systemd UTILISATEUR (pas besoin de root pour le redémarrer depuis GitHub Actions).
+# Installation : voir mcp-server/deploy/INSTALL.md
+# Remplacer __DEPLOY_PATH__ par la valeur du secret DEPLOY_PATH (chemin absolu).
+[Unit]
+Description=Serveur MCP du Musée Temporel
+After=network-online.target
+
+[Service]
+WorkingDirectory=__DEPLOY_PATH__/mcp-server
+EnvironmentFile=%h/.config/musee-mcp.env
+ExecStart=/usr/bin/env node dist/index.js
+Restart=on-failure
+RestartSec=3
+# durcissement
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

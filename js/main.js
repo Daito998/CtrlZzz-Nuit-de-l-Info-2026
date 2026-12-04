@@ -236,3 +236,27 @@ window.addEventListener('resize', () => {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
+// 9. API pour le guide IA (js/musee-ia.js) : il pilote la caméra comme un visiteur
+function fermerSalle() {
+    modal.classList.remove('active');
+    frame.src = '';
+}
+const cheminDe = (url) => new URL(url, location.href).pathname.replace(/\/index\.html$/, '/');
+window.musee3D = {
+    /** Déplace la caméra jusqu'au tableau de cette salle. Renvoie l'étape, ou null si aucun tableau ne correspond. */
+    allerVers(url) {
+        const i = stops.findIndex((s) => s.url && cheminDe(s.url) === cheminDe(url));
+        if (i < 0) return null;
+        fermerSalle();
+        goToStop(i);
+        return stops[i];
+    },
+    ouvrir(step) { goToStop(stops.indexOf(step)); openStepPage(step); },
+    /** Salle sans tableau dans la galerie : on l'ouvre directement dans la fenêtre intégrée. */
+    ouvrirSalle(url, titre) {
+        document.getElementById('modal-title').textContent = titre;
+        frame.src = url;
+        modal.classList.add('active');
+    },
+    fermer: fermerSalle,
+};
