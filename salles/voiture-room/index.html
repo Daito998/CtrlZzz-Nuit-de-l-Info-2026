@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voiture Room, Musée Temporel</title>
+  <meta name="description" content="De la fiction à la réalité : la voiture volante de Rocket League devenue Tesla Roadster à propulseurs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/galerie.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="room">
+
+    <!-- Plafond + spots encastrés -->
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <!-- Mur -->
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Retour au musée</a>
+        <h1>Voiture&nbsp;Room</h1>
+      </header>
+
+      <section class="exhibit" aria-label="Œuvre exposée">
+        <!-- L'œuvre : vidéo encadrée -->
+        <figure class="frame">
+          <div class="mat">
+            <div class="screen" id="screen">
+              <video id="video" src="./voitureVolante.mp4" width="1920" height="1080"
+                autoplay muted loop playsinline preload="metadata" controls
+                aria-label="De la fiction à la réalité : une voiture propulsée s'élance dans une boucle géante">
+                Votre navigateur ne lit pas cette vidéo.
+              </video>
+              <p class="screen-error" id="screen-error" hidden></p>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Cartel : plaque de laiton gravée -->
+        <aside class="label" aria-label="Cartel de l'œuvre">
+          <p class="label-over">Collection numérique</p>
+          <h2 class="label-title">De la fiction à la réalité</h2>
+          <p class="label-meta">2026, installation vidéo, boucle 10&nbsp;s<br>Galerie principale</p>
+
+          <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
+
+          <p class="label-text">
+            Le rêve humain de voler au volant a pris vie dans <em>Rocket League</em>, où des bolides
+            propulsés défient la gravité. Le 15&nbsp;octobre 2026, Elon Musk a concrétisé cette fiction
+            en dévoilant le Tesla Roadster doté de propulseurs SpaceX.
+          </p>
+
+          <div class="label-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0Z"/></svg></div>
+
+          <div class="label-cols">
+            <div>
+              <h3>Promesses</h3>
+              <ul class="list-plus">
+                <li>Affranchir la gravité</li>
+                <li>Propulseurs SpaceX</li>
+                <li>Le jeu devient réel</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Revers</h3>
+              <ul class="list-minus">
+                <li>Production dès 2028</li>
+                <li>Usage hors route</li>
+                <li>Tarif élitiste</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
