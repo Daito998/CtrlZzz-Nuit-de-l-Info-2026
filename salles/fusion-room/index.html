@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fusion Room — Musée Temporel</title>
+  <meta name="description" content="Salle de la fusion nucléaire du Musée Temporel : un mini réacteur à faire démarrer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="room" id="room">
+
+    <!-- Plafond + spots (vue rapprochée) -->
+    <div class="ceiling" aria-hidden="true">
+      <span class="spot"></span>
+      <span class="spot"></span>
+      <span class="spot"></span>
+    </div>
+    <div class="cornice" aria-hidden="true"></div>
+
+    <!-- Mur -->
+    <main class="wall">
+      <header class="wall-text">
+        <a class="back-link" href="../../index.html">← Retour au musée</a>
+        <h1>Fusion&nbsp;Room</h1>
+      </header>
+
+      <div class="exhibit">
+
+        <!-- Cartel : plaque signalétique de labo en acier -->
+        <aside class="label" aria-label="Cartel de l'œuvre">
+          <div class="label-body">
+            <p class="label-ref">RÉF. NIF-2022-12-05<br>LAWRENCE LIVERMORE, CALIFORNIE</p>
+            <h2 class="label-title">Le Soleil en bouteille</h2>
+            <p class="label-sub">5 déc. 2022 · 192 lasers · une bille de combustible plus petite qu'un grain de poivre</p>
+
+            <dl class="label-data">
+              <div><dt>ENTRÉE</dt><dd>2,05 MJ</dd></div>
+              <div><dt>SORTIE</dt><dd>3,15 MJ</dd></div>
+              <div><dt>GAIN</dt><dd>×1,5</dd></div>
+            </dl>
+            <p class="label-note">Record d'avril 2025 : 8,6 MJ, gain ×4</p>
+
+            <p class="label-text">
+              Pour la première fois, une fusion a rendu plus d'énergie que les lasers ne lui en avaient donné.
+              Le secret&nbsp;: faire fusionner deux formes lourdes de l'hydrogène, le <strong>deutérium</strong>
+              (1&nbsp;neutron en plus) et le <strong>tritium</strong> (2&nbsp;neutrons en plus).
+              Leurs noyaux se repoussent&nbsp;: il faut chauffer le plasma vers <strong>150&nbsp;millions de degrés</strong>,
+              dix fois le cœur du Soleil. Trop froid, ils rebondissent. Trop chaud, le confinement lâche.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Réacteur sur son socle -->
+        <div class="reactor-col">
+          <div class="stage" id="stage">
+            <svg class="orbits" viewBox="0 0 200 200" aria-hidden="true">
+              <ellipse cx="100" cy="116" rx="92" ry="34" transform="rotate(-18 100 116)"/>
+              <ellipse cx="100" cy="116" rx="86" ry="40" transform="rotate(22 100 116)"/>
+              <ellipse cx="100" cy="116" rx="96" ry="22" transform="rotate(2 100 116)"/>
+            </svg>
+
+            <!-- Tokamak -->
+            <svg class="tokamak" id="tokamak" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e9eef2"/>
+                  <stop offset=".45" stop-color="#9aa6b2"/>
+                  <stop offset=".55" stop-color="#6f7b87"/>
+                  <stop offset="1" stop-color="#3d4650"/>
+                </linearGradient>
+                <linearGradient id="coil" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7a4a1c"/>
+                  <stop offset=".5" stop-color="#d8913f"/>
+                  <stop offset="1" stop-color="#7a4a1c"/>
+                </linearGradient>
+                <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3"/>
+                </filter>
+              </defs>
+
+              <!-- pieds -->
+              <rect x="66" y="128" width="10" height="34" rx="2" fill="#4a535d"/>
+              <rect x="124" y="128" width="10" height="34" rx="2" fill="#4a535d"/>
+              <rect x="54" y="158" width="92" height="8" rx="2" fill="#2e353c"/>
+
+              <!-- tore (chambre) -->
+              <ellipse cx="100" cy="104" rx="66" ry="34" fill="url(#steel)"/>
+              <ellipse cx="100" cy="98" rx="66" ry="32" fill="#c9d1d8"/>
+              <ellipse cx="100" cy="98" rx="30" ry="13" fill="#2a3138"/>
+
+              <!-- plasma (anneau lumineux dans le hublot) -->
+              <g class="plasma">
+                <ellipse class="plasma-halo" cx="100" cy="98" rx="48" ry="21" fill="none" stroke-width="9" filter="url(#blur)"/>
+                <ellipse class="plasma-core" cx="100" cy="98" rx="48" ry="21" fill="none" stroke-width="3"/>
+              </g>
+              <!-- vitre du hublot -->
+              <ellipse cx="100" cy="98" rx="48" ry="21" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="40 112"/>
+
+              <!-- bobines magnétiques -->
+              <g fill="url(#coil)" stroke="#3b230c" stroke-width=".6">
+                <rect x="38" y="82" width="9" height="40" rx="3"/>
+                <rect x="153" y="82" width="9" height="40" rx="3"/>
+                <rect x="66" y="66" width="8" height="30" rx="3"/>
+                <rect x="126" y="66" width="8" height="30" rx="3"/>
+                <rect x="96" y="62" width="8" height="26" rx="3"/>
+                <rect x="70" y="116" width="9" height="22" rx="3"/>
+                <rect x="121" y="116" width="9" height="22" rx="3"/>
+                <rect x="96" y="120" width="8" height="22" rx="3"/>
+              </g>
+
+              <!-- voyants -->
+              <circle class="led led-1" cx="82" cy="150" r="2.4"/>
+              <circle class="led led-2" cx="92" cy="150" r="2.4"/>
+              <circle class="led led-3" cx="108" cy="150" r="2.4"/>
+              <circle class="led led-4" cx="118" cy="150" r="2.4"/>
+            </svg>
+
+            <!-- atomes injectés (petits points qui tournent dans le plasma) -->
+            <div class="fuel" id="fuel" aria-hidden="true"></div>
+
+            <!-- atomes en orbite (générés par script.js) -->
+            <div class="atoms" id="atoms" role="group" aria-label="Atomes à injecter dans le réacteur"></div>
+
+            <!-- produits de la fusion -->
+            <span class="product product-he" aria-hidden="true">He</span>
+            <span class="product product-n" aria-hidden="true">n</span>
+          </div>
+
+          <div class="pedestal-top" aria-hidden="true"></div>
+          <div class="pedestal-front" aria-hidden="true">
+            <span class="pedestal-plate">Réacteur expérimental · échelle 1/10 000</span>
+          </div>
+        </div>
+
+        <!-- Pupitre de contrôle -->
+        <section class="console" aria-label="Pupitre de contrôle du réacteur">
+          <p class="console-title">CONTRÔLE — TOKAMAK MK-I</p>
+
+          <div class="console-block">
+            <p class="console-label">CHAMBRE</p>
+            <div class="slots">
+              <button class="slot" type="button" data-slot="0" aria-label="Emplacement 1 vide">—</button>
+              <span class="slot-plus" aria-hidden="true">+</span>
+              <button class="slot" type="button" data-slot="1" aria-label="Emplacement 2 vide">—</button>
+            </div>
+          </div>
+
+          <div class="console-block">
+            <p class="console-label">TEMPÉRATURE PLASMA</p>
+            <div class="thermo" aria-hidden="true">
+              <span class="thermo-fill" id="thermo-fill"></span>
+              <span class="thermo-ticks"></span>
+            </div>
+            <p class="thermo-value"><span id="temp-value">0</span> M °C</p>
+          </div>
+
+          <button class="ctrl ctrl-heat" id="heat" type="button">🔥 Chauffer <small>(maintenir)</small></button>
+          <button class="ctrl ctrl-fuse" id="fuse" type="button">⚛ Fusionner</button>
+
+          <div class="console-screen" id="screen" aria-live="polite">Injectez du combustible.</div>
+          <button class="ctrl ctrl-reset" id="reset" type="button" hidden>⟳ Réinitialiser le réacteur</button>
+        </section>
+      </div>
+    </main>
+
+    <div class="baseboard" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+
+  <!-- Explosion -->
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="shockwave" id="shockwave" aria-hidden="true"></div>
+  <div class="embers" id="embers" aria-hidden="true"></div>
+  <div class="blast-screen" id="blast-screen" role="alertdialog" aria-labelledby="blast-title" hidden>
+    <p class="blast-icon" aria-hidden="true">💥</p>
+    <h2 id="blast-title">Le réacteur a explosé.</h2>
+    <p>Le musée est en ruines. Relisez la plaque avant de recommencer…</p>
+    <button class="ctrl ctrl-rebuild" id="rebuild" type="button">Reconstruire le musée</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
