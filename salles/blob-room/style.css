@@ -290,8 +290,9 @@ body.has-sugar .dish canvas {
   margin-bottom: calc(-10px - var(--floor-h) * 0.6);
   padding-top: 8px;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
   background: linear-gradient(90deg, var(--violet-front) 88%, var(--violet-side) 88%);
   box-shadow: 0 22px 18px -6px rgba(0, 0, 0, 0.4);
 }
@@ -317,6 +318,17 @@ body.has-sugar .dish canvas {
 .pedestal-plate.is-bump b { animation: bump 0.35s ease-out; }
 @keyframes bump {
   40% { transform: scale(1.5); }
+}
+
+/* Escape game : fragment révélé sous la plaque du compteur */
+.blob-fragment { padding: 3px 10px; font-size: 12px; }
+.blob-fragment strong { font-size: 18px; }
+.blob-fragment:not([hidden]) { animation: blob-fragment 420ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes blob-fragment {
+  from { transform: translateY(6px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob-fragment:not([hidden]) { animation: none; }
 }
 
 /* ---------- Écrans bas : on resserre la plaque ---------- */

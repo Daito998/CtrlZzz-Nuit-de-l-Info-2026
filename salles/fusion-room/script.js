@@ -20,7 +20,7 @@ function icone(nom) {
   return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nom]}</svg>`;
 }
 
-const INDICE_ESCAPE = '[INDICE À DÉFINIR PAR L\'ÉQUIPE ESCAPE GAME]';
+const INDICE_ESCAPE = 'fragment GE';  // escape game NÖOGENÈSE (js/escape.js)
 
 const STORAGE_KEY = 'fusion-room:etat';
 
@@ -282,6 +282,7 @@ function reussir(depuisSauvegarde = false) {
     '<span class="hint"></span>'
   );
   screen.querySelector('.hint').textContent = `Indice : ${INDICE_ESCAPE}`;
+  if (window.Escape) Escape.trouver('fusion');
   btnReset.hidden = false;
   ecrireEtat({ fused: true });
 }

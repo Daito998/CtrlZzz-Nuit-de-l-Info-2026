@@ -6,7 +6,7 @@
 
 /* ⚠️ VALEUR PROVISOIRE — à remplacer par l'équipe escape game.
    C'est le fragment révélé quand l'IA « pète un câble ». */
-const INDICE_ESCAPE = '[INDICE À DÉFINIR PAR L\'ÉQUIPE ESCAPE GAME]';
+const INDICE_ESCAPE = 'Fragment\u00A0: O';  // escape game NÖOGENÈSE (js/escape.js)
 
 const STORAGE_KEY = 'ai-room:etat';
 
@@ -204,6 +204,7 @@ function afficherPanne() {
   ajouterMessage('msg-error', 'IA HORS SERVICE : mémoire corrompue.');
   ajouterMessage('msg-ai', "…je vous avais prévenu. Je ne répondrai plus. Mais dans ma mémoire, il reste un fragment :");
   ajouterMessage('msg-hint', INDICE_ESCAPE);
+  if (window.Escape) Escape.trouver('ai');
   btnAsk.hidden = true;
   btnReset.hidden = false;
   $('talk-label').textContent = 'IA HORS SERVICE';

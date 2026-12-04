@@ -10,9 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/galerie.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../css/escape.css">
   <link rel="stylesheet" href="../../mascotte/chatpristi.css">
 </head>
-<body>
+<body data-escape="blob">
   <!-- Dégradés partagés par les morceaux de blob de la plaque -->
   <svg class="defs" aria-hidden="true" focusable="false">
     <defs>
@@ -144,6 +145,7 @@
           <div class="pedestal-top" id="pedestal-top" aria-hidden="true"></div>
           <div class="pedestal-front">
             <p class="pedestal-plate">Sucre dévoré&nbsp;: <b id="count">0</b>&nbsp;<span id="count-unit">morceau</span></p>
+            <p class="escape-revele blob-fragment" id="blob-fragment" hidden>Fragment <strong>NÈ</strong></p>
           </div>
         </div>
 
@@ -156,6 +158,7 @@
 
   <p class="sr-only" id="annonce" aria-live="polite"></p>
 
+  <script src="../../js/escape.js"></script>
   <script src="./script.js"></script>
   <script src="../../mascotte/chatpristi.js" defer></script>
   <script src="../../mascotte/pages/blob.js" defer></script>
